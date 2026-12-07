@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Ordinal state ramp" subtitle="8 ordered steps, mint-700 → clay" viewport="900x560" -->
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;background:var(--mf-cream);font-family:var(--font-sans);color:var(--fg)}
+.card{padding:24px 26px}
+h2{font:500 15px/1.2 var(--font-sans);margin:0 0 4px}
+p.l{font-size:12px;color:var(--fg-muted);margin:0 0 18px;max-width:640px;line-height:1.6}
+.hd{display:grid;grid-template-columns:74px 1fr 1fr 1fr;gap:10px;font-size:9.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:7px}
+.r{display:grid;grid-template-columns:74px 1fr 1fr 1fr;gap:10px;align-items:stretch;margin-bottom:6px}
+.k{font-size:11.5px;color:var(--fg-muted);align-self:center}
+.cell{border-radius:var(--radius-sm);padding:8px 11px;font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
+.cell code{font:400 10px/1 var(--font-mono);opacity:0.75}
+.sec{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-muted);margin:22px 0 9px}
+.dark{background:var(--mf-ink);border-radius:var(--radius-lg);padding:18px 20px;margin-top:8px}
+.dark .k,.dark .hd{color:var(--mf-dark-grey)}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+</style></head>
+<body class="card">
+<h2>Ordinal state ramp</h2>
+<p class="l">Ordered evidence: step 1 is the strongest / most certain, step 8 the weakest / failed. One monotonic hue arc from <code>--mf-mint-700</code> to <code>--mf-clay</code>, so a palette change moves the whole ramp. Every text-on-ground pairing clears 4.5:1. Categorical sets — syntax highlighting, tags — must not borrow it: that would assert an order that does not exist.</p>
+<div class="hd"><div>Step</div><div>Tint · -bg / -fg</div><div>Fill · -on</div><div>Hover · -strong</div></div>
+<div class="r"><div class="k">1 strongest</div><div class="cell" style="background:var(--mf-ordinal-1-bg);color:var(--mf-ordinal-1-fg)">Exact match<code>#CFF7F1</code></div><div class="cell" style="background:var(--mf-ordinal-1);color:var(--mf-ordinal-1-on)">Filled<code>#008278</code></div><div class="cell" style="background:var(--mf-ordinal-1-strong);color:var(--mf-ordinal-1-on)">Hover<code>#006B62</code></div></div>
+<div class="r"><div class="k">2</div><div class="cell" style="background:var(--mf-ordinal-2-bg);color:var(--mf-ordinal-2-fg)">Canonical URL<code>#D4F6E6</code></div><div class="cell" style="background:var(--mf-ordinal-2);color:var(--mf-ordinal-2-on)">Filled<code>#1D8361</code></div><div class="cell" style="background:var(--mf-ordinal-2-strong);color:var(--mf-ordinal-2-on)">Hover<code>#186B50</code></div></div>
+<div class="r"><div class="k">3</div><div class="cell" style="background:var(--mf-ordinal-3-bg);color:var(--mf-ordinal-3-fg)">Same domain<code>#DCF5DC</code></div><div class="cell" style="background:var(--mf-ordinal-3);color:var(--mf-ordinal-3-on)">Filled<code>#458049</code></div><div class="cell" style="background:var(--mf-ordinal-3-strong);color:var(--mf-ordinal-3-on)">Hover<code>#39693C</code></div></div>
+<div class="r"><div class="k">4</div><div class="cell" style="background:var(--mf-ordinal-4-bg);color:var(--mf-ordinal-4-fg)">Redirect<code>#E6F2D4</code></div><div class="cell" style="background:var(--mf-ordinal-4);color:var(--mf-ordinal-4-on)">Filled<code>#637C32</code></div><div class="cell" style="background:var(--mf-ordinal-4-strong);color:var(--mf-ordinal-4-on)">Hover<code>#516629</code></div></div>
+<div class="r"><div class="k">5</div><div class="cell" style="background:var(--mf-ordinal-5-bg);color:var(--mf-ordinal-5-fg)">Alias<code>#F0EFCF</code></div><div class="cell" style="background:var(--mf-ordinal-5);color:var(--mf-ordinal-5-on)">Filled<code>#7B751D</code></div><div class="cell" style="background:var(--mf-ordinal-5-strong);color:var(--mf-ordinal-5-on)">Hover<code>#656018</code></div></div>
+<div class="r"><div class="k">6</div><div class="cell" style="background:var(--mf-ordinal-6-bg);color:var(--mf-ordinal-6-fg)">Name match<code>#FAEBCE</code></div><div class="cell" style="background:var(--mf-ordinal-6);color:var(--mf-ordinal-6-on)">Filled<code>#8D6C16</code></div><div class="cell" style="background:var(--mf-ordinal-6-strong);color:var(--mf-ordinal-6-on)">Hover<code>#745912</code></div></div>
+<div class="r"><div class="k">7</div><div class="cell" style="background:var(--mf-ordinal-7-bg);color:var(--mf-ordinal-7-fg)">Fuzzy<code>#FFE8D3</code></div><div class="cell" style="background:var(--mf-ordinal-7);color:var(--mf-ordinal-7-on)">Filled<code>#9B6324</code></div><div class="cell" style="background:var(--mf-ordinal-7-strong);color:var(--mf-ordinal-7-on)">Hover<code>#7F511E</code></div></div>
+<div class="r"><div class="k">8 weakest</div><div class="cell" style="background:var(--mf-ordinal-8-bg);color:var(--mf-ordinal-8-fg)">Substring<code>#FFE7DD</code></div><div class="cell" style="background:var(--mf-ordinal-8);color:var(--mf-ordinal-8-on)">Filled<code>#A35C3A</code></div><div class="cell" style="background:var(--mf-ordinal-8-strong);color:var(--mf-ordinal-8-on)">Hover<code>#864C30</code></div></div>
+<div class="r" style="margin-top:12px"><div class="k">off the axis</div><div class="cell" style="background:var(--mf-ordinal-neutral-bg);color:var(--mf-ordinal-neutral-fg)">No verdict</div><div class="cell" style="background:var(--mf-ordinal-neutral);color:var(--mf-ordinal-neutral-on)">Control group</div><div class="cell" style="background:var(--mf-ordinal-neutral-strong);color:var(--mf-ordinal-neutral-on)">Hover</div></div>
+<div class="sec">On dark — lightness mirrored, order preserved</div>
+<div class="dark mf-dark">
+<div class="r"><div class="k">1</div><div class="cell" style="background:var(--mf-ordinal-1-bg);color:var(--mf-ordinal-1-fg)">Exact match</div><div class="cell" style="background:var(--mf-ordinal-1);color:var(--mf-ordinal-1-on)">Filled</div><div class="cell" style="background:var(--mf-ordinal-1-strong);color:var(--mf-ordinal-1-on)">Hover</div></div>
+<div class="r"><div class="k">3</div><div class="cell" style="background:var(--mf-ordinal-3-bg);color:var(--mf-ordinal-3-fg)">Same domain</div><div class="cell" style="background:var(--mf-ordinal-3);color:var(--mf-ordinal-3-on)">Filled</div><div class="cell" style="background:var(--mf-ordinal-3-strong);color:var(--mf-ordinal-3-on)">Hover</div></div>
+<div class="r"><div class="k">5</div><div class="cell" style="background:var(--mf-ordinal-5-bg);color:var(--mf-ordinal-5-fg)">Alias</div><div class="cell" style="background:var(--mf-ordinal-5);color:var(--mf-ordinal-5-on)">Filled</div><div class="cell" style="background:var(--mf-ordinal-5-strong);color:var(--mf-ordinal-5-on)">Hover</div></div>
+<div class="r" style="margin-bottom:0"><div class="k">8</div><div class="cell" style="background:var(--mf-ordinal-8-bg);color:var(--mf-ordinal-8-fg)">Substring</div><div class="cell" style="background:var(--mf-ordinal-8);color:var(--mf-ordinal-8-on)">Filled</div><div class="cell" style="background:var(--mf-ordinal-8-strong);color:var(--mf-ordinal-8-on)">Hover</div></div>
+</div>
+</body></html>

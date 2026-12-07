@@ -1,0 +1,783 @@
+<!-- @dsCard group="Components" height=4000 width=1400 subtitle="67 chart forms for higher-ed marketing — 58 generated, 9 kit primitives — each with a when-to-use rule" page -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Manaferra — Data visualisation library</title>
+<style>
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-sans);padding:30px 32px 44px;letter-spacing:-0.01em}
+h1{font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-0.02em;margin:0 0 8px}
+.lede{font-size:13px;color:var(--fg-muted);margin:0 0 8px;line-height:1.6;max-width:900px;text-wrap:pretty}
+.sec{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-accent);padding-bottom:8px;border-bottom:1px solid var(--border);margin:34px 0 18px;display:flex;justify-content:space-between;gap:16px}
+.sec span{color:var(--fg-muted);letter-spacing:0}
+.card.chart{padding:20px;gap:0}
+.ch-n{font-size:10.5px;letter-spacing:0.16em;color:var(--fg-muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.ch-t{font-size:19px}
+.ch-s{font-size:12px;margin-top:4px;max-width:none}
+.vz{position:relative;width:100%;margin-top:14px}
+.vz svg{display:block;width:100%;height:auto;overflow:visible}
+.ch-w{display:flex;gap:10px;margin-top:auto;padding-top:14px;font-size:12px;line-height:1.55;color:var(--fg-muted);text-wrap:pretty}
+.ch-w i{width:3px;border-radius:2px;background:var(--mf-mint);flex:none;margin-top:2px}
+.ch-w b{color:var(--fg);font-weight:500}
+.ch-src{font-size:11px;color:var(--fg-muted);margin-top:10px;padding-top:9px;border-top:1px solid var(--border-soft)}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+
+/* wrappers for the kit's own chart primitives (§ Kit chart primitives) */
+.hstrip{margin-top:16px}
+.hstrip .heat i{cursor:default}
+.hstrip .heat i:hover{outline:2px solid var(--mf-ink);outline-offset:1px}
+.hticks{display:flex;margin-top:6px;font-size:10.5px;color:var(--fg-muted);font-variant-numeric:tabular-nums}
+.hticks span{flex:1;text-align:center}
+.spklist{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.spkrow{cursor:default}
+.spkt{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--fg-muted);margin-bottom:4px}
+.spkt b{font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+.dleg{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--fg-muted)}
+.dleg span{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:8px;cursor:default}
+.dleg span:hover{color:var(--fg)}
+.dleg i{width:10px;height:10px;border-radius:3px;background:var(--mf-chart-4)}
+.dleg i.c1{background:var(--mf-chart-1)}.dleg i.c3{background:var(--mf-chart-3)}.dleg i.c5{background:var(--mf-chart-5)}
+.dleg b{font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+.donut .seg2{cursor:default}
+.donut .seg2:hover{stroke-width:19}
+.pack .bub{cursor:default}
+.pack .bub:hover{filter:brightness(1.07)}
+
+/* marks */
+.vzs .mk{transition:opacity 120ms ease}
+.vzs:hover .mk{opacity:0.72}
+.vzs .mk:hover{opacity:1}
+.f1{fill:var(--mf-chart-1)}.f2{fill:var(--mf-chart-2)}.f3{fill:var(--mf-chart-3)}.f4{fill:var(--mf-chart-4)}.f5{fill:var(--mf-chart-5)}.f6{fill:var(--mf-chart-6)}
+.fm{fill:var(--mf-mint)}.fc{fill:var(--mf-clay)}.fk{fill:var(--mf-ink)}.fg{fill:var(--mf-chart-track)}.fnd{fill:var(--mf-seq-none)}
+.ftint{fill:var(--mf-mint-100)}.lt{opacity:0.78}
+.q1{fill:var(--mf-seq-1)}.q2{fill:var(--mf-seq-2)}.q3{fill:var(--mf-seq-3)}.q4{fill:var(--mf-seq-4)}.q5{fill:var(--mf-seq-5)}.q6{fill:var(--mf-seq-6)}
+.st1{fill:var(--mf-chart-1);opacity:0.92}.st2{fill:var(--mf-chart-2);opacity:0.92}.st3{fill:var(--mf-chart-3);opacity:0.92}.st4{fill:var(--mf-chart-4);opacity:0.92}.st5{fill:var(--mf-chart-5);opacity:0.92}
+.band1{fill:var(--mf-chart-1);opacity:0.3}.band2{fill:var(--mf-chart-2);opacity:0.3}.band3{fill:var(--mf-chart-3);opacity:0.34}.band4{fill:var(--mf-chart-4);opacity:0.4}
+.band1:hover,.band2:hover,.band3:hover,.band4:hover{opacity:0.72}
+.ar{fill:var(--mf-mint);fill-opacity:0.1}
+.zone{fill:var(--mf-mint);fill-opacity:0.07}
+.shape.s1{fill:var(--mf-mint);fill-opacity:0.26;stroke:var(--mf-mint);stroke-width:2}
+.shape.s2{fill:none;stroke:var(--mf-chart-1);stroke-width:2;stroke-dasharray:4 3}
+.violin{fill:var(--mf-chart-4);fill-opacity:0.62;stroke:var(--mf-chart-2);stroke-width:1}
+.ridge{fill:var(--mf-mint);fill-opacity:0.22;stroke:none}
+.chord{fill:none;stroke:var(--mf-chart-2);stroke-width:2;stroke-opacity:0.42}
+.chord:hover{stroke-opacity:1;stroke-width:3}
+.arc{fill:none;stroke:var(--mf-chart-2);stroke-width:2;stroke-opacity:0.5}
+.arc:hover{stroke-opacity:1;stroke-width:3.4}
+.vset{fill-opacity:0.42;mix-blend-mode:multiply}
+.fs{stroke:var(--bg-raised);stroke-width:2}
+.hb{fill:none;stroke:var(--mf-chart-axis);stroke-width:1.2}
+.vztip.big{display:grid;justify-items:center;gap:1px;padding:10px 16px 11px;text-align:center}
+.vztip.big b{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1;letter-spacing:-0.02em}
+.vztip.big span{font-size:10.5px;letter-spacing:0.04em;opacity:0.72;white-space:nowrap}
+.vtbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.vtbl th{text-align:left;font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-muted);font-weight:500;padding:0 8px 8px;border-bottom:1px solid var(--border)}
+.vtbl td{padding:9px 8px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
+.vtbl tbody tr:last-child td{border-bottom:0}
+.vtbl tbody tr{transition:background 110ms ease}
+.vtbl tbody tr:hover td{background:var(--mf-mint-100)}
+.vtbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.vtbl .pr{font-weight:500;color:var(--fg)}
+.vtbl .pr.own{color:var(--mf-mint-700)}
+.vtbl .mut{color:var(--fg-muted)}
+.vtbl .rk{width:26px;color:var(--fg-muted)}
+.vtbl .mv{position:relative;padding-right:9px}
+.vtbl .mv.up::after,.vtbl .mv.dn::after{position:absolute;right:0;top:-1px;font-size:9px}
+.vtbl .mv.up::after{content:"\25B2";color:var(--mf-mint-700)}
+.vtbl .mv.dn::after{content:"\25BC";color:var(--mf-clay)}
+.vbar{display:flex;align-items:center;gap:8px}
+.vbar u{display:block;width:64px;height:7px;border-radius:4px;background:var(--mf-chart-track);text-decoration:none;overflow:hidden}
+.vbar u span{display:block;height:7px;border-radius:4px;background:var(--mf-mint)}
+.vbar u span.alt{background:var(--mf-chart-3)}
+.vbar b{font-weight:500;font-variant-numeric:tabular-nums;font-size:12px}
+.dlt{font-variant-numeric:tabular-nums;color:var(--fg-muted)}
+.dlt.up{color:var(--mf-mint-700)}.dlt.dn{color:var(--mf-clay)}
+.chip2{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;white-space:nowrap;background:var(--mf-ordinal-neutral-bg);color:var(--mf-ordinal-neutral-fg)}
+.chip2.d{background:var(--mf-ordinal-1-bg);color:var(--mf-ordinal-1-fg)}
+.chip2.s{background:var(--mf-ordinal-4-bg);color:var(--mf-ordinal-4-fg)}
+.chip2.k{background:var(--mf-ordinal-7-bg);color:var(--mf-ordinal-7-fg)}
+.tspk{width:70px;height:22px;display:block}
+.mstack{display:flex;width:96px;height:9px;border-radius:3px;overflow:hidden}
+.mstack i{display:block;height:9px}
+.bsv1{background:var(--mf-mint-700)}.bsv2{background:var(--mf-mint-300)}.bsv3{background:var(--mf-grey-300)}.bsv4{background:var(--mf-clay-200)}.bsv5{background:var(--mf-clay)}
+.sv1{fill:var(--mf-mint-700)}.sv2{fill:var(--mf-mint-300)}.sv3{fill:var(--mf-grey-300)}.sv4{fill:var(--mf-clay-200)}.sv5{fill:var(--mf-clay)}
+.hbz{fill:var(--mf-chart-track)}
+
+/* strokes */
+.k1{fill:none;stroke:var(--mf-chart-1);stroke-width:2.2}.k2{fill:none;stroke:var(--mf-chart-2);stroke-width:2.2}
+.k3{fill:none;stroke:var(--mf-chart-3);stroke-width:2.2}.k4{fill:none;stroke:var(--mf-chart-4);stroke-width:2.2}
+.k5{fill:none;stroke:var(--mf-chart-5);stroke-width:2.2}.k6{fill:none;stroke:var(--mf-chart-6);stroke-width:2.2}
+.km{fill:none;stroke:var(--mf-mint);stroke-width:2.4}.kc{fill:none;stroke:var(--mf-clay);stroke-width:2.2}
+.kd{fill:none;stroke:var(--mf-chart-axis);stroke-width:1.6;stroke-dasharray:5 4}
+.bump{stroke-width:3;stroke-linejoin:round}.step{stroke-linejoin:miter}.cum{stroke-width:2}.thin{stroke-width:1.6}
+.gl{stroke:var(--mf-chart-grid);stroke-width:1}
+.gl.dash{stroke-dasharray:4 4}
+.ax{stroke:var(--mf-chart-axis);stroke-width:1;stroke-opacity:0.5}
+.stem{stroke:var(--mf-chart-grid);stroke-width:2}
+.conn{stroke:var(--mf-chart-axis);stroke-width:2;stroke-opacity:0.4}
+.conn2{stroke:var(--mf-ink);stroke-width:2}
+.med{stroke:var(--mf-ink);stroke-width:2.4}
+.medv{stroke:var(--mf-ink);stroke-width:1.4;stroke-dasharray:4 3}
+.meanl{stroke:var(--mf-mint);stroke-width:1.4}
+.goal{stroke:var(--mf-ink);stroke-width:2.4}
+.whisk{stroke:var(--mf-chart-axis);stroke-width:1.4}
+.railx{stroke:var(--mf-chart-grid);stroke-width:3}
+.edge{stroke:var(--mf-chart-grid);stroke-width:1.6}
+.ehit{stroke:transparent;stroke-width:12}
+.tlink{fill:none;stroke:var(--mf-chart-grid);stroke-width:1.6}
+.slope{stroke-width:2.2}.slope.up{stroke:var(--mf-mint)}.slope.dn{stroke:var(--mf-clay)}
+.web{fill:none}
+
+/* text */
+.lb{font-size:10px;fill:var(--mf-chart-axis);font-family:var(--font-sans)}
+.lb.xs{font-size:9px}
+.lbb{font-size:11px;font-weight:500;fill:var(--fg);font-family:var(--font-sans)}
+.lbz{font-size:10px;fill:var(--mf-chart-axis);font-style:normal;letter-spacing:0.04em}
+.vl{font-size:11px;font-weight:500;fill:var(--fg);font-variant-numeric:tabular-nums;font-family:var(--font-sans)}
+.vlw{font-size:11px;font-weight:500;fill:var(--mf-cream);font-variant-numeric:tabular-nums;font-family:var(--font-sans)}
+.vl.xs,.vlw.xs{font-size:9.5px}
+.big{font-family:var(--font-display);font-size:34px;fill:var(--fg)}
+.big2{font-family:var(--font-display);font-size:22px;fill:var(--fg)}
+.rot{font-size:9px;fill:var(--mf-chart-axis)}
+.hit{fill:transparent}.hitr{fill:transparent}
+
+/* legends + tooltip */
+.vzleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:11px;color:var(--fg-muted);align-items:center}
+.vzleg span{display:inline-flex;align-items:center;gap:6px}
+.vzleg i{width:10px;height:10px;border-radius:3px;background:var(--mf-chart-4);flex:none}
+.vzleg i.k1,.vzleg i.sw-c1,.vzleg i.f1{background:var(--mf-chart-1)}
+.vzleg i.k2,.vzleg i.sw-c2,.vzleg i.f2{background:var(--mf-chart-2)}
+.vzleg i.k3,.vzleg i.sw-c3,.vzleg i.f3{background:var(--mf-chart-3)}
+.vzleg i.k4,.vzleg i.sw-c4,.vzleg i.f4{background:var(--mf-chart-4)}
+.vzleg i.k5,.vzleg i.sw-c5,.vzleg i.f5{background:var(--mf-chart-5)}
+.vzleg i.k6,.vzleg i.sw-c6,.vzleg i.f6{background:var(--mf-chart-6)}
+.vzleg i.sw-m{background:var(--mf-mint)}
+.vzleg i.sw-k1{background:var(--mf-chart-1)}
+.vzleg i.sw-g{background:var(--mf-chart-track)}
+.vzleg i.sw-d{background:repeating-linear-gradient(90deg,var(--mf-chart-axis) 0 4px,transparent 4px 7px)}
+.vzleg i.fnd{background:var(--mf-seq-none)}
+.vzleg .rampbar{display:inline-flex;gap:0}
+.vzleg .rampbar i{width:22px;height:10px;border-radius:0}
+.vzleg .rampbar i:first-child{border-radius:3px 0 0 3px}.vzleg .rampbar i:last-child{border-radius:0 3px 3px 0}
+.vztip{position:fixed;left:0;top:0;z-index:90;pointer-events:none;background:var(--mf-ink);color:var(--mf-cream);font-size:11.5px;line-height:1.45;padding:7px 10px;border-radius:8px;max-width:250px}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}</style>
+</head>
+<body>
+<h1>Data visualisation library</h1>
+<p class="lede">Sixty-seven chart forms, each drawn once. Every mark answers to the hover: the tooltip carries the label, the value and its denominator, and the rest of the chart drops back while you read one. Sequential ramp for one ordered measure, the six series colours for categories, mint for the tracked institution and clay for a loss — never a new hue. Data is representative of a six-institution tracked set; the forms and the when-to-use rules are the part to reuse.</p>
+<p class="lede">The selection follows what the measurement tools in this market actually ship: visibility and share-of-voice trends, share-of-voice against sentiment, cited-source rankings, engine breakdowns, prompt-level tables, pace-to-goal and funnel views — from Profound, Peec, Semrush's AI Visibility Toolkit, Ahrefs Brand Radar, SE Ranking, Conductor, Otterly, Scrunch, AthenaHQ and the review analytics in Yotpo.</p>
+
+<div class="sec">The basics<span>01–04</span></div>
+<div class="grid c2">
+  <div class="card chart">
+    <div class="ch-n">01</div><div class="ch-t">Enquiries by month</div>
+    <div class="ch-s">One series, twelve months, the current month picked out.</div>
+    <div class="vz" data-viz="col-basic"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one measure is compared across a small ordered set and the reader wants exact-ish values. A column chart is the honest default — reach for anything fancier only when it earns it. Always start the axis at zero.</span></div>
+    <div class="ch-src">The plain column chart. Zero baseline, one colour, the period you are reporting on picked out in mint.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">02</div><div class="ch-t">Sessions by channel</div>
+    <div class="ch-s">Three channels stacked to the monthly total, twelve months.</div>
+    <div class="vz" data-viz="area-stack"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the total and its composition both matter over time. Put the steadiest band on the bottom: only the bottom band can be read precisely, the ones above it are judged by thickness.</span></div>
+    <div class="ch-src">The stacked area chart. AI assistants sit on top because that band is the one being watched — it grew from 0.2k to 2.4k sessions.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">03</div><div class="ch-t">Spend against cost per enquiry</div>
+    <div class="ch-s">Six months: bars on the left axis, the rate on the right.</div>
+    <div class="vz" data-viz="combo-dual"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> two measures in different units share a period and the relationship between them is the point. Two axes need two labels and a stated direction — say which series belongs to which axis in the chart, not the legend.</span></div>
+    <div class="ch-src">The combo chart. Use sparingly: a second axis can be scaled to imply any correlation you like, so only pair measures that genuinely move together.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">04</div><div class="ch-t">Where cited pages sit</div>
+    <div class="ch-s">Four page types as a share of everything AI answers cite.</div>
+    <div class="vz" data-viz="pie-donut"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> there are four or five parts of one whole and no time dimension. Past five slices, or when two are within a couple of points, use ranked bars — arc length is the hardest encoding to compare.</span></div>
+    <div class="ch-src">The donut chart. The hole carries the total so the reader does not have to add the slices up.</div>
+  </div>
+  </div>
+
+<div class="sec">Organic search &amp; SEO<span>05–14</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">05</div><div class="ch-t">Sessions by programme area</div>
+    <div class="ch-s">Twelve months of organic sessions, three programme families.</div>
+    <div class="vz" data-viz="seo-line"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you want the trendline of one measure across a few groups over time. Two to four series only — a fifth line and the reader starts matching colours instead of reading direction.</span></div>
+    <div class="ch-src">Visibility / traffic trend over time — the default first panel in Peec AI, Otterly, Semrush and Conductor dashboards. Source: monthly organic sessions, GSC.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">06</div><div class="ch-t">Sessions by channel</div>
+    <div class="ch-s">Six months, five acquisition channels, stacked to the total.</div>
+    <div class="vz" data-viz="seo-stack"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the total matters as much as the parts and the parts are few and additive. If the reader needs to compare one band against another, split it into small multiples instead — only the bottom band sits on a flat baseline.</span></div>
+    <div class="ch-src">Channel composition over time, as in Semrush and Conductor acquisition reporting. AI assistants shown as their own channel, not folded into referral.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">07</div><div class="ch-t">Top landing pages</div>
+    <div class="ch-s">Clicks in the last 28 days, ranked, with year-on-year change on hover.</div>
+    <div class="vz" data-viz="seo-hbar"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you rank one measure across many named things and the names are long. Horizontal bars give labels room; vertical bars would set them at an angle. Sort by value, never alphabetically.</span></div>
+    <div class="ch-src">The ranked-bar panel behind “top pages”, “top sources” and “top domains” in Ahrefs, Semrush, Peec AI and Otterly. Source: GSC pages report, 28 days.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">08</div><div class="ch-t">Rank movement</div>
+    <div class="ch-s">Positions gained and lost across priority keywords, 30 days.</div>
+    <div class="vz" data-viz="seo-diverge"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one variable moves in two directions from a meaningful zero. Gains and losses must share one scale so a six-place fall reads as twice a three-place fall.</span></div>
+    <div class="ch-src">Position gains and losses, as in Ahrefs and SE Ranking rank-change reports. Mint gains, clay losses, one shared scale.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">09</div><div class="ch-t">Current keyword positions</div>
+    <div class="ch-s">Where the priority set sits today, page one to page three.</div>
+    <div class="vz" data-viz="seo-lollipop"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you plot a single value per item and a full bar would overstate it. The stem carries distance from the best case, the dot carries the value.</span></div>
+    <div class="ch-src">Current-position snapshot per tracked term — the rank-tracker table rendered as a chart. Colour steps at position 3 and 10, where click-through collapses.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">10</div><div class="ch-t">Positions before and after a refresh</div>
+    <div class="ch-s">The same pages, measured at two dates.</div>
+    <div class="vz" data-viz="seo-dumbbell"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare the same items at exactly two points in time. The gap is the message; two bars per item would make the reader compute it.</span></div>
+    <div class="ch-src">Before / after on one axis, as used for content-refresh and migration reporting in Ahrefs and Conductor. The gap is the message.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">11</div><div class="ch-t">Competitive rank order</div>
+    <div class="ch-s">Who leads the tracked set, month by month.</div>
+    <div class="vz" data-viz="seo-bump"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> rank order is the story and the underlying values are not comparable. Four to six competitors; past that the crossings become a knot.</span></div>
+    <div class="ch-src">Competitive rank order over time — the “brand rank” metric Otterly and Peec AI expose per period. Lines end in labels, so no legend.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">12</div><div class="ch-t">Volume against difficulty</div>
+    <div class="ch-s">Ten priority keywords; the shaded corner is the shortlist.</div>
+    <div class="vz" data-viz="seo-scatter"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare two continuous variables across many items and the answer is a region, not a ranking. Shade the region you want read and name it.</span></div>
+    <div class="ch-src">Volume against difficulty — the opportunity-quadrant view in Ahrefs Keywords Explorer and Semrush Keyword Magic. The shaded corner is the shortlist.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">13</div><div class="ch-t">Site issues by volume</div>
+    <div class="ch-s">Crawl findings, ranked, with the cumulative share overlaid.</div>
+    <div class="vz" data-viz="seo-pareto"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you need to show that a few categories carry most of the volume, and where to stop fixing. Bars for counts, one line for the running share, two axes.</span></div>
+    <div class="ch-src">Site-audit findings ranked with a cumulative share line, as in Ahrefs Site Audit and Semrush Site Audit. Three categories cover 71%.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">14</div><div class="ch-t">Topic architecture</div>
+    <div class="ch-s">Ranked pages by subject area and programme, two levels.</div>
+    <div class="vz" data-viz="seo-sunburst"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a whole divides into nested parts and both levels matter. Two rings maximum; three and the outer arcs are too thin to hit or label.</span></div>
+    <div class="ch-src">Topic architecture — the nested topic / cluster view in Conductor and WordLift. Angle is share, ring is depth.</div>
+  </div>
+</div>
+
+<div class="sec">AI visibility · AEO / GEO<span>15–20</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">15</div><div class="ch-t">Share of answers over time</div>
+    <div class="ch-s">Five tracked institutions, eight weeks, centred.</div>
+    <div class="vz" data-viz="ai-stream"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you want the shape of a shifting composition over time and no single baseline deserves priority. For exact values per period, use the 100% stacked bar instead.</span></div>
+    <div class="ch-src">Share of answers over time across the tracked set — the competitive visibility graph in Peec AI and Profound. Use when the shape of the shift matters more than exact values.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">16</div><div class="ch-t">Visibility by engine and topic</div>
+    <div class="ch-s">Six prompt topics against five answer engines.</div>
+    <div class="vz" data-viz="ai-matrix"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you cross two categorical variables and the cell value is one ordered measure. The unshaded cell must mean \u201cnot sampled\u201d, never zero.</span></div>
+    <div class="ch-src">Visibility by engine × prompt topic — the engine breakdown every tool in this category ships (Peec AI, Profound, Otterly, SE Ranking, LLM Pulse). Unshaded means not sampled, never zero.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">17</div><div class="ch-t">How answers describe us</div>
+    <div class="ch-s">Six attributes, our institution against the category leader.</div>
+    <div class="vz" data-viz="ai-radar"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare two subjects across five to eight attributes on one shared 0–100 scale. Never three subjects, and never mixed units — the enclosed area is read as strength whether or not you meant it.</span></div>
+    <div class="ch-src">Attribute profile of how answers describe the brand — the multi-dimension composite behind GEO scores (sentiment, recognition, share of voice, position).</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">18</div><div class="ch-t">Sentiment of each answer</div>
+    <div class="ch-s">Thirty-eight sampled answers, one dot each.</div>
+    <div class="vz" data-viz="ai-beeswarm"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you want the distribution of one variable and every observation should stay visible and clickable. A box plot summarises; a beeswarm lets the reader find the outlier and go read it.</span></div>
+    <div class="ch-src">Answer-level sentiment, one dot per sampled answer. Sentiment scoring is a standard column in Peec AI, Otterly and Profound; a beeswarm keeps every answer clickable.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">19</div><div class="ch-t">Share of voice against sentiment</div>
+    <div class="ch-s">Six institutions placed on both axes at once.</div>
+    <div class="vz" data-viz="ai-quadrant"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you place competitors on two variables at once and the quadrant is the conclusion. Name the quadrants in the chart; an unlabelled quadrant is an argument the reader has to reconstruct.</span></div>
+    <div class="ch-src">Share of voice against sentiment — the competitor bubble plot in Semrush’s AI brand performance reporting. Quadrants are named in-chart.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">20</div><div class="ch-t">AI visibility by state</div>
+    <div class="ch-s">State-modified prompts (“best online MBA in <em>state</em>”): the share whose first answer names a tracked institution.</div>
+    <div class="vz" data-viz="ai-usmap"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the measure varies by geography and every region must stay findable. A state tile grid gives each state one equal square, so Rhode Island reads as loudly as Montana — a true-area map would hide it. Sequential ramp only, and an unshaded square means not sampled, never zero.</span></div>
+    <div class="ch-src">Geographic segmentation of prompt results — the location view in Otterly, Profound and SE Ranking. Source: 11,400 state-modified prompts across 6 engines, Q3 2026.</div>
+  </div>
+</div>
+
+<div class="sec">Sentiment &amp; fact checking<span>21–23</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">21</div><div class="ch-t">Sentiment over time</div>
+    <div class="ch-s">Eight weeks of sampled answers on the five-point scale, neutral straddling the centre line.</div>
+    <div class="vz" data-viz="ai-tone"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the composition runs from bad to good through a neutral middle and you need the direction of travel. Neutral sits astride zero so the two tails stay comparable; the dashed line is net sentiment, which is the number people quote.</span></div>
+    <div class="ch-src">Sentiment trend on the five-point scale — very negative, negative, neutral, positive, very positive. Source: 2,412 sampled answers, weeks 22–29.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">22</div><div class="ch-t">Claim accuracy by engine</div>
+    <div class="ch-s">Five published facts about the institution; each dot is what one engine states.</div>
+    <div class="vz" data-viz="ai-factcheck"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare several sources against one known truth. The published figure is the zero line, not another series — deviation is the measure, so the reader never has to subtract.</span></div>
+    <div class="ch-src">Fact checking against the institution’s own published figures. Source: 5 tracked facts × 4 engines, sampled weekly.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">23</div><div class="ch-t">What each engine gets wrong</div>
+    <div class="ch-s">Six factual claims across five engines, one verdict per cell.</div>
+    <div class="vz" data-viz="ai-claimgrid"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the cell value is a status, not a quantity. A glyph and a flat fill keep the four verdicts distinct; a colour ramp would imply that “outdated” sits halfway between “correct” and “wrong”.</span></div>
+    <div class="ch-src">Claim-level verification grid — the correction worklist behind a fact-checking pass. Verdicts are assigned against published sources, never inferred.</div>
+  </div>
+  </div>
+
+<div class="sec">Prompt tracking &amp; segmentation<span>24–25</span></div>
+<div class="grid c2">
+  <div class="card chart">
+    <div class="ch-n">24</div><div class="ch-t">Visibility by journey stage</div>
+    <div class="ch-s">The prompt set split into discovery, shortlist and decision intent; one line per institution.</div>
+    <div class="vz" data-viz="trk-parallel"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the same measure is read across a few ordered segments and the crossings are the finding. Three axes at most — parallel coordinates stop being readable at five, and the order of the axes must mean something.</span></div>
+    <div class="ch-src">Prompts tagged by stage of the student journey. Leading at discovery and losing at decision is a different problem from the reverse, and one average would hide both.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">25</div><div class="ch-t">Programme against stage</div>
+    <div class="ch-s">Six programmes, each measured at all three stages on one shared axis.</div>
+    <div class="vz" data-viz="trk-dotplot"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> every item carries the same small set of measures and you want them compared within the row as well as down the column. The rail shows the spread; three dots is the limit before the row turns into a scatter.</span></div>
+    <div class="ch-src">Programme × stage coverage from the tagged prompt library. Topics, tags and audience segments cut the same set; the chart form does not change, only the grouping.</div>
+  </div>
+  </div>
+
+
+<div class="sec">Paid search<span>26–33</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">26</div><div class="ch-t">Cost, conversions and spend</div>
+    <div class="ch-s">Seven campaigns; bubble area is spend.</div>
+    <div class="vz" data-viz="ads-bubble"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you have three variables per item and the third is a magnitude. Encode it as area, not radius, and keep the count under about a dozen.</span></div>
+    <div class="ch-src">Cost against conversions with spend as area — the campaign-scatter view in Google Ads and Semrush PPC reporting.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">27</div><div class="ch-t">Applications year on year</div>
+    <div class="ch-s">Five programme groups, two intake cycles.</div>
+    <div class="vz" data-viz="ads-grouped"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare two or three periods across a handful of categories and the reader needs exact values. Past three bars per group, switch to slope or small multiples.</span></div>
+    <div class="ch-src">Like-for-like comparison across two cycles, the year-on-year default in enrolment and paid reporting.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">28</div><div class="ch-t">Budget changes</div>
+    <div class="ch-s">Weekly budget, eight weeks.</div>
+    <div class="vz" data-viz="ads-step"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the value holds flat and then jumps. A sloped line between two budget settings implies days that never existed.</span></div>
+    <div class="ch-src">A value that holds then jumps — budget, bid cap or model rollout. Never interpolate between changes; a sloped line implies movement that did not happen.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">29</div><div class="ch-t">Cost per enquiry spread</div>
+    <div class="ch-s">Five campaign types, full distribution each.</div>
+    <div class="vz" data-viz="ads-box"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the average hides the problem and you need median, spread and tail side by side. Label the parts — most readers do not know what the whiskers mean.</span></div>
+    <div class="ch-src">Cost-per-enquiry spread by campaign type. Use when the distribution, not the average, decides the budget conversation.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">30</div><div class="ch-t">Impression share lost</div>
+    <div class="ch-s">Rank on the left, budget on the right.</div>
+    <div class="vz" data-viz="ads-tornado"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> two competing causes split one total and you want to see which dominates per row. Both sides share one scale; the row label sits in the gutter.</span></div>
+    <div class="ch-src">Impression share lost to rank against budget — the paired-loss diagnostic in Google Ads auction reporting.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">31</div><div class="ch-t">Spend by mode and outcome</div>
+    <div class="ch-s">Column width is share of spend, height is what it bought.</div>
+    <div class="vz" data-viz="ads-marimekko"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a share-of-total breakdown would mislead because the segments are wildly different sizes. Width carries the weight, so a good rate on a narrow column stops looking like a win.</span></div>
+    <div class="ch-src">Spend share against what it bought: column width is share of spend, height is outcome. Use when both dimensions are budget decisions.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">32</div><div class="ch-t">Where the budget goes</div>
+    <div class="ch-s">Eight campaigns: area is spend, fill is cost per enquiry. Blocks tile the box rather than sharing a baseline.</div>
+    <div class="vz" data-viz="ads-treemap"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a budget divides into many unequal parts and the small ones still have to be visible. A treemap uses the whole box, so it holds twice the categories a column chart can — but only area is comparable, never width or height alone, and never use it for anything that can go negative.</span></div>
+    <div class="ch-src">Spend by campaign against cost per enquiry, Q3 2026. Two encodings on one mark: area for size, the sequential ramp for efficiency.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">33</div><div class="ch-t">Spend against plan</div>
+    <div class="ch-s">Cumulative spend over a 90-day cycle.</div>
+    <div class="vz" data-viz="ads-scurve"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the question is pacing — am I ahead or behind at this point in the cycle. Cumulative, with the plan as a reference line; daily bars cannot answer it.</span></div>
+    <div class="ch-src">Cumulative spend against plan across a cycle — pacing, not performance.</div>
+  </div>
+</div>
+
+<div class="sec">Enquiry &amp; lead management<span>34–39</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">34</div><div class="ch-t">Enquiry to enrolment</div>
+    <div class="ch-s">Six stages, with step conversion on the right.</div>
+    <div class="vz" data-viz="lead-funnel"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one population passes through ordered stages and each stage can only shrink. Show the step rate as well as the count, or the reader cannot tell which step is the leak.</span></div>
+    <div class="ch-src">Enquiry to enrolment with step conversion — the funnel panel in Slate, HubSpot and every CRM enrolment report.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">35</div><div class="ch-t">Pipeline movement</div>
+    <div class="ch-s">How the open pipeline got from July to September.</div>
+    <div class="vz" data-viz="lead-waterfall"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you explain the difference between two totals as a sequence of additions and subtractions. Both end columns must sit on zero; the middle ones float.</span></div>
+    <div class="ch-src">How the open pipeline moved between two dates: additions, losses and the closing balance in one read.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">36</div><div class="ch-t">Source to outcome</div>
+    <div class="ch-s">Four acquisition sources, three outcomes.</div>
+    <div class="vz" data-viz="lead-sankey"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you follow one quantity as it splits between two stages. Keep it to two stages and a handful of nodes — a third column and the ribbons cross into noise.</span></div>
+    <div class="ch-src">Source to outcome — the attribution flow in GA4 path exploration and CRM source reporting.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">37</div><div class="ch-t">Cohort progression</div>
+    <div class="ch-s">Monthly enquiry cohorts, still progressing.</div>
+    <div class="vz" data-viz="lead-cohort"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare groups that started at different times at equal age, not equal date. The triangle shape is correct: the newest cohort has not lived long enough to fill its row.</span></div>
+    <div class="ch-src">Monthly enquiry cohorts still progressing — the retention / progression triangle in HubSpot and Amplitude.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">38</div><div class="ch-t">Days from enquiry to application</div>
+    <div class="ch-s">4,860 applicants, binned.</div>
+    <div class="vz" data-viz="lead-histogram"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you show how one continuous variable is distributed across a population. Bars touch, because the axis is continuous; state the bin width and mark the median.</span></div>
+    <div class="ch-src">Days from enquiry to application. Use when the shape of the delay drives the nurture schedule.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">39</div><div class="ch-t">Source mix by term</div>
+    <div class="ch-s">Four intake terms, normalised to 100%.</div>
+    <div class="vz" data-viz="lead-stack100"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> composition is the question and the totals differ enough to distract. It answers \u201cwhat share\u201d precisely and \u201chow many\u201d not at all — put the totals in the labels if both matter.</span></div>
+    <div class="ch-src">Source mix by intake term, normalised — use when the mix is the story and totals differ between terms.</div>
+  </div>
+  </div>
+
+<div class="sec">Enrolment management<span>40–44</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">40</div><div class="ch-t">Deposits against goal</div>
+    <div class="ch-s">Five programmes: actual, goal tick, last year tinted.</div>
+    <div class="vz" data-viz="enr-bullet"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one measure must be read against a target and a benchmark in the same row. It replaces a gauge per programme, and fits five rows in the space one gauge would take.</span></div>
+    <div class="ch-src">Actual against goal with last cycle tinted — the KPI-against-target pattern in Slate and Tableau enrolment dashboards.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">41</div><div class="ch-t">Yield rate</div>
+    <div class="ch-s">Admit to enrol, against target.</div>
+    <div class="vz" data-viz="enr-gauge"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a single headline rate needs a target beside it and nothing else competes for the space. One gauge per view; a wall of gauges is a table that lost its rows.</span></div>
+    <div class="ch-src">A single rate against target. One number only; a gauge carrying two measures is unreadable.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">42</div><div class="ch-t">Yield change by programme</div>
+    <div class="ch-s">Six programmes, two cycles, ranked at each end.</div>
+    <div class="vz" data-viz="enr-slope"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare many items across exactly two periods and the direction of each is the point. The eye reads the slopes as one gesture; grouped bars would make it count pairs.</span></div>
+    <div class="ch-src">Yield change across two cycles with rank at each end — use when reordering is the point.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">43</div><div class="ch-t">Programme portfolio</div>
+    <div class="ch-s">Demand against yield; bubble area is deposits.</div>
+    <div class="vz" data-viz="enr-portfolio"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a portfolio decision turns on two variables and you want to name the regions — grow, hold, review. Same grammar as the visibility quadrant, applied to programmes.</span></div>
+    <div class="ch-src">Demand against yield with deposits as area — the portfolio review that decides where recruitment spend goes.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">44</div><div class="ch-t">Recruitment cycle</div>
+    <div class="ch-s">Seven workstreams across a twelve-month cycle.</div>
+    <div class="vz" data-viz="enr-gantt"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the variables are start, duration and overlap. Mark today: a plan chart without a now-line is read as history.</span></div>
+    <div class="ch-src">Workstreams across a recruitment cycle. A plan view, not a measurement view.</div>
+  </div>
+  </div>
+
+<div class="sec">Student journey<span>45–48</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">45</div><div class="ch-t">First touch to deposit</div>
+    <div class="ch-s">Six milestones on one median timeline.</div>
+    <div class="vz" data-viz="jrn-timeline"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the variable is a sequence of moments rather than a quantity. Space the marks by real elapsed time; evenly spaced milestones quietly lie about the gaps.</span></div>
+    <div class="ch-src">Median milestones from first touch to deposit — the journey timeline in GA4 and CRM lifecycle reporting.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">46</div><div class="ch-t">Cross-programme interest</div>
+    <div class="ch-s">Which subject areas the same enquirer asks about.</div>
+    <div class="vz" data-viz="jrn-chord"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the flows are two-way between a few groups and the total per group also matters. One-way flows belong in a Sankey; more than six groups belong in a matrix.</span></div>
+    <div class="ch-src">Cross-programme interest: which subject areas the same enquirer asks about. Use for symmetric, bidirectional relationships.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">47</div><div class="ch-t">Path to apply</div>
+    <div class="ch-s">Three clicks from the homepage.</div>
+    <div class="vz" data-viz="jrn-tree"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the structure is strictly hierarchical and depth is what you are arguing about. A tree shows the levels; a sunburst shows the proportions. Pick by which one the reader must act on.</span></div>
+    <div class="ch-src">Clicks from the homepage to apply — site structure as the user walks it, as in Screaming Frog and Conductor site views.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">48</div><div class="ch-t">Time on site by stage</div>
+    <div class="ch-s">Four journey stages, session-length distribution each.</div>
+    <div class="vz" data-viz="jrn-ridgeline"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you compare the same distribution across a few ordered groups and the shift between them is the story. Order the rows by the variable, never alphabetically.</span></div>
+    <div class="ch-src">Session-length distribution by journey stage, stacked for comparison. Use when several distributions share one axis.</div>
+  </div>
+  </div>
+
+<div class="sec">Reputation &amp; reviews<span>49–53</span></div>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">49</div><div class="ch-t">Rating stability</div>
+    <div class="ch-s">Sixteen weeks against the process mean and its limits.</div>
+    <div class="vz" data-viz="rep-control"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you must separate normal variation from a real change. Without limits drawn, every wiggle invites a meeting; with them, only the point outside does.</span></div>
+    <div class="ch-src">Rating stability against the process mean and its limits. Use to separate a real shift from ordinary week-to-week noise.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">50</div><div class="ch-t">Sentiment by topic</div>
+    <div class="ch-s">Six review topics, negative left, positive right.</div>
+    <div class="vz" data-viz="rep-likert"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the scale runs from bad to good through a neutral middle. Anchor every row on the same centre line so the negative tails line up and can be compared.</span></div>
+    <div class="ch-src">Review sentiment by topic, negative left and positive right — the topic sentiment breakdown in Yotpo and Trustpilot reporting.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">51</div><div class="ch-t">Reviews by platform</div>
+    <div class="ch-s">Five platforms against one shared maximum.</div>
+    <div class="vz" data-viz="rep-radial"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you have a compact count per category and the shared scale does the comparing. Radial bars trade precision for density — if the values are close, use plain bars.</span></div>
+    <div class="ch-src">Review volume by platform against one shared maximum. Use only with a shared scale stated; radial length exaggerates the outer ring.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">52</div><div class="ch-t">Reviewer overlap</div>
+    <div class="ch-s">Who writes on more than one platform.</div>
+    <div class="vz" data-viz="rep-venn"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> there are exactly two or three sets and the overlap itself is the finding. Four sets cannot be drawn honestly as circles — that is when you move to the overlap matrix.</span></div>
+    <div class="ch-src">Reviewer overlap across two or three platforms. Three sets maximum — past that, use the intersection bars above.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">53</div><div class="ch-t">What reviews discuss, by campus</div>
+    <div class="ch-s">Six topics across three locations.</div>
+    <div class="vz" data-viz="rep-balloon"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> you cross two categorical variables and the counts vary by an order of magnitude. Area handles the range where a colour ramp would flatten the top end into one step.</span></div>
+    <div class="ch-src">Topic against location, area as count — the cross-tab that stays readable when most cells are small.</div>
+  </div>
+  </div>
+
+<div class="sec">Tables that carry charts<span>54–56</span></div>
+<div class="grid c2">
+  <div class="card chart">
+    <div class="ch-n">54</div><div class="ch-t">Prompt index</div>
+    <div class="ch-s">The tracked prompt set: stage, programme, visibility, weekly move and an eight-week trend.</div>
+    <div class="vz" data-viz="tbl-index"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the reader needs to scan many rows and act on one. A bar inside the cell makes the column comparable at a glance while the number stays exact — the pattern behind every rank-tracking table in this category.</span></div>
+    <div class="ch-src">The working table of an AI tracking platform. Prompts carry programme, topic, tag, stage and audience, so the same table filters into any of those cuts.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">55</div><div class="ch-t">Competitive leaderboard</div>
+    <div class="ch-s">The tracked set ranked by share of voice, with position, sentiment and citations.</div>
+    <div class="vz" data-viz="tbl-leaderboard"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one ranked list must carry several measures per row. Rank belongs in its own column with the direction of travel marked; our own row is the only one that gets emphasis.</span></div>
+    <div class="ch-src">The brand comparison table in Peec AI, Otterly and Profound. Average position is reported to one decimal because the differences are small.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">56</div><div class="ch-t">Top cited sources</div>
+    <div class="ch-s">Which domains AI answers cite, and the tone of the answers that cite them.</div>
+    <div class="vz" data-viz="tbl-sources"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a ranked table needs a distribution per row. A miniature five-point stack fits in a cell where a full chart would not, and it stays honest as long as every row sums to the same width.</span></div>
+    <div class="ch-src">Cited-source reporting with the five-point sentiment scale per source. Our own domain is marked; everything else is a third party we have to earn.</div>
+  </div>
+  </div>
+
+
+<div class="sec">Executive decision views<span>57–58</span></div>
+<div class="grid c2">
+  <div class="card chart">
+    <div class="ch-n">57</div><div class="ch-t">Channel scorecard</div>
+    <div class="ch-s">Five acquisition channels against five criteria that decide where effort goes.</div>
+    <div class="vz" data-viz="mck-harvey"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> the comparison is qualitative and the reader needs the whole matrix at a glance. Harvey balls carry an ordered judgement in five steps without implying false precision — if you have real numbers, use a heat table instead.</span></div>
+    <div class="ch-src">The qualitative scorecard used in strategy decks to compare options on criteria that have no common unit. Judgements, not measurements — state the rubric.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">58</div><div class="ch-t">Spend against where enrolments come from</div>
+    <div class="ch-s">Share of budget on the left, share of enrolments on the right, same six channels.</div>
+    <div class="vz" data-viz="mck-mirror"></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> two shares of the same set must be compared item by item and the mismatch is the recommendation. Back-to-back bars put the gap on one row; two separate pie charts would make the reader hold both in memory.</span></div>
+    <div class="ch-src">The value-pool against investment comparison behind most reallocation cases. Both sides sum to 100%, so the chart argues about mix, not scale.</div>
+  </div>
+  </div>
+
+
+<div class="sec">Kit chart primitives<span>59–67</span></div>
+<p class="lede">The nine marks <code>components.css</code> draws itself, rather than through a renderer: they are CSS and inline SVG a page can paste. Everything above is generated; these are the hand-written forms the kit guarantees — the line and column card, the ring, the donut, the treemap, the bubble pack, the heat strip, the sparkline row and the empty state.</p>
+<div class="grid c3">
+  <div class="card chart">
+    <div class="ch-n">59</div><div class="ch-t">Share of voice</div>
+    <div class="ch-s">Your share of AI answers against the peer set, Jan – Jul 2026.</div>
+    <svg viewBox="0 0 420 200" class="ch-c" data-om-raster>
+      <g class="grid"><path d="M40 20h360M40 65h360M40 110h360M40 155h360"/></g>
+      <path class="l1" d="M40 150 L100 138 L160 120 L220 96 L280 74 L340 52 L400 34"/>
+      <path class="l2" d="M40 162 L100 158 L160 150 L220 146 L280 138 L340 132 L400 128"/>
+      <path class="area" d="M40 150 L100 138 L160 120 L220 96 L280 74 L340 52 L400 34 L400 175 L40 175Z"/>
+      <circle class="mark" cx="400" cy="34" r="4.5"/>
+      <g class="axis"><text x="36" y="190">Jan</text><text x="156" y="190">Mar</text><text x="276" y="190">May</text><text x="386" y="190">Jul</text></g>
+    </svg>
+    <div class="row" style="margin-top:12px"><span class="badge up"><span class="pip"></span>You · 24%</span><span class="badge flat"><span class="pip"></span>Peer set · 11%</span></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> two series share a period and one of them is yours. <code>.l1</code> takes the fill area under it, so the tracked line reads as the subject and the peer line as the reference — never shade both.</span></div>
+    <div class="ch-src">The kit's line chart: <code>.ch-c</code> with <code>.grid</code>, <code>.l1</code> / <code>.l2</code>, <code>.area</code>, a <code>.mark</code> on the last point and <code>.axis</code> labels. Source: Manaferra AI Visibility Index, 128 tracked prompts.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">60</div><div class="ch-t">Prompts won by channel</div>
+    <div class="ch-s">Where answers cite you, by surface.</div>
+    <svg viewBox="0 0 420 200" class="ch-c" data-om-raster>
+      <g class="grid"><path d="M40 20h360M40 60h360M40 100h360M40 140h360M40 175h360"/></g>
+      <g>
+        <rect x="58" y="70" width="34" height="105" class="s1" data-tip="ChatGPT · 105 prompts won"/><rect x="112" y="46" width="34" height="129" class="s2" data-tip="Gemini · 129 prompts won"/>
+        <rect x="166" y="96" width="34" height="79" class="s3" data-tip="Perplexity · 79 prompts won"/><rect x="220" y="60" width="34" height="115" class="s4" data-tip="AI Overviews · 115 prompts won"/>
+        <rect x="274" y="118" width="34" height="57" class="s5" data-tip="Reddit · 57 prompts won"/><rect x="328" y="134" width="34" height="41" class="s6" data-tip="Social · 41 prompts won"/>
+      </g>
+      <g class="axis"><text x="58" y="190">GPT</text><text x="112" y="190">Gemini</text><text x="168" y="190">Perp.</text><text x="222" y="190">AIO</text><text x="278" y="190">Reddit</text><text x="332" y="190">Social</text></g>
+    </svg>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one measure is split across six or fewer named surfaces at a single point in time. The series classes <code>.s1</code>–<code>.s6</code> walk the mint ramp and skip steps, so no two adjacent bars are a shade apart.</span></div>
+    <div class="ch-src">The kit's column chart on <code>.ch-c</code>. Source: Manaferra engine sampling, July 2026.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">61</div><div class="ch-t">Index score</div>
+    <div class="ch-s">Composite visibility score out of 100, and the three inputs behind it.</div>
+    <div class="ringwrap">
+      <svg viewBox="0 0 120 120" class="ring" data-om-raster><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="11"/><circle class="val" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="124.1" data-tip="Index score · 62 of 100, +14 QoQ"/></svg>
+      <div class="ringval"><div class="stat">62</div><div class="ringsub">out of 100 · +14 QoQ</div></div>
+    </div>
+    <div class="stack" style="gap:11px">
+      <div><div class="row" style="justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span>Program pages</span><span>78%</span></div><div class="bar"><span style="width:78%"></span></div></div>
+      <div><div class="row" style="justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span>Third-party sources</span><span>46%</span></div><div class="bar"><span style="width:46%"></span></div></div>
+      <div><div class="row" style="justify-content:space-between;font-size:12.5px;margin-bottom:7px"><span>Peer communities</span><span>31%</span></div><div class="bar"><span style="width:31%"></span></div></div>
+    </div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one composite number is the headline and its inputs have to sit under it. A ring is a single value against a known maximum — it cannot carry a second series, and the figure in the middle does the reading, not the arc.</span></div>
+    <div class="ch-src">The kit's <code>.ring</code> gauge inside <code>.ringwrap</code>, with <code>.bar</code> tracks for the inputs. Source: Manaferra AI Visibility Index, Q2 2026.</div>
+  </div>
+</div>
+<div class="grid c3" style="margin-top:20px">
+  <div class="card chart">
+    <div class="ch-n">62</div><div class="ch-t">What the answer cited</div>
+    <div class="ch-s">Source type behind the first named institution, 2,412 answers.</div>
+    <div class="donutwrap" style="margin:16px 0 14px">
+      <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Source type behind the first named institution" data-om-raster>
+        <circle class="track" cx="60" cy="60" r="48" stroke-width="16"/>
+        <circle class="seg2 c1" cx="60" cy="60" r="48" stroke-width="16" stroke-dasharray="121 301" stroke-dashoffset="0" data-tip="Institution .edu page · 965 answers (40%)"/>
+        <circle class="seg2 c3" cx="60" cy="60" r="48" stroke-width="16" stroke-dasharray="83 301" stroke-dashoffset="-121" data-tip="Third-party ranking site · 675 answers (28%)"/>
+        <circle class="seg2" cx="60" cy="60" r="48" stroke-width="16" stroke-dasharray="60 301" stroke-dashoffset="-204" data-tip="Reddit or forum thread · 482 answers (20%)"/>
+        <circle class="seg2 c5" cx="60" cy="60" r="48" stroke-width="16" stroke-dasharray="37 301" stroke-dashoffset="-264" data-tip="News or press coverage · 290 answers (12%)"/>
+      </svg>
+    </div>
+    <div class="dleg">
+      <span data-tip="Institution .edu page · 965 answers"><i class="c1"></i>Institution .edu page<b>40%</b></span>
+      <span data-tip="Third-party ranking site · 675 answers"><i class="c3"></i>Ranking site<b>28%</b></span>
+      <span data-tip="Reddit or forum thread · 482 answers"><i class="c4"></i>Reddit or forum<b>20%</b></span>
+      <span data-tip="News or press coverage · 290 answers"><i class="c5"></i>News or press<b>12%</b></span>
+    </div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> four parts make up one whole and the total belongs in the middle. Past five or six slices, or when two are within a couple of points, use ranked bars instead — arc length is the hardest encoding to compare.</span></div>
+    <div class="ch-src">The kit's <code>.donut</code> with <code>.seg2</code> segments in <code>.donutwrap</code>. Source: Manaferra AI Visibility Index, 2,412 cited answers.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">63</div><div class="ch-t">Prompts by subject</div>
+    <div class="ch-s">How the 128 tracked prompts split across subject areas.</div>
+    <div class="tmap" style="height:242px;margin-top:16px">
+      <div class="tile2 c1" style="left:0;top:0;width:44%;height:58%" data-tip="Online programs · 49 of 128 prompts (38%)"><div class="t">Online programs</div><div class="v">38%</div></div>
+      <div class="tile2 c2" style="left:44%;top:0;width:32%;height:58%" data-tip="Nursing · 27 prompts (21%)"><div class="t">Nursing</div><div class="v">21%</div></div>
+      <div class="tile2 c3" style="left:76%;top:0;width:24%;height:58%" data-tip="MBA · 18 prompts (14%)"><div class="t">MBA</div><div class="v">14%</div></div>
+      <div class="tile2 c4" style="left:0;top:58%;width:30%;height:42%" data-tip="Psychology · 14 prompts (11%)"><div class="t">Psychology</div><div class="v">11%</div></div>
+      <div class="tile2 c5" style="left:30%;top:58%;width:26%;height:42%" data-tip="Education · 10 prompts (8%)"><div class="t">Education</div><div class="v">8%</div></div>
+      <div class="tile2 c6" style="left:56%;top:58%;width:24%;height:42%" data-tip="Data science · 6 prompts (5%)"><div class="t">Data science</div><div class="v">5%</div></div>
+      <div class="tile2 c6 sm" style="left:80%;top:58%;width:20%;height:42%" data-tip="Other subjects · 4 prompts (3%)"><div class="t">Other</div><div class="v">3%</div></div>
+    </div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a whole divides into seven or more unequal parts and the small ones still have to be visible and labelled. Tiles are area-proportional and ordered largest first; this is the categorical form, so the series colours apply and the sequential ramp does not.</span></div>
+    <div class="ch-src">The kit's <code>.tmap</code> with <code>.tile2</code> blocks — the CSS form, laid out by percentage. Source: Manaferra prompt library, 128 prompts, Q3 2026.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">64</div><div class="ch-t">Answers sampled by engine</div>
+    <div class="ch-s">7,876 answers collected across the quarter. Circle <em>area</em> carries the count, never the radius.</div>
+    <div class="viz pack" style="margin-top:16px">
+      <svg viewBox="0 0 380 250" role="img" aria-label="Answers sampled by engine" data-om-raster>
+        <circle class="bub c1" cx="106" cy="118" r="72" data-tip="ChatGPT · 3,840 answers (49%)"/><text class="blbl inv" x="106" y="122">ChatGPT</text>
+        <circle class="bub c3" cx="234" cy="88" r="52" data-tip="Gemini · 2,003 answers (25%)"/><text class="blbl inv" x="234" y="92">Gemini</text>
+        <circle class="bub" cx="242" cy="187" r="40" data-tip="Claude · 1,185 answers (15%)"/><text class="blbl" x="242" y="191">Claude</text>
+        <circle class="bub c5" cx="320" cy="145" r="28" data-tip="Copilot · 581 answers (7%)"/><text class="blbl" x="320" y="149">Copilot</text>
+        <circle class="bub c6" cx="326" cy="211" r="19" data-tip="Grok · 267 answers (3%)"/><text class="blbl" x="326" y="215">Grok</text>
+      </svg>
+    </div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a handful of named categories differ by an order of magnitude and a bar chart would leave the small ones invisible. A pack has no axis, so it shows proportion and nothing else — label every circle or put the figure in the hover.</span></div>
+    <div class="ch-src">The kit's <code>.viz.pack</code> with <code>.bub</code> circles and <code>.blbl</code> labels. Source: Manaferra engine sampler, 5 engines, Jul–Sep 2026.</div>
+  </div>
+</div>
+<div class="grid c3" style="margin-top:20px">
+  <div class="card chart">
+    <div class="ch-n">65</div><div class="ch-t">Prompt set crawled per week</div>
+    <div class="ch-s">The sequential ramp in one dimension: the share of the 128-prompt set that returned a usable answer each week.</div>
+    <div class="hstrip">
+      <div class="heat"><i class="s2" data-tip="Week 18 · 41% of prompts crawled"></i><i class="s2" data-tip="Week 19 · 46%"></i><i class="s3" data-tip="Week 20 · 58%"></i><i class="s4" data-tip="Week 21 · 71%"></i><i class="s2" data-tip="Week 22 · 44% — ChatGPT rate limit"></i><i class="s1" data-tip="Week 23 · 28% — ChatGPT rate limit"></i><i class="s3" data-tip="Week 24 · 62%"></i><i class="s5" data-tip="Week 25 · 84%"></i><i class="s6" data-tip="Week 26 · 96%"></i><i class="s6" data-tip="Week 27 · 98%"></i><i class="s5" data-tip="Week 28 · 88%"></i><i class="s4" data-tip="Week 29 · 74%"></i></div>
+      <div class="hticks"><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span></div>
+    </div>
+    <div class="vleg"><span>0%</span><span class="steps2"><i style="background:var(--mf-seq-1)"></i><i style="background:var(--mf-seq-2)"></i><i style="background:var(--mf-seq-3)"></i><i style="background:var(--mf-seq-4)"></i><i style="background:var(--mf-seq-5)"></i><i style="background:var(--mf-seq-6)"></i></span><span>100%</span><span>Week number, 2026</span></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> one ordered measure runs along a single axis and exact values do not matter — operational coverage, crawl health, capacity. The strip needs ticks: an unlabelled ramp cannot be read.</span></div>
+    <div class="ch-src">The kit's <code>.heat</code> strip, six steps of 17 points each. Source: Manaferra crawl log, weeks 18–29.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">66</div><div class="ch-t">Average answer position</div>
+    <div class="ch-s">Eight weeks per institution, lower is better.</div>
+    <div class="spklist">
+      <div class="spkrow" data-tip="Northfield University · position 4.1 → 2.2 over 8 weeks">
+        <div class="spkt"><span>Northfield</span><b>2.2 ▲</b></div>
+        <svg class="sparkl" viewBox="0 0 200 34" preserveAspectRatio="none" data-om-raster><path class="ar" d="M0 26L28 22 56 24 84 15 112 18 140 9 168 12 200 5V34H0Z"/><path class="ln" d="M0 26L28 22 56 24 84 15 112 18 140 9 168 12 200 5"/></svg>
+      </div>
+      <div class="spkrow" data-tip="Harbor Institute · position 2.8 → 5.6 over 8 weeks">
+        <div class="spkt"><span>Harbor Inst.</span><b>5.6 ▼</b></div>
+        <svg class="sparkl down" viewBox="0 0 200 34" preserveAspectRatio="none" data-om-raster><path class="ar" d="M0 8L28 12 56 10 84 18 112 15 140 24 168 22 200 29V34H0Z"/><path class="ln" d="M0 8L28 12 56 10 84 18 112 15 140 24 168 22 200 29"/></svg>
+      </div>
+      <div class="spkrow" data-tip="Lakeside College · position 4.4 → 4.5 over 8 weeks">
+        <div class="spkt"><span>Lakeside</span><b>4.5 —</b></div>
+        <svg class="sparkl flat" viewBox="0 0 200 34" preserveAspectRatio="none" data-om-raster><path class="ln" d="M0 18L28 17 56 19 84 17 112 18 140 17 168 19 200 18"/></svg>
+      </div>
+    </div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> direction is the whole message and the space is a table row. A sparkline has no axis, so it cannot be read for values — the end figure beside it does that. Mint rises, clay falls, grey holds.</span></div>
+    <div class="ch-src">The kit's <code>.sparkl</code>, with <code>.down</code> and <code>.flat</code> for the other two directions. Source: Manaferra weekly crawl, weeks 22–29.</div>
+  </div>
+  <div class="card chart">
+    <div class="ch-n">67</div><div class="ch-t">Empty state</div>
+    <div class="ch-s">Every chart needs one.</div>
+    <div class="viz" style="margin-top:18px"><div class="vempty">No states matched “graduate nursing” with 20+ sampled prompts.<br>Widen the date range or drop the program filter.</div></div>
+    <div class="ch-w"><i></i><span><b>Use this when</b> a filter matches nothing. One sentence on what is missing, one on the way out — never an axis with no marks, never a spinner that has already finished, and never inside a chart that did return data.</span></div>
+    <div class="ch-src">The kit's <code>.vempty</code>, sized by the <code>.viz</code> it replaces so the card does not change height.</div>
+  </div>
+</div>
+
+
+<script src="../../preview/dataviz/viz-core.js"></script>
+<script src="../../preview/dataviz/viz-basics.js"></script>
+<script src="../../preview/dataviz/viz-tables.js"></script>
+<script src="../../preview/dataviz/viz-search.js"></script>
+<script src="../../preview/dataviz/viz-ai.js"></script>
+<script src="../../preview/dataviz/viz-ads.js"></script>
+<script src="../../preview/dataviz/viz-leads.js"></script>
+<script src="../../preview/dataviz/viz-enroll.js"></script>
+<script src="../../preview/dataviz/viz-journey.js"></script>
+<script src="../../preview/dataviz/viz-reputation.js"></script>
+<script src="../../preview/dataviz/viz-exec.js"></script>
+<script src="../../preview/dataviz/viz-sentiment.js"></script>
+<script src="../../preview/dataviz/viz-track.js"></script>
+</body></html>

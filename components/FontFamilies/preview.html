@@ -1,0 +1,63 @@
+<!-- @dsCard group="Type" height=760 width=900 subtitle="Every cut of Season Mix and Basier Square" page -->
+<!doctype html>
+<script>/* This card was drawn against the token layer only: it never loaded the component layer. The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the card renders as designed. */
+(function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
+function all(){[].forEach.call(document.styleSheets,strip);(document.adoptedStyleSheets||[]).forEach(strip)}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='LINK')n.addEventListener('load',all)})});all()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<html>
+<head><meta charset="utf-8"><style>
+body{margin:0;padding:28px 30px;background:#FFFAF6;font-family:var(--font-sans);color:#041F1D;}
+h2{font-family:var(--font-display);font-weight:400;font-size:26px;margin:0 0 2px;letter-spacing:-0.02em;}
+.sub{font-size:13px;color:#8A8A8A;margin:0 0 22px;letter-spacing:-0.01em;}
+.fam{margin-bottom:30px;}
+.fam > .name{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#40B5A9;padding-bottom:8px;border-bottom:1px solid rgb(var(--mf-ink-rgb) / 0.141);margin-bottom:6px;}
+table{width:100%;border-collapse:collapse;}
+td{padding:9px 0;border-bottom:1px solid rgb(var(--mf-ink-rgb) / 0.06);vertical-align:baseline;}
+td.meta{width:190px;font-size:12px;color:#8A8A8A;letter-spacing:-0.01em;white-space:nowrap;}
+td.spec{font-size:27px;line-height:1.2;letter-spacing:-0.02em;}
+.serif td.spec{font-family:var(--font-display);}
+.sans td.spec{font-family:var(--font-sans);}
+.note{font-size:12px;color:#8A8A8A;line-height:1.55;letter-spacing:-0.01em;max-width:760px;}
+.note b{color:#041F1D;font-weight:600;}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#FFFAF6}</style>
+</head>
+<body>
+<h2>Font families &amp; weights</h2>
+<p class="sub">Both families are installed in full. Deck and product usage stays on Regular 400 and SemiBold 600.</p>
+
+<div class="fam">
+  <div class="name">Season Mix — display</div>
+  <table class="serif">
+    <tr><td class="meta">Light 300</td><td class="spec" style="font-weight:300">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Light 300 Italic</td><td class="spec" style="font-weight:300;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Regular 400</td><td class="spec" style="font-weight:400">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Regular 400 Italic</td><td class="spec" style="font-weight:400;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Medium 500</td><td class="spec" style="font-weight:500">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Medium 500 Italic</td><td class="spec" style="font-weight:500;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">SemiBold 600</td><td class="spec" style="font-weight:600">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">SemiBold 600 Italic</td><td class="spec" style="font-weight:600;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Bold 700</td><td class="spec" style="font-weight:700">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Bold 700 Italic</td><td class="spec" style="font-weight:700;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Heavy 800</td><td class="spec" style="font-weight:800">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Heavy 800 Italic</td><td class="spec" style="font-weight:800;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+  </table>
+</div>
+
+<div class="fam">
+  <div class="name">Basier Square — text, UI and data</div>
+  <table class="sans">
+    <tr><td class="meta">Regular 400</td><td class="spec" style="font-weight:400">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Regular 400 Italic</td><td class="spec" style="font-weight:400;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Medium 500</td><td class="spec" style="font-weight:500">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Medium 500 Italic</td><td class="spec" style="font-weight:500;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">SemiBold 600</td><td class="spec" style="font-weight:600">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">SemiBold 600 Italic</td><td class="spec" style="font-weight:600;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Bold 700</td><td class="spec" style="font-weight:700">Ecosystem, Signals, Clarity</td></tr>
+    <tr><td class="meta">Bold 700 Italic</td><td class="spec" style="font-weight:700;font-style:italic">Ecosystem, Signals, Clarity</td></tr>
+  </table>
+</div>
+
+<p class="note"><b>How to call them.</b> <code>font-family: var(--font-display)</code> for Season Mix, <code>var(--font-sans)</code> for Basier Square, then a numeric <code>font-weight</code> from the tables above. Every face is declared truthfully, so 500 gets Medium and 600 gets SemiBold — no synthetic bolding.</p>
+</body></html>

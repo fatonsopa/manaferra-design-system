@@ -1,0 +1,424 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Dashboard layer" subtitle="metrics band · option list · ranked lists · record drawer · compact dialog and table" viewport="1400x4980" -->
+<html>
+<head><meta charset="utf-8"><title>Manaferra — Dashboard layer</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-sans);padding:30px 32px 44px;letter-spacing:-0.01em}
+h1{font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1.1;letter-spacing:-0.02em;margin:0 0 8px}
+.lede{font-size:13px;color:var(--fg-muted);margin:0 0 8px;line-height:1.6;max-width:900px;text-wrap:pretty}
+.sec{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-accent);padding-bottom:8px;border-bottom:1px solid var(--border);margin:34px 0 18px}
+.cap{font-size:11.5px;line-height:1.6;color:var(--fg-muted);margin:12px 0 0;max-width:900px;text-wrap:pretty}
+.cap b{color:var(--fg);font-weight:500}
+.cap code,.lede code{font-size:11px;background:var(--mf-code-inline-bg);padding:1px 5px;border-radius:4px}
+.lbl{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:18px}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+</style></head>
+<body>
+<h1>Dashboard layer</h1>
+<p class="lede">The parts a data dashboard needs that the marketing-scale kit did not carry, all of them a modifier or a child of something that already existed: a compact rung for cards and dialogs, the headline metrics band, the one option list every picker uses, the record lists inside a wide drawer, and the hover machinery that makes a chart readable rather than decorative. Every object here is §12 of <code>components.css</code>.</p>
+
+<div class="sec">Headline metrics · <code>.kstrip</code></div>
+<div class="kstrip">
+  <section class="kc">
+    <div class="kl">Visibility <svg class="ki" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div>
+    <div class="kv">8.1%<span class="dl">+8.1%</span></div>
+  </section>
+  <section class="kc">
+    <div class="kl">Average position</div>
+    <div class="kv">#3.1<span class="dl dn">−0.4</span></div>
+  </section>
+  <section class="kc">
+    <div class="kl">Prompts tracked</div>
+    <div class="kv">128<span class="dl">+12</span></div>
+  </section>
+  <section class="kc">
+    <div class="kl">Top cited domain</div>
+    <div class="kv">usnews.com<span class="dl flat">13%</span></div>
+  </section>
+  <section class="kc">
+    <div class="kl">Answers sampled</div>
+    <div class="kv">7,876<span class="dl">+1,204</span></div>
+  </section>
+</div>
+<div class="kstrip sm" style="margin-top:20px">
+  <section class="kc"><div class="kl">Status</div><div class="kv"><span class="pip"></span>Active</div></section>
+  <section class="kc"><div class="kl">Previous set</div><div class="kv"><span class="pip off"></span>Stopped</div></section>
+  <section class="kc"><div class="kl">First seen</div><div class="kv">Mar 24, 2026, 8:36am</div></section>
+  <section class="kc"><div class="kl">Topic</div><div class="kv">Online MBA</div></section>
+  <section class="kc"><div class="kl">Stage</div><div class="kv">Shortlist</div></section>
+  <section class="kc"><div class="kl">Engines</div><div class="kv">5 of 6</div></section>
+</div>
+<p class="cap"><b>One band, not N cards.</b> Headline figures belong to each other, so they share one bordered box split by hairlines and sit on <code>--m1</code> — the row then reads apart from the white cards under it. Cells wrap to a second row on a narrow screen. <code>.kstrip.sm</code> is the same band holding facts rather than figures: 14px values, up to eight per row, and a value that does not fit wraps instead of being cut.</p>
+
+<div class="sec">Compact cards &amp; the card title row · <code>.card.sm</code> · <code>.chhd</code></div>
+<div class="pgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <section class="card sm"><div class="kpi-lbl">Total prompts</div><div class="stat">128<small>+12 this week</small></div></section>
+  <section class="card sm"><div class="kpi-lbl">Answers won</div><div class="stat">41<small>32% of set</small></div></section>
+  <section class="card sm"><div class="kpi-lbl">Citations</div><div class="stat">2,412<small>+18%</small></div></section>
+  <section class="card sm"><div class="kpi-lbl">Domains cited</div><div class="stat">316<small>+9</small></div></section>
+</div>
+<div class="pgrid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px">
+  <section class="card chart sm">
+    <div class="chhd">
+      <div><div class="ch-t">Prompts by stage</div><div class="ch-s">Tracked prompts by stage of the student journey.</div></div>
+      <span class="pop"><button type="button" class="more sm" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="menu xs"><button type="button" class="it">Export CSV</button><button type="button" class="it">Export PNG</button><button type="button" class="it">Copy link</button></div></span>
+    </div>
+    <div class="viz" style="display:flex;align-items:center;gap:20px">
+      <div class="donutwrap sm">
+        <svg class="donut" viewBox="0 0 130 130" data-om-raster>
+          <circle class="seg2 h6" cx="65" cy="65" r="52" stroke-width="20" stroke-dasharray="128 327" stroke-dashoffset="0"/>
+          <circle class="seg2 h2" cx="65" cy="65" r="52" stroke-width="20" stroke-dasharray="149 327" stroke-dashoffset="-128"/>
+          <circle class="seg2 h5" cx="65" cy="65" r="52" stroke-width="20" stroke-dasharray="78 327" stroke-dashoffset="-277"/>
+        </svg>
+        <div class="dc"><b>128</b><span>prompts</span></div>
+      </div>
+      <ul class="vleg col share">
+        <li class="nd"><i class="h6"></i><span class="lb">Discovery</span><span class="tr"><i class="sb h6" style="width:39%"></i></span><b>50</b><small>39%</small></li>
+        <li class="nd"><i class="h2"></i><span class="lb">Shortlist</span><span class="tr"><i class="sb h2" style="width:46%"></i></span><b>58</b><small>46%</small></li>
+        <li class="nd"><i class="h5"></i><span class="lb">Decision</span><span class="tr"><i class="sb h5" style="width:15%"></i></span><b>20</b><small>15%</small></li>
+      </ul>
+    </div>
+    <div class="ch-f"><span>Source: Manaferra prompt library, Q3 2026.</span><span class="ch-m"><svg viewBox="0 0 22 19" fill="currentColor"><path d="M0 0.00809825V2.68322H2.67512V18.9391H5.35564V3.81967L10.2429 18.9404H13.632L18.5193 3.81967V18.9404H21.1958V0H17.0185L11.9368 15.8739L6.85786 0L0 0.00809825Z"/></svg></span></div>
+  </section>
+  <section class="card chart sm">
+    <div class="chhd">
+      <div><div class="ch-t">Visibility by institution</div><div class="ch-s">Share of first answers naming each of the tracked set.</div></div>
+      <span class="pop"><button type="button" class="more sm" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="menu xs"><button type="button" class="it">Export CSV</button><button type="button" class="it">Export PNG</button></div></span>
+    </div>
+    <div class="viz">
+      <ul class="hbars">
+        <li class="r own" tabindex="0"><span class="l">Northfield University</span><span class="t"><span class="b" style="width:100%"></span><span class="v">74</span></span></li>
+        <li class="r" tabindex="0"><span class="l">Northgate State</span><span class="t"><span class="b" style="width:82%"></span><span class="v">61</span></span></li>
+        <li class="r" tabindex="0"><span class="l">Harbor Institute</span><span class="t"><span class="b" style="width:74%"></span><span class="v">55</span></span></li>
+        <li class="r" tabindex="0"><span class="l">Lakeside College</span><span class="t"><span class="b" style="width:65%"></span><span class="v">48</span></span></li>
+        <li class="r dim" tabindex="0"><span class="l">Fairmount University</span><span class="t"><span class="b" style="width:50%"></span><span class="v">37</span></span></li>
+        <li class="r dim" tabindex="0"><span class="l">Ridgeway College</span><span class="t"><span class="b" style="width:39%"></span><span class="v">29</span></span></li>
+      </ul>
+    </div>
+    <div class="ch-f"><span>Source: Manaferra AI Visibility Index, 128 prompts × 5 engines.</span><span class="ch-m"><svg viewBox="0 0 22 19" fill="currentColor"><path d="M0 0.00809825V2.68322H2.67512V18.9391H5.35564V3.81967L10.2429 18.9404H13.632L18.5193 3.81967V18.9404H21.1958V0H17.0185L11.9368 15.8739L6.85786 0L0 0.00809825Z"/></svg></span></div>
+  </section>
+</div>
+<p class="cap"><b>The ⋯ sits on the title's line.</b> <code>.chhd</code> pulls the 26px trigger into the card's padding so the title keeps the position it has in a card with no actions. <code>.hbars</code> shares one label column across every row, as wide as the longest label and capped at 45%, so the bars start where the labels end instead of leaving an empty band. <code>.r.own</code> bolds the tracked institution; <code>.r.dim</code> fades the rows that are not hovered.</p>
+
+<div class="sec">Ranked lists with the label inside the bar · <code>.rbars</code></div>
+<div class="pgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <section class="card sm rpanel">
+    <div class="rph"><b>Cited domains</b><div class="segs xs"><button type="button" class="seg on">Top</button><button type="button" class="seg">New</button><button type="button" class="seg">Trending</button><button type="button" class="seg">Losing</button></div></div>
+    <ul class="rbars ch">
+      <li class="rhd" aria-hidden="true"><span>Domain</span><span>Change</span><span>Share</span></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:100%"></i><span class="lb"><span class="dot h2"></span><span class="tx">usnews.com</span></span></span><span class="dt">+12</span><span class="v">13%<span class="tip float" data-side="top" role="tooltip">471 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:78%"></i><span class="lb"><span class="dot h5"></span><span class="tx">niche.com</span></span></span><span class="dt">+4</span><span class="v">10%<span class="tip float" data-side="top" role="tooltip">362 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:62%"></i><span class="lb"><span class="dot h8"></span><span class="tx">reddit.com</span></span></span><span class="dt dn">−4</span><span class="v">8%<span class="tip float" data-side="top" role="tooltip">290 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:64%"></i><span class="lb"><span class="dot h4"></span><span class="tx">collegefactual.com</span></span></span><span class="dt flat">0</span><span class="v">6%<span class="tip float" data-side="top" role="tooltip">218 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:52%"></i><span class="lb"><span class="dot h6"></span><span class="tx">gradschoolhub.com</span></span></span><span class="dt dn">−2</span><span class="v">4%<span class="tip float" data-side="top" role="tooltip">154 retrievals</span></span></a></li>
+    </ul>
+  </section>
+  <section class="card sm rpanel">
+    <div class="rph"><b>Cited pages</b><div class="segs xs"><button type="button" class="seg on">Top</button><button type="button" class="seg">New</button></div></div>
+    <ul class="rbars">
+      <li class="rhd" aria-hidden="true"><span>Page</span><span>Share</span></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:96%"></i><span class="lb"><span class="tx">Best Online MBA Programs of 2027</span></span></span><span class="v">9%<span class="tip float" data-side="top" role="tooltip">326 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:88%"></i><span class="lb"><span class="tx">Best Business Schools — Part-Time</span></span></span><span class="v">7%<span class="tip float" data-side="top" role="tooltip">241 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:100%"></i><span class="lb"><span class="tx">Northfield University — MBA admissions</span></span></span><span class="v">5%<span class="tip float" data-side="top" role="tooltip">189 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:92%"></i><span class="lb"><span class="tx">Is an online MBA worth it? (thread)</span></span></span><span class="v">3%<span class="tip float" data-side="top" role="tooltip">128 retrievals</span></span></a></li>
+      <li class="r"><a class="ra" href="#"><span class="rb"><i style="width:76%"></i><span class="lb"><span class="tx">GMAT waiver policies compared</span></span></span><span class="v">2%<span class="tip float" data-side="top" role="tooltip">81 retrievals</span></span></a></li>
+    </ul>
+  </section>
+</div>
+<p class="cap"><b>The bar is mint-100, and that is a decision.</b> Text sits on the bar in this form — for domains and page titles, labels are too long to stand outside it — so the bar has to stay light enough to hold type. Mint-50 was tried and is too close to the white card to see, harder still for colour-blind readers; the chart series colour was tried and rejected for contrast. Hover deepens one step to mint-200. The value keeps the share and puts the raw count in a floating tooltip, so a row is never two numbers wide.</p>
+
+<div class="sec">Named lines &amp; the chips that pick them · <code>.ch-c .ln.h1…h10</code> · <code>.schips</code></div>
+<section class="card chart sm">
+  <div class="chhd">
+    <div><div class="ch-t">Share of answers by domain</div><div class="ch-s">Five cited domains over eight weeks. Hover a line to bring it forward.</div></div>
+    <span class="pop"><button type="button" class="more sm" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="menu xs"><button type="button" class="it">Export CSV</button></div></span>
+  </div>
+  <svg class="ch-c fill" viewBox="0 0 1000 240" data-om-raster>
+    <g class="grid"><path d="M40 20h740M40 72h740M40 124h740M40 176h740"/></g>
+    <text class="axis end" x="34" y="24">16%</text><text class="axis end" x="34" y="76">12%</text><text class="axis end" x="34" y="128">8%</text><text class="axis end" x="34" y="180">4%</text>
+    <path class="ln h2" d="M40 128 L145 118 L250 104 L355 96 L460 78 L565 66 L670 54 L780 44"/>
+    <path class="ln h5" d="M40 150 L145 146 L250 140 L355 132 L460 128 L565 118 L670 112 L780 106"/>
+    <path class="ln h8" d="M40 116 L145 120 L250 126 L355 128 L460 134 L565 137 L670 140 L780 142"/>
+    <path class="ln h4" d="M40 172 L145 170 L250 173 L355 168 L460 170 L565 167 L670 165 L780 164"/>
+    <path class="ln h6" d="M40 190 L145 188 L250 190 L355 187 L460 188 L565 187 L670 186 L780 186"/>
+    <text class="lnl h2" x="788" y="47">usnews.com</text>
+    <text class="lnl h5" x="788" y="109">niche.com</text>
+    <text class="lnl h8" x="788" y="145">reddit.com</text>
+    <text class="lnl h4" x="788" y="167">collegefactual.com</text>
+    <text class="lnl h6" x="788" y="189">gradschoolhub.com</text>
+    <path class="guide" d="M565 20V200"/>
+    <circle class="pt h2" cx="565" cy="66" r="4"/><circle class="pt h5" cx="565" cy="118" r="4"/>
+    <g class="axis mid"><text x="40" y="216">W22</text><text x="250" y="216">W24</text><text x="460" y="216">W26</text><text x="670" y="216">W28</text></g>
+  </svg>
+  <div class="schips">
+    <span class="chip xs light"><button type="button" class="cl"><i class="sw h2"></i>usnews.com</button><button type="button" class="cx" aria-label="Remove usnews.com"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
+    <span class="chip xs light"><button type="button" class="cl"><i class="sw h5"></i>niche.com</button><button type="button" class="cx" aria-label="Remove niche.com"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
+    <span class="chip xs light"><button type="button" class="cl"><i class="sw h8"></i>reddit.com</button><button type="button" class="cx" aria-label="Remove reddit.com"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
+    <span class="chip xs light"><button type="button" class="cl"><i class="sw h4"></i>collegefactual.com</button><button type="button" class="cx" aria-label="Remove collegefactual.com"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
+    <span class="chip xs light"><button type="button" class="cl"><i class="sw h6"></i>gradschoolhub.com</button><button type="button" class="cx" aria-label="Remove gradschoolhub.com"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
+    <button type="button" class="chip xs out add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a domain</button>
+  </div>
+</section>
+<p class="cap"><b>Two shades, two jobs.</b> The categorical palette carries a <code>-fg</code> and a <code>-strong</code> value per hue. A line takes <code>-strong</code>: ten <code>-fg</code> lines are too dark and too alike to tell apart, because those are text colours. An area fill — a donut segment, a tooltip ground, a legend swatch — takes <code>-fg</code>. A legend placed under a line chart takes <code>.vleg.strong</code> so its dots match the lines they name. Assign hues in the order <b>2, 5, 8, 4, 6, 3, 10, 9, 7, 1</b> and neighbouring lines stay far apart.</p>
+<div class="panel" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:34px">
+  <div><div class="lbl">Legend beside a donut · <code>-fg</code></div><ul class="vleg col" style="font-size:12.5px"><li class="nd"><i class="h2"></i>Shortlist<b>58</b></li><li class="nd"><i class="h5"></i>Decision<b>20</b></li><li class="nd"><i class="h8"></i>Discovery<b>50</b></li></ul></div>
+  <div><div class="lbl">Legend beside lines · <code>.vleg.strong</code></div><ul class="vleg col strong" style="font-size:12.5px"><li class="nd"><i class="h2"></i>usnews.com<b>13%</b></li><li class="nd"><i class="h5"></i>niche.com<b>10%</b></li><li class="nd"><i class="h8"></i>reddit.com<b>8%</b></li></ul></div>
+  <div><div class="lbl">Categorical badges · <code>.badge.h1…h10</code></div><div class="row" style="gap:6px;max-width:420px"><span class="badge xs h2">Blue</span><span class="badge xs h5">Rust</span><span class="badge xs h8">Green</span><span class="badge xs h4">Purple</span><span class="badge xs h6">Ochre</span><span class="badge xs h3">Indigo</span><span class="badge xs h10">Plum</span><span class="badge xs h9">Cyan</span><span class="badge xs h7">Olive</span><span class="badge xs h1">Teal</span></div></div>
+  <div><div class="lbl">Series badges · <code>.badge.c1…c6</code></div><div class="row" style="gap:6px"><span class="badge xs c1">Step 1</span><span class="badge xs c2">2</span><span class="badge xs c3">3</span><span class="badge xs c4">4</span><span class="badge xs c5">5</span><span class="badge xs c6">6</span></div></div>
+  <div><div class="lbl">Yes / no · <code>.badge.ok</code> <code>.badge.no</code></div><div class="row" style="gap:6px"><span class="badge xs ok">Mentioned</span><span class="badge xs no">Not mentioned</span></div></div>
+</div>
+
+<div class="sec">The option list every picker uses · <code>.olist</code> in <code>.menu.olp</code></div>
+<div class="row" style="gap:24px;align-items:flex-start">
+  <div class="menu xs olp" style="position:static;display:flex;width:300px">
+    <div class="olist">
+      <div class="oq">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" placeholder="Search tags" aria-label="Search tags">
+        <button type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <button type="button" class="oall"><span class="check on"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>Select all tags <span class="ocount">12</span></button>
+      <div class="ols" role="listbox">
+        <div class="osec">
+          <div class="ogrp">Custom tags</div>
+          <button type="button" class="oo on" role="option" aria-selected="true"><span class="check on"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="opill" style="background:var(--mf-categorical-5-bg);color:var(--mf-categorical-5-fg)">Biology</span><span class="ocount">9</span></button>
+          <button type="button" class="oo" role="option" aria-selected="false"><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="olb">Economics</span><span class="ocount">8</span></button>
+          <button type="button" class="oo" role="option" aria-selected="false"><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="olb">Online MBA</span><span class="ocount">21</span></button>
+        </div>
+        <div class="osec">
+          <div class="ogrp">Cited pages</div>
+          <button type="button" class="oo" role="option" aria-selected="false"><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg></span><span class="olb two"><span class="ot">Best Business Schools of 2027</span><span class="osub">www.usnews.com/best-graduate-schools/top-business-schools</span></span></button>
+          <button type="button" class="oo" role="option" aria-selected="false"><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg></span><span class="olb two"><span class="ot">Part-Time MBA Rankings</span><span class="osub">www.niche.com/colleges/rankings/part-time-mba</span></span></button>
+        </div>
+      </div>
+      <div class="ofoot"><button type="button" class="oo"><span class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><span class="olb">Add a tag</span></button></div>
+    </div>
+  </div>
+  <div class="menu xs olp" style="position:static;display:flex;width:260px">
+    <div class="olist one">
+      <div class="oq">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" placeholder="Search engines" aria-label="Search engines">
+      </div>
+      <div class="ols" role="listbox">
+        <button type="button" class="oo none" role="option" aria-selected="false"><span class="olb">Any engine</span></button>
+        <button type="button" class="oo on" role="option" aria-selected="true"><span class="olb">ChatGPT</span><svg class="otick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button type="button" class="oo" role="option" aria-selected="false"><span class="olb">Gemini</span></button>
+        <button type="button" class="oo" role="option" aria-selected="false"><span class="olb">Claude</span></button>
+        <button type="button" class="oo" role="option" aria-selected="false"><span class="olb">Perplexity</span></button>
+        <button type="button" class="oo" role="option" aria-selected="false"><span class="olb">Copilot</span></button>
+      </div>
+      <div class="oempty" hidden>No engine matches that name</div>
+    </div>
+  </div>
+  <div class="panel" style="flex:1;min-width:260px">
+    <div class="lbl">Why one list</div>
+    <p class="cap" style="margin:0"><b>Every picker in the product is this list.</b> Search, select-all, sections, a checkbox when several can be chosen and a tick when one can, an icon or a coloured pill, a count on the right, and a two-line option when a page needs its URL under its title. The kit's <code>.menu .it</code> row carries a tick and nothing else, so each screen was inventing the rest.</p>
+    <p class="cap"><b>The checkbox is the kit's <code>.check</code></b>, at 15px. A picker-only checkbox in the reverse colours was proposed and dropped — one checkbox look in the system.</p>
+    <p class="cap"><b><code>.menu.olp</code> is the panel wearing it:</b> no padding, and the list scrolls rather than the panel, so search and select-all stay put while the options move. A panel portalled to <code>&lt;body&gt;</code> over an open dialog adds <code>.over</code> to clear the dialog's layer.</p>
+  </div>
+</div>
+
+<div class="sec">Compact dialog · <code>.modal.compact.ml</code> · <code>.steps.sm</code> · <code>.fgrid</code></div>
+<div class="stagepane" style="height:500px">
+  <div class="scrim"></div>
+  <div class="modal ml compact">
+    <h4>Add prompts</h4>
+    <p>One prompt per line, up to fifty at a time.</p>
+    <ol class="steps sm">
+      <li class="step done"><span class="n">1</span>Upload</li>
+      <li class="ln"></li>
+      <li class="step now"><span class="n">2</span>Map columns</li>
+      <li class="ln"></li>
+      <li class="step"><span class="n">3</span>Confirm</li>
+    </ol>
+    <div class="fgrid">
+      <div class="fld full">
+        <label class="req" for="dl-p">Prompts</label>
+        <p class="hint">One per line. Blank lines are skipped.</p>
+        <textarea id="dl-p" class="field xs" rows="3">best online MBA for working parents
+accredited online MBA no GMAT</textarea>
+      </div>
+      <div class="fld"><label for="dl-tags">Tags</label><div class="tokens xs"><span class="tok">Online MBA <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="tok">Shortlist <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span><input id="dl-tags" type="text" placeholder="Add a tag"></div></div>
+      <div class="fld"><label for="dl-file">Or upload a file</label>
+        <label class="drop sm" for="dl-file">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg>
+          <div class="t">prompts.csv <button type="button" class="dx" aria-label="Remove file"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+          <div class="s">CSV, up to 500 rows</div>
+          <input id="dl-file" type="file" hidden>
+        </label>
+      </div>
+    </div>
+    <div class="macts"><span class="snote"><span class="spin xs"></span>3 of 5 columns mapped</span><button type="button" class="btn out xs">Back</button><button type="button" class="btn xs">Continue</button></div>
+    <button type="button" class="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+<p class="cap"><b>608px, between the kit's 560 and 760.</b> <code>.modal.ml</code> is <code>.lg</code> less 20% — the width a two-column form needs without the empty margins a 760px dialog leaves. <code>.fgrid</code> is that form: two columns, <code>.full</code> for a field that spans, one column under 640px. <code>.fld</code> gives a label a class form, because the bare <code>label</code> rule can never ship in a slice. The stepper sits under the title as its own row, sized to its content rather than stretched, and <code>.macts .snote</code> puts the progress line beside the buttons — with <code>.spin.xs</code>, the 12px ring, when it is still counting. <a class="link ul" href="#">Download the CSV template</a> is <code>.link.ul</code>: underlined at rest, because it stands beside a primary surface.</p>
+
+<div class="sec">Compact table, page cells &amp; columns off the right edge</div>
+<div class="tc xs" style="position:relative">
+  <div class="tcscroll" style="overflow:auto">
+    <table style="min-width:1580px">
+      <thead><tr><th style="width:46%">Page</th><th style="width:15%">Site</th><th style="width:17%">Schools named</th><th class="num" style="width:11%">Retrievals</th><th class="num" style="width:11%">Share</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tc-wrap"><span class="pgcell"><img src="../assets/logo-symbol-m.svg" width="18" height="18" alt=""><a class="pgtx" href="#"><span class="one">Best Business Schools of 2027</span><span class="sub">www.usnews.com/best-graduate-schools/top-business-schools</span></a><a class="ext" href="#" aria-label="Open the page"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></span></td>
+          <td><a class="ncell" href="#"><img src="../assets/logo-symbol-m.svg" width="18" alt=""><span>usnews.com</span></a></td>
+          <td><span class="lgrp"><a href="#" title="Northfield University"><img src="../assets/logo-symbol-m.svg" width="18" alt="Northfield University"></a><a href="#" title="Harbor Institute"><img src="../assets/logo-symbol-m.svg" width="18" alt="Harbor Institute"></a><span class="lmore" title="Lakeside College, Ridgeway College">+2</span></span></td>
+          <td class="num">471</td><td class="num">13%</td>
+        </tr>
+        <tr>
+          <td class="tc-wrap"><span class="pgcell"><img src="../assets/logo-symbol-m.svg" width="18" height="18" alt=""><a class="pgtx" href="#"><span class="one">Part-Time MBA Rankings</span><span class="sub">www.niche.com/colleges/rankings/part-time-mba</span></a><a class="ext" href="#" aria-label="Open the page"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></span></td>
+          <td><a class="ncell" href="#"><img src="../assets/logo-symbol-m.svg" width="18" alt=""><span>niche.com</span></a></td>
+          <td><span class="lgrp"><a href="#" title="Northgate State"><img src="../assets/logo-symbol-m.svg" width="18" alt="Northgate State"></a><span class="lmore" title="Fairmount University">+1</span></span></td>
+          <td class="num">362</td><td class="num">10%</td>
+        </tr>
+        <tr>
+          <td class="tc-wrap"><span class="pgcell"><img src="../assets/logo-symbol-m.svg" width="18" height="18" alt=""><a class="pgtx" href="#"><span class="one">Is an online MBA worth it?</span><span class="sub">www.reddit.com/r/gradadmissions/comments/online-mba-worth-it</span></a><a class="ext" href="#" aria-label="Open the page"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></span></td>
+          <td><a class="ncell" href="#"><img src="../assets/logo-symbol-m.svg" width="18" alt=""><span>reddit.com</span></a></td>
+          <td><span class="lgrp"><a href="#" title="Lakeside College"><img src="../assets/logo-symbol-m.svg" width="18" alt="Lakeside College"></a></span></td>
+          <td class="num">290</td><td class="num">8%</td>
+        </tr>
+        <tr><td colspan="5"><span class="spin xs"></span> Processing the remaining 214 pages</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tcedge" style="top:0;height:100%">
+    <button type="button" class="tcedge-go" aria-label="Show more columns"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+</div>
+<p class="cap"><b>A page reads by its title and is found by its URL,</b> so <code>.pgcell</code> holds both as one link to the page's own record, in a <code>.tc-wrap</code> cell that gives it two lines. The <code>↗</code> on the right is a second, separate link — it opens the page itself in a new tab. <code>.ncell</code> is the one-line form for a site, <code>.lgrp</code> the row of logos with "+N" (hovering one fades the others). <code>.tcedge</code> answers the oldest complaint about a wide table: cut at the card edge it reads as complete, so while columns are hidden to the right the edge fades and carries a chevron that scrolls; both disappear once the last column is in view. The fade lets clicks through — only the chevron takes them.</p>
+
+<div class="sec">One record, in a wide drawer · <code>.drawer.xl</code> · <code>.kvlist</code> · <code>.dlist</code></div>
+<div class="stagepane" style="height:520px">
+  <div class="scrim"></div>
+  <div class="drawer xl" role="dialog" aria-label="Response">
+    <div class="dtop">
+      <div class="dh"><span class="t">best online MBA for working parents</span><button type="button" class="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="kstrip sm">
+        <section class="kc"><div class="kl">Engine</div><div class="kv">ChatGPT</div></section>
+        <section class="kc"><div class="kl">Sampled</div><div class="kv">Sep 12, 2026, 6:02am</div></section>
+        <section class="kc"><div class="kl">Position</div><div class="kv">#2</div></section>
+        <section class="kc"><div class="kl">Sentiment</div><div class="kv">Positive</div></section>
+      </div>
+      <div class="dtools"><button type="button" class="btn out xs">Copy response</button><button type="button" class="btn out xs">Re-run</button><span class="cnt">6 sources · 4 schools named</span></div>
+    </div>
+    <div class="dbody">
+      <div class="dcol">
+        <p style="margin:0 0 12px;font-size:13px;line-height:1.7;color:var(--d3)">For working parents, the strongest online MBA options tend to combine asynchronous coursework with flexible start dates. <b style="color:var(--ink);font-weight:500">Northfield University</b> is frequently cited for its eight-week terms and monthly intakes, and <b style="color:var(--ink);font-weight:500">Harbor Institute</b> for its evening cohort model.</p>
+        <p style="margin:0;font-size:13px;line-height:1.7;color:var(--d3)">Cost and accreditation matter more than ranking at this level: all four programmes below hold AACSB accreditation, and tuition ranges from $24,000 to $61,000 for the full degree. Consider whether your employer offers a tuition benefit before shortlisting.</p>
+      </div>
+      <div class="dcol aside">
+        <div class="tabs sm" role="tablist"><button type="button" class="tab on" role="tab" aria-selected="true">Sources</button><button type="button" class="tab" role="tab" aria-selected="false">Schools</button><button type="button" class="tab" role="tab" aria-selected="false">Config</button></div>
+        <ol class="dlist">
+          <li>
+            <a class="drow" href="#"><span class="n">1</span><img src="../assets/logo-symbol-m.svg" width="18" alt=""><span class="grow"><span class="one">Best Business Schools of 2027</span><span class="sub">www.usnews.com/best-graduate-schools</span></span></a>
+            <a class="ext" href="#" aria-label="Open the page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          </li>
+          <li>
+            <a class="drow" href="#"><span class="n">2</span><img src="../assets/logo-symbol-m.svg" width="18" alt=""><span class="grow"><span class="one">Part-Time MBA Rankings</span><span class="sub">www.niche.com/colleges/rankings</span></span></a>
+            <a class="ext" href="#" aria-label="Open the page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          </li>
+          <li class="open">
+            <button type="button" class="exp" aria-expanded="true"><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>Northfield University<span class="badge xs ok">Positive</span><span class="end">3</span></button>
+            <ul class="snips">
+              <li><q>frequently cited for its eight-week terms and monthly intakes</q></li>
+              <li><q>holds AACSB accreditation, with tuition at $31,400</q></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="exp" aria-expanded="false"><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>Harbor Institute<span class="badge xs ok">Positive</span><span class="end">2</span></button>
+          </li>
+          <li>
+            <button type="button" class="exp" aria-expanded="false"><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>Ridgeway College<span class="badge xs no">Negative</span><span class="end">1</span></button>
+          </li>
+        </ol>
+        <dl class="kvlist" style="margin-top:16px">
+          <div class="kvr"><dt>Model</dt><dd>gpt-5.1</dd></div>
+          <div class="kvr"><dt>Mentioned</dt><dd><span class="badge xs ok">Yes</span></dd></div>
+          <div class="kvr"><dt>Linked</dt><dd><span class="badge xs no">No</span></dd></div>
+          <div class="kvr"><dt>Location</dt><dd>Ohio, US</dd></div>
+          <div class="kvr"><dt>Tags</dt><dd><span class="badge xs h5">Online MBA</span><span class="badge xs h2">Shortlist</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="cap"><b>One record, two columns, a top that stays put.</b> The kit drawer is a 480/640px panel that scrolls as one; a record viewer needs the width for the answer and its evidence side by side, a header carrying the title, the facts and the toolbar that does not scroll away, and each column scrolling on its own. <code>.kvlist</code> is a record's fields — label left, value right, a hairline between rows, each row highlighting on hover. <code>.dlist</code> is the list of sources or schools: <code>.drow</code> makes the whole row one link, <code>.ext</code> opens the site itself, and <code>.exp</code> expands the quoted snippets under a name. The narrow column is <code>.aside</code>, not <code>.side</code> — <code>.side</code> is the sidebar object and would bring its own border and radius (both spellings work; the sidebar's box is reset on the drawer column).</p>
+
+<div class="sec">Page header &amp; section spacing · <code>.ehead</code> · <code>.pstack</code></div>
+<div class="pstack">
+  <header class="ehead">
+    <span class="lg"><img src="../assets/logo-symbol-m.svg" width="40" height="40" alt=""></span>
+    <div class="et">
+      <h1 style="font-family:var(--font-sans)">usnews.com</h1>
+      <a class="ev" href="#"><span>Visit site</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </header>
+  <div class="kstrip sm">
+    <section class="kc"><div class="kl">Retrievals</div><div class="kv">471</div></section>
+    <section class="kc"><div class="kl">Share</div><div class="kv">13%</div></section>
+    <section class="kc"><div class="kl">Pages cited</div><div class="kv">18</div></section>
+    <section class="kc"><div class="kl">Category</div><div class="kv">Editorial</div></section>
+  </div>
+  <div class="pgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <section class="card sm"><div class="kpi-lbl">First seen</div><div class="stat">Mar 24<small>2026</small></div></section>
+    <section class="card sm"><div class="kpi-lbl">Last seen</div><div class="stat">Sep 12<small>2026</small></div></section>
+    <section class="card sm"><div class="kpi-lbl">Engines citing</div><div class="stat">5<small>of 6</small></div></section>
+  </div>
+  <section class="psec">
+    <div class="psh"><h2 class="ch-t" style="margin:0">Pages cited</h2><p class="ch-s">Every page on this site an answer has cited.</p></div>
+    <div class="tc xs">
+      <table>
+        <thead><tr><th>Page</th><th class="num">Retrievals</th></tr></thead>
+        <tbody>
+          <tr><td>Best Business Schools of 2027</td><td class="num">326</td></tr>
+          <tr><td>Best Online MBA Programs</td><td class="num">89</td></tr>
+          <tr><td>Part-Time MBA Rankings</td><td class="num">56</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<p class="cap"><b>20px between cards and rows of cards, 32px above a heading.</b> The old 12px read as stitched together. A section that starts with a heading rather than a card gets 12px more above it, so the heading belongs to what is under it rather than floating between two blocks. 20px is <code>--sp-5</code> and 32px is <code>--sp-7</code>: 18px was asked for and declined, because a size off the scale is how a system starts drifting.</p>
+
+<script>
+(function(){
+  var sv=document.querySelector('.ch-c.fill');
+  if(sv){
+    var marks=[].slice.call(sv.querySelectorAll('.ln,.lnl'));
+    function focus(h){marks.forEach(function(m){m.classList.toggle('dim',!!h&&!m.classList.contains(h))})}
+    marks.forEach(function(m){
+      var h=[].slice.call(m.classList).filter(function(c){return /^h\d+$/.test(c)})[0];
+      m.addEventListener('mouseenter',function(){focus(h)});
+    });
+    sv.addEventListener('mouseleave',function(){focus(null)});
+  }
+})();
+(function(){
+  var sc=document.querySelector('.tc.xs .tcscroll'),edge=document.querySelector('.tc .tcedge');
+  if(!sc||!edge)return;
+  function sync(){edge.hidden=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-1}
+  edge.querySelector('.tcedge-go').addEventListener('click',function(){sc.scrollBy({left:sc.clientWidth*0.6,behavior:'smooth'})});
+  sc.addEventListener('scroll',sync);addEventListener('resize',sync);sync();
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.pop>.more');
+  document.querySelectorAll('.pop.open').forEach(function(p){if(!t||p!==t.parentElement){p.classList.remove('open');p.querySelector('.more').setAttribute('aria-expanded','false')}});
+  if(t){var o=t.parentElement.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');return}
+  var seg=e.target.closest('.segs .seg');
+  if(seg){seg.parentElement.querySelectorAll('.seg').forEach(function(s){s.classList.remove('on')});seg.classList.add('on')}
+  var tab=e.target.closest('.tabs .tab');
+  if(tab){tab.parentElement.querySelectorAll('.tab').forEach(function(s){s.classList.remove('on');s.setAttribute('aria-selected','false')});tab.classList.add('on');tab.setAttribute('aria-selected','true')}
+  var oo=e.target.closest('.olist .oo, .olist .oall');
+  if(oo){var box=oo.querySelector('.check');if(box){box.classList.toggle('on');if(oo.classList.contains('oo')){oo.classList.toggle('on');oo.setAttribute('aria-selected',oo.classList.contains('on')?'true':'false')}}}
+  var exp=e.target.closest('.dlist .exp');
+  if(exp){var li=exp.parentElement,open=li.classList.toggle('open');exp.setAttribute('aria-expanded',open?'true':'false')}
+});
+</script>
+</body></html>

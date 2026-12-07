@@ -1,0 +1,935 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="UI / UX kit" subtitle="Forms, controls, calendars, tables, overlays, shells, states" viewport="1400x7040" -->
+<html>
+<head><meta charset="utf-8"><title>Manaferra — UI / UX kit</title><link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+body{position:relative;margin:0;padding:30px 32px;background:var(--cream);font-family:var(--font-sans);color:var(--ink);letter-spacing:-0.01em}
+h1{font-family:var(--font-display);font-weight:400;font-size:32px;margin:0 0 4px;letter-spacing:-0.02em}
+.lede{font-size:13px;color:var(--grey);margin:0 0 26px;line-height:1.6;max-width:760px}
+.sec{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--mint);padding-bottom:8px;border-bottom:1px solid var(--line);margin:32px 0 18px}
+.themebar{position:absolute;top:30px;right:32px;display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.themebar button{transition:background-color 150ms ease,color 150ms ease;font:inherit;font-size:12px;letter-spacing:-0.01em;padding:0 13px;height:32px;border:0;background:transparent;color:var(--grey);cursor:pointer}
+.btnmx{display:grid;grid-template-columns:74px repeat(6,max-content);gap:14px 14px;align-items:center;justify-content:start}
+.btnmx .hd{font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey)}
+.btnmx .vname{font-size:12.5px;font-weight:500}
+.btnrow{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0 0;align-items:flex-start}
+.bi2{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.bcap{font-size:11px;color:var(--grey);letter-spacing:-0.01em}
+.cap{font-size:11.5px;line-height:1.6;color:var(--grey);max-width:900px;text-wrap:pretty}
+.cap b{color:var(--ink);font-weight:500}
+.cap code{font-size:11px;background:var(--m1);color:var(--d3);padding:1px 5px;border-radius:5px}
+.kl{font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey)}
+.kv{font-size:26px;letter-spacing:-0.03em;margin:8px 0 7px;font-variant-numeric:tabular-nums}
+.themebar button.on{background:var(--ink);color:var(--cream)}
+.themebar button:not(.on):hover{background:rgb(var(--mf-mint-rgb) / 0.08)}
+.mf-dark .themebar button.on{background:var(--mint);color:#041F1D}
+</style></head>
+<body>
+<div class="themebar"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
+<h1>UI / UX kit</h1>
+<p class="lede">Every interface part on the Manaferra palette: Clean Mint for the active state, Dark Mint for type and fills, Calm Cream surfaces, the 5 / 7 / 9 / 12 / 16px radii, hairlines instead of shadows. Buttons and chips match the exported <code>Button</code> and <code>Chip</code> components exactly.</p>
+
+<div class="sec">Text inputs</div>
+<div class="grid c3">
+  <div class="card stack">
+    <div><label>Institution name</label><input type="text" placeholder="e.g. Northfield University"><div class="hint">As it should appear in reports.</div></div>
+    <div><label>Work email</label><input type="email" value="admissions@northfield.edu"></div>
+    <div class="field-err"><label>Program code</label><input type="text" value="MBA-2026-"><div class="err">Codes end in a four-digit year.</div></div>
+  </div>
+  <div class="card stack">
+    <div><label>Search</label><div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg><input type="search" placeholder="Search programs, prompts, domains"></div></div>
+    <div><label>Segment</label><div class="sel"><button type="button" class="selv"><span>Online programs</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="selq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search"></div><div class="its"><div class="it on">Online programs<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">MBA &amp; graduate</div><div class="it">Undergraduate</div><div class="it">International</div></div><div class="nores">No matches</div></div></div></div>
+    <div><label>Locked field</label><input type="text" value="AI Visibility Index" disabled></div>
+  </div>
+  <div class="card stack">
+    <div><label>Notes</label><textarea placeholder="What should the audit cover?"></textarea></div>
+    <div class="row"><button class="btn">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><button class="btn plain out">Cancel</button></div>
+  </div>
+</div>
+
+<div class="sec">Choice controls</div>
+<div class="grid c4">
+  <div class="card stack">
+    <div class="lbl">Checkboxes</div>
+    <label class="choice"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>AI search visibility</label>
+    <label class="choice"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Reddit presence</label>
+    <label class="choice"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Paid search</label>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Radio</div>
+    <label class="choice"><span class="radio on"></span>Last 30 days</label>
+    <label class="choice"><span class="radio"></span>Last quarter</label>
+    <label class="choice"><span class="radio"></span>Year to date</label>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Toggles</div>
+    <label class="choice"><span class="switch on"></span>Weekly digest</label>
+    <label class="choice"><span class="switch"></span>Competitor alerts</label>
+    <div class="lbl" style="margin-top:6px">Share of voice threshold</div>
+    <input class="rng" type="range" min="0" max="100" value="62">
+  </div>
+  <div class="card stack">
+    <div class="lbl">Chips</div>
+    <div class="row"><span class="chip">ChatGPT<svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="chip light">Gemini</span><span class="chip dark">Perplexity</span><span class="chip out">+ Add</span></div>
+    <div class="lbl" style="margin-top:6px">Badges</div>
+    <div class="row"><span class="badge up"><span class="pip"></span>Up</span><span class="badge flat"><span class="pip"></span>Flat</span><span class="badge down"><span class="pip"></span>Down</span><span class="badge acid">New</span></div>
+  </div>
+</div>
+
+<div class="sec">Buttons</div>
+<p class="lede" style="margin:-6px 0 16px">Four variants across six states, 55px tall (45px small), 7px radius, a 47×45 icon tile inset on the right. States are carried by a light wash, a border or the mint focus ring — never a shadow.</p>
+<div class="card">
+<div class="btnmx">
+  <div></div>
+  <div class="hd">Default</div>
+  <div class="hd">Hover</div>
+  <div class="hd">Focus</div>
+  <div class="hd">Active</div>
+  <div class="hd">Disabled</div>
+  <div class="hd">Busy</div>
+  <div class="vname">Primary</div>
+  <div><button class="btn">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn is-hover">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn is-focus">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn is-active">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn " disabled>Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn " aria-busy="true">Running<span class="tile"><span class="spin"></span></span></button></div>
+  <div class="vname">Ink</div>
+  <div><button class="btn ink">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ink is-hover">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ink is-focus">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ink is-active">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ink" disabled>Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ink " aria-busy="true">Running<span class="tile"><span class="spin"></span></span></button></div>
+  <div class="vname">Outline</div>
+  <div><button class="btn out">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out is-hover">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out is-focus">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out is-active">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out" disabled>Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out " aria-busy="true">Running<span class="tile"><span class="spin"></span></span></button></div>
+  <div class="vname">Outline&#8202;/&#8202;surf</div>
+  <div><button class="btn out surf ">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out surf is-hover">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out surf is-focus">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out surf is-active">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out surf" disabled>Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn out surf" aria-busy="true">Running<span class="tile"><span class="spin"></span></span></button></div>
+  <div class="vname">Ghost</div>
+  <div><button class="btn ghost">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ghost is-hover">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ghost is-focus">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ghost is-active">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ghost" disabled>Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></div>
+  <div><button class="btn ghost " aria-busy="true">Running<span class="tile"><span class="spin"></span></span></button></div>
+</div>
+<div class="lbl" style="margin:0 0 12px">Label and icon</div>
+<div class="btnrow">
+  <div class="bi2"><button class="btn">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Large · 55px</span></div>
+  <div class="bi2"><button class="btn sm">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Small · 45px</span></div>
+  <div class="bi2"><button class="btn xs">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Compact · 30px</span></div>
+  <div class="bi2"><button class="btn xxs">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Compact · 26px</span></div>
+</div>
+<div class="lbl" style="margin:22px 0 12px">Label only</div>
+<div class="btnrow">
+  <div class="bi2"><button class="btn plain">Run audit</button><span class="bcap">Large · 55px</span></div>
+  <div class="bi2"><button class="btn sm plain">Run audit</button><span class="bcap">Small · 45px</span></div>
+  <div class="bi2"><button class="btn xs plain">Run audit</button><span class="bcap">Compact · 30px</span></div>
+  <div class="bi2"><button class="btn xxs plain">Run audit</button><span class="bcap">Compact · 26px</span></div>
+</div>
+<div class="lbl" style="margin:22px 0 12px">Icon only</div>
+<div class="btnrow">
+  <div class="bi2"><button class="btn io" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Large · 55px</span></div>
+  <div class="bi2"><button class="btn io sm" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Small · 45px</span></div>
+  <div class="bi2"><button class="btn io xs" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Compact · 30px</span></div>
+  <div class="bi2"><button class="btn io xs" aria-label="Notifications, 12 unread"><span class="tile"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="nb">12</span></button><span class="bcap">Compact · badge <code>.nb</code></span></div>
+  <div class="bi2"><button class="btn out io xs" aria-label="Notifications, unread"><span class="tile"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="nb pip"></span></button><span class="bcap">Outline · dot <code>.nb.pip</code></span></div>
+  <div class="bi2"><button class="btn io xxs" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Compact · 26px</span></div>
+</div>
+<div class="lbl" style="margin:22px 0 12px">Icon only, outline</div>
+<div class="btnrow">
+  <div class="bi2"><button class="btn out io" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Large · 55px</span></div>
+  <div class="bi2"><button class="btn out surf io" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Large · surf</span></div>
+  <div class="bi2"><button class="btn out io sm" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Small · 45px</span></div>
+  <div class="bi2"><button class="btn out io xs" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Compact · 30px</span></div>
+  <div class="bi2"><button class="btn out io xxs" aria-label="Run audit"><span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button><span class="bcap">Compact · 26px</span></div>
+</div>
+</div>
+<p class="lede" style="margin:14px 0 0">Add <code>surf</code> to an outline button standing on a tinted ground — a selection bar, a banner, a mint card — so it keeps a cream body instead of letting the tint through. Table toolbars use the compact sizes: <code>xs</code> at 30px for filter bars, <code>xxs</code> at 26px for the selection bar. Both appear on the tables below.</p>
+<div class="sec">Semantic buttons</div>
+<p class="lede" style="margin:-4px 0 16px">Two, each carrying the ground and text colour of its own validation banner, so a button placed in or beside a banner belongs to it.</p>
+<div class="btnrow">
+  <div class="bi2"><button class="btn sm warning">Review<span class="tile"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span></button><span class="bcap">Warning · needs attention</span></div>
+  <div class="bi2"><button class="btn sm danger">Delete<span class="tile"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"/></svg></span></button><span class="bcap">Danger · destructive</span></div>
+</div>
+
+<div class="sec">Navigation</div>
+<div class="grid c2">
+  <div class="card stack">
+    <div class="tabs" role="tablist"><button class="tab on" type="button" role="tab" aria-selected="true">Overview</button><button class="tab" type="button" role="tab" aria-selected="false">Prompts</button><button class="tab" type="button" role="tab" aria-selected="false">Competitors</button><button class="tab" type="button" role="tab" aria-selected="false">Sources</button></div>
+    <div class="row" style="margin-top:4px;flex-wrap:wrap;gap:10px">
+      <div class="segs xs" role="group" aria-label="View"><button class="seg on" type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>List</button><button class="seg" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Grid</button></div>
+      <div class="segs io xs" role="group" aria-label="View, icon only"><button class="seg on" type="button" aria-pressed="true" aria-label="List view"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button class="seg" type="button" aria-pressed="false" aria-label="Grid view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button></div>
+      <div class="segs" role="group" aria-label="Reporting period"><button class="seg on" type="button" aria-pressed="true">Monthly</button><button class="seg" type="button" aria-pressed="false">Quarterly</button><button class="seg" type="button" aria-pressed="false">Annual</button></div></div>
+    <div class="steps" style="margin-top:6px">
+      <div class="step done"><span class="n">1</span>Diagnose</div><div class="rail"></div>
+      <div class="step now"><span class="n">2</span>Prioritise</div><div class="rail"></div>
+      <div class="step"><span class="n">3</span>Build</div>
+    </div>
+  </div>
+  <div class="card stack">
+    <div class="row" style="justify-content:space-between"><span class="lbl" style="margin:0">Results 21–40 of 128</span>
+      <div class="pager"><button class="pg" type="button" aria-label="Previous page">‹</button><button class="pg" type="button">1</button><button class="pg on" type="button" aria-current="page">2</button><button class="pg" type="button">3</button><span class="pg" aria-hidden="true">…</span><button class="pg" type="button">7</button><button class="pg" type="button" aria-label="Next page">›</button></div>
+    </div>
+    <div class="note"><div class="pipe"></div><div><b>14 comparison prompts</b> now name your institution in the first answer. Up from 6 last quarter.</div></div>
+    <div class="note acid"><div class="pipe"></div><div>Two program pages are missing structured data — fix before the next crawl.</div></div>
+    <div class="row"><span class="tip">Share of voice across 14 prompts</span></div>
+  </div>
+</div>
+
+<div class="sec">Calendar</div>
+<div class="grid c3">
+  <div class="card">
+    <div class="cal-head"><button type="button" class="m">July 2026<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav"><button><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="cal">
+      <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+      <div class="d mute">29</div><div class="d mute">30</div><div class="d">1</div><div class="d">2</div><div class="d mark">3</div><div class="d mute">4</div><div class="d mute">5</div>
+      <div class="d">6</div><div class="d today">7</div><div class="d">8</div><div class="d sel">9</div><div class="d">10</div><div class="d mute">11</div><div class="d mute">12</div>
+      <div class="d">13</div><div class="d">14</div><div class="d mark">15</div><div class="d">16</div><div class="d">17</div><div class="d mute">18</div><div class="d mute">19</div>
+      <div class="d">20</div><div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d">24</div><div class="d mute">25</div><div class="d mute">26</div>
+      <div class="d">27</div><div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div><div class="d mute">1</div><div class="d mute">2</div>
+    </div>
+    <div class="calcap">Single date · selected 9 July, today 7 July, dots mark reports.</div>
+  </div>
+  <div class="card">
+    <div class="cal-head"><div class="m">Range</div><div class="nav"><button><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="cal">
+      <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+      <div class="d mute">29</div><div class="d mute">30</div><div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d mute">4</div><div class="d mute">5</div>
+      <div class="d">6</div><div class="d sel">7</div><div class="d range">8</div><div class="d range">9</div><div class="d range">10</div><div class="d range mute">11</div><div class="d range mute">12</div>
+      <div class="d range">13</div><div class="d range">14</div><div class="d sel">15</div><div class="d">16</div><div class="d">17</div><div class="d mute">18</div><div class="d mute">19</div>
+      <div class="d">20</div><div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d">24</div><div class="d mute">25</div><div class="d mute">26</div>
+      <div class="d">27</div><div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div><div class="d mute">1</div><div class="d mute">2</div>
+    </div>
+    <div class="calcap">Range · 7–15 July. Ends are filled, the span is Mint 1.</div>
+  </div>
+  <div class="card">
+    <div class="cal-head"><div class="m">Bounded</div><div class="nav"><button><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="cal">
+      <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+      <div class="d off">29</div><div class="d off">30</div><div class="d off">1</div><div class="d off">2</div><div class="d off">3</div><div class="d off">4</div><div class="d off">5</div>
+      <div class="d off">6</div><div class="d off">7</div><div class="d off">8</div><div class="d off">9</div><div class="d off">10</div><div class="d off">11</div><div class="d off">12</div>
+      <div class="d off">13</div><div class="d off">14</div><div class="d sel off">15</div><div class="d sel">16</div><div class="d">17</div><div class="d no">18</div><div class="d no">19</div>
+      <div class="d">20</div><div class="d">21</div><div class="d today">22</div><div class="d">23</div><div class="d">24</div><div class="d no">25</div><div class="d no">26</div>
+      <div class="d">27</div><div class="d">28</div><div class="d no">29</div><div class="d">30</div><div class="d">31</div><div class="d mute">1</div><div class="d mute">2</div>
+    </div>
+    <div class="calcap">Bounded · from 16 July. <b>.off</b> = out of range (faintest), <b>.no</b> = excluded by rule, struck through, <b>.mute</b> = adjacent month, still selectable. 15 July is <b>.sel.off</b> — a stored value now out of range, outlined rather than filled. 22 July is <b>.today</b>. Hover is suppressed on every inert state.</div>
+  </div>
+  <div class="card stack">
+    <div><label>Date</label><div class="dt"><input type="text" value="09 Jul 2026"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div></div>
+    <div><label>Reporting window</label><div class="sel"><button type="button" class="selv"><span>7 – 15 July 2026</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">7 – 15 July 2026<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">Last 30 days</div><div class="it">Custom range</div></div></div></div>
+    <div class="lbl" style="margin-top:2px">Team</div>
+    <div class="row"><div class="avatars"><div class="av">AS</div><div class="av">MK</div><div class="av">RB</div><div class="av dark">+4</div></div></div>
+  </div>
+</div>
+
+<div class="sec">Data table</div>
+<div class="card">
+  <table>
+    <thead><tr><th style="width:34px"><span class="check mixed"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></th><th>Prompt</th><th>Engine</th><th>Position</th><th class="num">Share</th><th class="num">Change</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr class="on"><td><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>best online MBA for working parents</td><td>ChatGPT</td><td>1st</td><td class="num">4%</td><td class="num"><span class="badge up"><span class="pip"></span>Up</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr class="on"><td><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>affordable nursing programs in the midwest</td><td>Gemini</td><td>2nd</td><td class="num">11%</td><td class="num"><span class="badge down"><span class="pip"></span>Down</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>universities with strong alumni networks</td><td>AI Overviews</td><td>3rd</td><td class="num">18%</td><td class="num"><span class="badge flat"><span class="pip"></span>Flat</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>is an online degree respected by employers</td><td>Claude</td><td>4th</td><td class="num">25%</td><td class="num"><span class="badge up"><span class="pip"></span>Up</span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>part-time MBA vs executive MBA</td><td>Copilot</td><td>—</td><td class="num">32%</td><td class="num"><span class="badge down"><span class="pip"></span>Down</span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>best colleges for adult learners in ohio</td><td>Perplexity</td><td>1st</td><td class="num">5%</td><td class="num"><span class="badge flat"><span class="pip"></span>Flat</span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>accredited online nursing bridge programs</td><td>ChatGPT</td><td>2nd</td><td class="num">12%</td><td class="num"><span class="badge up"><span class="pip"></span>Up</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>scholarships for working professionals</td><td>Gemini</td><td>3rd</td><td class="num">19%</td><td class="num"><span class="badge down"><span class="pip"></span>Down</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>online psychology degree with licensure</td><td>AI Overviews</td><td>4th</td><td class="num">26%</td><td class="num"><span class="badge flat"><span class="pip"></span>Flat</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>fastest bachelor completion programs</td><td>Claude</td><td>—</td><td class="num">33%</td><td class="num"><span class="badge up"><span class="pip"></span>Up</span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>cheapest accredited MBA online</td><td>Copilot</td><td>1st</td><td class="num">6%</td><td class="num"><span class="badge down"><span class="pip"></span>Down</span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>best schools for healthcare administration</td><td>Perplexity</td><td>2nd</td><td class="num">13%</td><td class="num"><span class="badge flat"><span class="pip"></span>Flat</span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>online engineering masters no GRE</td><td>ChatGPT</td><td>3rd</td><td class="num">20%</td><td class="num"><span class="badge up"><span class="pip"></span>Up</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>universities that accept transfer credits</td><td>Gemini</td><td>4th</td><td class="num">27%</td><td class="num"><span class="badge down"><span class="pip"></span>Down</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>evening classes for full-time workers</td><td>AI Overviews</td><td>—</td><td class="num">34%</td><td class="num"><span class="badge flat"><span class="pip"></span>Flat</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>MBA with concentration in analytics</td><td>Claude</td><td>1st</td><td class="num">7%</td><td class="num"><span class="badge up"><span class="pip"></span>Up</span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>best value private universities midwest</td><td>Copilot</td><td>2nd</td><td class="num">14%</td><td class="num"><span class="badge down"><span class="pip"></span>Down</span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>how long does an online MBA take</td><td>Perplexity</td><td>3rd</td><td class="num">21%</td><td class="num"><span class="badge flat"><span class="pip"></span>Flat</span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>nursing school acceptance rates ohio</td><td>ChatGPT</td><td>4th</td><td class="num">28%</td><td class="num"><span class="badge up"><span class="pip"></span>Up</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>degree programs with monthly starts</td><td>Gemini</td><td>—</td><td class="num">35%</td><td class="num"><span class="badge down"><span class="pip"></span>Down</span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="sec">Form fields — practical</div>
+<div class="grid c3">
+  <div class="card stack">
+    <div><label class="req">Website</label><div class="grp"><span class="fix">https://</span><input type="text" value="northfield.edu"></div></div>
+    <div><label>Annual budget</label><div class="grp"><span class="fix">$</span><input type="text" value="120,000"><span class="fix">USD</span></div></div>
+    <div><label>Phone</label><div class="grp"><div class="sel pre"><button type="button" class="selv"><span>+1</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">+1<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">+383</div><div class="it">+44</div></div></div><input type="text" value="(555) 014 2288"></div></div>
+    <div><label>Invite by email</label><div class="grp"><input type="email" placeholder="name@institution.edu"><button>Invite</button></div></div>
+  </div>
+  <div class="card stack">
+    <div><label>Password<span class="help">?</span></label><div class="pw"><input type="password" value="••••••••••••"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></div><div class="meter"><i class="on"></i><i class="on"></i><i class="on strong"></i><i></i></div><div class="hint">Strong — 12 characters, mixed case.</div></div>
+    <div><label>Verification code</label><div class="otp"><input type="text" value="4"><input type="text" value="0"><input type="text" value="2"><input type="text" value="6"><input type="text" placeholder="–"><input type="text" placeholder="–"></div></div>
+    <div><label>Seats</label><div class="step2"><button>−</button><span>12</span><button>+</button></div></div>
+  </div>
+  <div class="card stack">
+    <div><label>Objective</label><textarea style="min-height:100px">Lift first-answer presence for the online MBA across ChatGPT and Gemini.</textarea><div class="count">86 / 240</div></div>
+    <div><label>Engines</label><div class="tokens"><span class="tok">ChatGPT <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="tok">Gemini <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="tok">AI Overviews <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span><input placeholder="Add engine"></div></div>
+    <div class="combo"><label>Institution</label><input type="text" value="North">
+      <div class="menu"><div class="it on">Northfield University <small>Ohio</small></div><div class="it">Northgate College <small>Kansas</small></div><div class="it">North Harbor Institute <small>Maine</small></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid c3" style="margin-top:22px">
+  <div class="card stack">
+    <div class="lbl">Choice cards — single</div>
+    <label class="pick on"><span class="t"><span class="radio on"></span>Quarterly audit</span><span class="s">Full prompt set, four engines, competitor benchmark.</span></label>
+    <label class="pick"><span class="t"><span class="radio"></span>Continuous tracking</span><span class="s">Weekly crawls with alerts when position changes.</span></label>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Choice cards — multiple</div>
+    <label class="pick on"><span class="t"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Program pages</span><span class="s">Structured data, FAQ blocks, outcome evidence.</span></label>
+    <label class="pick"><span class="t"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Third-party sources</span><span class="s">Rankings, directories and review platforms.</span></label>
+  </div>
+  <div class="card">
+    <div class="lbl">Rating</div>
+    <div class="stars"><svg class="on" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.7 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.4l7-.8z"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.7 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.4l7-.8z"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.7 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.4l7-.8z"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.7 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.4l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.7 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.4l7-.8z"/></svg></div>
+    <div class="hint" style="margin-bottom:6px">4 of 5 · 212 reviews</div>
+    <div class="swrow"><div><div class="t">Email digest</div><div class="s">Every Monday, 08:00 local time.</div></div><span class="switch on"></span></div>
+    <div class="swrow"><div><div class="t">Slack alerts</div><div class="s">Only when a tracked prompt drops.</div></div><span class="switch"></span></div>
+  </div>
+</div>
+
+<div class="sec">Upload</div>
+<div class="grid c2">
+  <div class="card stack">
+    <div class="drop"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><div class="t">Drop your prompt list here</div><div class="s">CSV or XLSX up to 10 MB · or <a class="link" href="#">browse files</a></div></div>
+    <div class="drop hot" style="padding:18px"><div class="t" style="margin:0">Release to upload</div></div>
+  </div>
+  <div class="card">
+    <div class="lbl">Uploaded</div>
+    <div class="frow"><span class="ic">CSV</span><span class="nm">prompt-set-q3.csv<small>412 KB · uploaded</small></span><span class="badge up"><span class="pip"></span>Done</span></div>
+    <div class="frow"><span class="ic">XLSX</span><span class="nm">competitor-benchmark.xlsx<small>2.1 MB · 64%</small><span class="bar" style="margin-top:7px"><span style="width:64%"></span></span></span><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="frow"><span class="ic">PDF</span><span class="nm">brand-guidelines.pdf<small>File exceeds 10 MB</small></span><span class="badge down"><span class="pip"></span>Failed</span></div>
+  </div>
+</div>
+
+<div class="sec">A complete form</div>
+<div class="card">
+  <div class="grid c2" style="gap:36px">
+    <fieldset class="stack">
+      <legend>Request an audit</legend>
+      <div class="summary"><b>Two fields need attention</b><ul><li>Program code must end in a four-digit year.</li><li>Choose at least one engine to track.</li></ul></div>
+      <div class="grid c2" style="gap:14px">
+        <div><label class="req">First name</label><input type="text" value="Adam"></div>
+        <div><label class="req">Last name</label><input type="text" value="Suley"></div>
+      </div>
+      <div><label class="req">Work email</label><input type="email" value="a.suley@northfield.edu"></div>
+      <div class="field-err"><label class="req">Program code</label><input type="text" value="MBA-2026-"><div class="err">Codes end in a four-digit year.</div></div>
+      <label class="choice" style="margin-top:2px"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Send me the quarterly Intelligence report</label>
+    </fieldset>
+    <fieldset class="stack">
+      <legend>Scope</legend>
+      <div><label>Segment</label><div class="sel"><button type="button" class="selv"><span>Online programs</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">Online programs<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">MBA &amp; graduate</div><div class="it">Undergraduate</div></div></div></div>
+      <div><label>Reporting window</label><div class="grp"><input type="text" value="09 Jul 2026"><span class="fix">to</span><input type="text" value="30 Sep 2026"></div></div>
+      <div><label class="req">Engines</label><div class="row"><label class="choice"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>ChatGPT</label><label class="choice"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Gemini</label><label class="choice"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Perplexity</label></div><div class="err">Choose at least one.</div></div>
+      <div><label>Anything else</label><textarea placeholder="Context, deadlines, internal stakeholders"></textarea></div>
+      <div class="foot"><span class="hint" style="margin:0;white-space:nowrap">Step 2 of 3 · saved a moment ago</span><span class="row" style="gap:10px"><button class="btn plain out">Back</button><button class="btn">Continue<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></span></div>
+    </fieldset>
+  </div>
+</div>
+
+
+<div class="sec">Banners &amp; validation</div>
+<div class="stack" style="margin-bottom:22px">
+  <div class="banner info"><span class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span><span class="bk">Info</span><span class="bt">Engine sampling window changed</span>Results after 4 August are sampled hourly instead of daily. Historical rows are unaffected.</span><button class="bx" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="banner success"><span class="bi"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span><span class="bk">Success</span><span class="bt">128 prompts imported</span>Your list is queued. First results land in about ten minutes.</span></div>
+  <div class="banner warning"><span class="bi"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><span><span class="bk">Warning</span><span class="bt">Two prompts need review</span>They returned no named institution on the last three runs.</span><button class="bx" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="banner danger"><span class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg></span><span><span class="bk">Error</span><span class="bt">Perplexity connection failed</span>Last successful run was 6 August. Re-authorise to resume sampling.</span></div>
+</div>
+<div class="grid c2">
+  <div class="card stack">
+    <div class="lbl" style="margin:0">Form-level validation summary</div>
+    <div class="vsum" role="alert">
+      <span class="bk">Error</span>
+      <div class="vt">Three fields need attention before this can run</div>
+      <ol>
+        <li><a href="#">Prompt list</a> — upload a CSV or paste at least one prompt.</li>
+        <li><a href="#">Engines</a> — select at least one engine.</li>
+        <li><a href="#">Schedule</a> — end date is before the start date.</li>
+      </ol>
+    </div>
+    <div class="lbl" style="margin:14px 0 0">Busy states</div>
+    <div class="row">
+      <button class="btn" type="button" aria-busy="true">Running audit<span class="tile"><span class="spin"></span></span></button>
+      <button class="btn out xs" type="button" aria-busy="true">Exporting<span class="tile"><span class="spin"></span></span></button>
+    </div>
+    <div class="loadrow"><span class="spin"></span>Sampling 128 prompts across 6 engines…</div>
+  </div>
+</div>
+
+<div class="sec">Overlays &amp; feedback</div>
+<div class="grid c2">
+  <div class="card">
+    <div class="lbl">Dialog</div>
+    <div class="stagepane"><div class="scrim"></div>
+      <div class="modal"><button type="button" class="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h4>Publish this audit?</h4><p>Everyone on the Northfield workspace will be able to read it. You can unpublish at any time.</p>
+        <div class="macts"><button class="btn plain">Publish</button><button class="btn plain out">Keep as draft</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="lbl">Drawer</div>
+    <div class="stagepane"><div class="scrim"></div>
+      <div class="drawer"><div class="dh"><span class="t">Filters</span><svg class="x" style="width:16px;height:16px;stroke:var(--grey);fill:none;stroke-width:2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <div class="stack">
+          <div><label>Engine</label><div class="sel xs"><button type="button" class="selv"><span>All engines</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">All engines<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div></div></div></div>
+          <label class="choice"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>First answer only</label>
+          <label class="choice"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Include competitors</label>
+          <div class="row" style="margin-top:6px"><button class="btn plain">Apply</button><a class="link" href="#">Reset</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="grid c3" style="margin-top:22px">
+  <div class="card stack">
+    <div class="lbl">Toasts</div>
+    <div class="toast"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Audit queued<span class="act">View</span></div>
+    <div class="toast light"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Draft saved<span class="act">Undo</span></div>
+  </div>
+  <div class="card">
+    <div class="lbl">Dropdown sizes</div>
+    <p style="font-size:12px;color:var(--fg-muted);line-height:1.6;margin:0 0 18px">Two steps, one per density in the product. The panel scales with the trigger; a context picks a step and never restates one.</p>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px"><span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-muted)">Default</span><span style="font-size:11.5px;color:var(--fg-muted)">48px · <code>.sel</code> · forms</span></div><div class="sel"><button type="button" class="selv"><span>Review status</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it">All</div><div class="it on">Needs review<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">Approved</div></div></div></div>
+      <div><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px"><span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-muted)">Compact</span><span style="font-size:11.5px;color:var(--fg-muted)">30px · <code>.sel.xs</code> · filter bars, toolbars, table footers</span></div><div class="sel xs"><button type="button" class="selv"><span>Review status</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it">All</div><div class="it on">Needs review<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">Approved</div></div></div></div>
+    </div>
+    <div class="lbl" style="display:flex;align-items:center;justify-content:space-between">Menu<span class="pop"><button type="button" class="more" aria-label="More actions" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button><div class="menu" data-align="end"><div class="it"><span class="lb">Rename</span></div><div class="it"><span class="lb">Move to project</span></div><div class="sep"></div><div class="it danger"><span class="lb">Delete</span></div></div></span></div>
+    <div class="menu" style="margin:0"><div class="it"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Duplicate audit</span></div><div class="sub"><div class="it" role="button" tabindex="0" aria-expanded="false"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>Export</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div><div class="subm"><div class="it"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4"/></svg>PDF report</span></div><div class="it"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/></svg>CSV of prompts</span></div><div class="it"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg>Google Sheet</span></div></div></div><div class="sub"><div class="it" role="button" tabindex="0" aria-expanded="false"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div><div class="subm"><div class="it"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-6-.5l-2 2a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link</span> <small>⌘K</small></div><div class="it"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Invite by email</span></div><div class="it"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>Embed snippet</span></div></div></div><div class="sep"></div><div class="it danger"><span class="lb"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"/></svg>Delete</span></div></div>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Inline states</div>
+    <div class="note"><div class="pipe"></div><div>Crawl finished · 128 prompts checked.</div></div>
+    <div class="note acid"><div class="pipe"></div><div>Two pages returned 404 during the crawl.</div></div>
+    <div class="row"><span class="tip">Position in the first AI answer</span></div>
+  </div>
+</div>
+
+<div class="sec">Application shell</div>
+<div class="card" style="padding:0;overflow:hidden">
+  <div class="appshell" style="height:430px">
+    <div class="appbar">
+      <div class="brand"><svg viewBox="0 0 72 72" aria-hidden="true"><g fill="currentColor"><rect x="0" y="0" width="12" height="12" opacity=".76"/><rect x="20" y="0" width="12" height="12" opacity=".76"/><rect x="40" y="0" width="12" height="12"/><rect x="0" y="20" width="12" height="12" opacity=".76"/><rect x="20" y="20" width="12" height="12"/><rect x="40" y="20" width="12" height="12" opacity=".4"/><rect x="0" y="40" width="12" height="12"/><rect x="20" y="40" width="12" height="12" opacity=".4"/><rect x="40" y="40" width="12" height="12" opacity=".76"/></g></svg>AI Index</div>
+      <div class="srch xs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search schools, prompts, programs…" aria-label="Search"><span class="kbd">⌘K</span></div>
+      <div class="spacer">
+        <button type="button" class="btn out xs">Export</button>
+        <button type="button" class="btn out io xs" aria-label="Notifications, 12 unread"><span class="tile"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="nb">12</span></button>
+      </div>
+    </div>
+    <div class="shellbody">
+      <div class="side flush">
+        <div class="sq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search workspace" aria-label="Search workspace"></div>
+        <div class="snav">
+          <div class="sgrp"><button type="button" class="grp2" aria-expanded="true"><svg class="cv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Workspace</button>
+            <div class="sgm">
+              <a class="on" href="#"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>Dashboard</a>
+              <a href="#"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Prompts<span class="n">128</span></a>
+              <a href="#"><svg viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg>Answers<span class="n">94</span></a>
+            </div>
+          </div>
+          <div class="sgrp shut"><button type="button" class="grp2" aria-expanded="false"><svg class="cv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Reports</button>
+            <div class="sgm">
+              <a href="#"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4"/></svg>AI Index Report</a>
+              <a href="#"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M20 8h-4V4"/></svg>Sentiment</a>
+            </div>
+          </div>
+          <div class="sgrp"><button type="button" class="grp2" aria-expanded="true"><svg class="cv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Account</button>
+            <div class="sgm">
+              <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Settings</a>
+            </div>
+          </div>
+        </div>
+        <div class="sf"><span><span class="kb">⌘K</span> search</span><span><span class="kb">g</span> then <span class="kb">p</span> prompts</span></div>
+      </div>
+      <div class="pane">
+        <div class="crumbs" style="margin-bottom:14px"><a href="#">Workspaces</a><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b>UC Berkeley</b></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px"><h3 style="margin:0;font-size:22px;font-weight:500;letter-spacing:-0.02em">Dashboard</h3><span class="badge">Q3 2026</span><span style="margin-left:auto;display:flex;gap:8px"><button type="button" class="btn out sm">Export</button><button type="button" class="btn sm">Run audit<span class="tile"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button></span></div>
+        <div class="grid c3">
+          <div class="card"><div class="kl">AI Index Score</div><div class="kv">72.4</div><span class="badge up"><span class="pip"></span>+3.1</span></div>
+          <div class="card"><div class="kl">Mentions</div><div class="kv">1,284</div><span class="badge up"><span class="pip"></span>+11%</span></div>
+          <div class="card"><div class="kl">Share of voice</div><div class="kv">18.6%</div><span class="badge down"><span class="pip"></span>−0.4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cap" style="margin:12px 0 26px"><b>44px is derived, not chosen.</b> The control rung is 30px and <code>.tcbar</code> is 30 + 2×8 = 47, so the bar is that rung at 30 + 2×7 — on a listing route the app bar and a table bar sit within 100px of each other, and two heights there read as two systems. <b>The alignment is the part that is easy to get wrong:</b> the brand block is <code>--rail-w</code> wide and the bar's own left padding is 0, so with the 24px gutter the search field, the breadcrumb, the page title and the first card all begin at 264px. <code>.side.flush</code> is the rail form of <code>.side</code> — no radius, no box border, one hairline on the right, and <code>.sf</code> pinned to the bottom by <code>margin-top:auto</code>.</div>
+
+<div class="sec">Text fields &middot; <code>.field</code></div>
+<div class="grid c3" style="margin-bottom:10px">
+  <div class="card stack">
+    <div><div class="lbl">Institution name</div><input class="field" type="text" value="University of California, Berkeley"></div>
+    <div><div class="lbl">Contact email</div><input class="field" type="email" placeholder="name@example.edu"><div class="hint">Used for the quarterly report only.</div></div>
+    <div><div class="lbl">Enrolment</div><input class="field bad" type="text" value="forty thousand"><div class="err">Enter a number.</div></div>
+    <div><div class="lbl">Locked</div><input class="field" type="text" value="mnf-4471-ab" disabled></div>
+  </div>
+  <div class="card stack">
+    <div><div class="lbl">Notes</div><textarea class="field" placeholder="Anything the reviewer should know">Cited in three of eight prompts; sentiment steady since Q1.</textarea></div>
+    <div><div class="lbl">Programme</div><div class="sel"><button class="selv" type="button">Computer Science<svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+    <div class="micro" style="margin-top:8px">A <code>.field</code>, a <code>.sel</code> trigger and a <code>.srch</code> are the same 48px rung, so they line up in a row without adjustment.</div>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Dense rung &middot; 30px</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <input class="field xs" type="text" placeholder="Filter prompts" style="width:150px">
+      <div class="sel xs"><button class="selv" type="button">Engine<svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <button class="btn xs" type="button">Apply</button>
+    </div>
+    <div class="micro" style="margin-top:2px"><code>.field.xs</code>, <code>.sel.xs</code> and <code>.btn.xs</code> all sit on the 30px rung — the one rung the field and button ladders share.</div>
+  </div>
+</div>
+<div class="cap" style="margin:0 0 26px"><b>Two rungs, and no 40.</b> 48px is the form rung; 30px is the dense rung. A middle step is not comfortable enough to be the form size nor dense enough to be the toolbar size, so it earns nothing and only gives a context something to disagree with. Fields run 48 / 30 and buttons run 55 / 45 / 30 / 26 — a 48px field beside a 45px <code>.btn.sm</code> is the intended pairing, and the 3px is the button's optical weight.</div>
+
+<div class="sec">Dense badge</div>
+<div class="btnrow" style="margin:0 0 8px">
+  <div class="bi2"><span class="badge">Original</span><span class="bcap">11.5px · <code>.badge</code></span></div>
+  <div class="bi2"><span class="badge xs">Original</span><span class="bcap">10px · <code>.badge.xs</code></span></div>
+  <div class="bi2"><span class="badge up"><span class="pip"></span>+3.1</span><span class="bcap">Default, with pip</span></div>
+  <div class="bi2"><span class="badge up xs"><span class="pip"></span>+3.1</span><span class="bcap">Dense, with pip</span></div>
+  <div class="bi2"><span class="badge xs" style="background:var(--mf-categorical-3-bg);color:var(--mf-categorical-3-fg)">Google</span><span class="bcap">Dense, categorical step 3</span></div>
+</div>
+<div class="cap" style="margin:0 0 26px">The dense form used to exist only as <code>.tc .chip2</code>, so a badge outside a table had nothing to reach for. <code>.badge.xs</code> is the same 30px-rung logic as <code>.btn.xs</code> and <code>.sel.xs</code>; <code>.chip2</code> stays as a table-scoped alias.</div>
+
+<div class="sec">Shells, lists &amp; states</div>
+<div class="grid c3">
+  <div class="side">
+    <div class="sq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search workspace" aria-label="Search workspace"></div>
+    <div class="grp2">Workspace</div>
+    <a class="on" href="#"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>Overview</a>
+    <div class="sub"><a href="#" role="button" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Prompts<span class="n">128</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+      <div class="subm"><a href="#"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>All prompts</a><a href="#"><svg viewBox="0 0 24 24"><path d="M12 4l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.6-4.6 2.6.9-5.3L4.5 9.6l5.2-.7z"/></svg>Tracked</a><a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg>Needs review</a></div>
+    </div>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0112 0"/><path d="M16 6a3 3 0 010 6"/></svg>Competitors</a>
+    <div class="grp2">Reports</div>
+    <div class="sub open"><a href="#" role="button" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 14v3M12 10v7M16 12v5"/></svg>Quarterly<span class="n">3</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+      <div class="subm"><a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4"/></svg>Q3 2026</a><a href="#"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4"/></svg>Q2 2026</a><a href="#"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4"/></svg>Q1 2026</a></div>
+    </div>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M3 4h18v3H3z"/><path d="M10 12h4"/></svg>Archive</a>
+    <div class="sf"><span><span class="kb">⌘K</span> search</span><span><span class="kb">g</span> then <span class="kb">p</span> prompts</span></div>
+  </div>
+  <div class="card">
+    <div class="crumbs" style="margin-bottom:16px"><a href="#">Intelligence</a><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><a href="#">Northfield</a><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b>Q3 audit</b></div>
+    <div class="acc">
+      <div class="item"><div class="q">What counts as a first answer?<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></div><div class="a">The first named institution in the engine's response, before any list or citation block.</div></div>
+      <div class="item"><div class="q">How often are prompts re-run?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
+      <div class="item"><div class="q">Which engines are covered?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>
+    </div>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Activity</div>
+    <div class="tl">
+      <div class="e now"><div class="d">Today · 09:14</div><div class="t">Q3 crawl completed</div><div class="s">128 prompts, four engines.</div></div>
+      <div class="e"><div class="d">2 July</div><div class="t">Prompt set expanded</div><div class="s">14 comparison prompts added.</div></div>
+      <div class="e"><div class="d">28 June</div><div class="t">Workspace created</div></div>
+    </div>
+  </div>
+</div>
+<div class="grid c3" style="margin-top:22px">
+  <div class="card">
+    <div class="empty"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg></div><div class="t">No prompts yet</div><div class="s">Upload a list or let us generate one from your program pages.</div><button class="btn plain">Add prompts</button></div>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Loading</div>
+    <div class="skel tall"></div>
+    <div class="skel w80"></div><div class="skel w60"></div><div class="skel w40"></div>
+  </div>
+  <div class="card stack">
+    <div class="lbl">Thread</div>
+    <div class="bubble"><div class="who">Adam</div>Can we add the nursing prompts before the next crawl?</div>
+    <div class="bubble me"><div class="who">You</div>Added — they'll run Monday morning.</div>
+    <div class="grp"><input type="text" placeholder="Write a reply"><button>Send</button></div>
+  </div>
+</div>
+
+<div class="sec">Selection table — default</div>
+<div class="card">
+  <div class="tbar"><span class="sel">2 prompts selected</span><span class="row" style="gap:8px"><div class="sel xs"><button type="button" class="selv"><span>Bulk action</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it">Add to watchlist</div><div class="it">Move to project<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">Change engine</div><div class="sep"></div><div class="it danger">Delete prompts</div></div></div><button type="button" class="btn out xs">Re-run<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16"/><path d="M4 20v-4h4"/></svg></span></button><button type="button" class="btn out xs">Export<span class="tile"><svg viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span></button><button type="button" class="btn out xs">Remove<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg></span></button></span></div>
+  <table>
+    <thead><tr><th style="width:34px"><span class="check mixed"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></th><th class="sort" aria-sort="ascending" tabindex="0">Prompt<span class="sar"><i></i><i></i></span></th><th class="sort" tabindex="0">Engine<span class="sar"><i></i><i></i></span></th><th class="num sort" tabindex="0">Share<span class="sar"><i></i><i></i></span></th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>best online MBA for working parents</td><td>ChatGPT</td><td class="num">31%</td><td><span class="badge up"><span class="pip"></span>Up</span></td></tr>
+      <tr><td><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>affordable nursing programs in the midwest</td><td>Gemini</td><td class="num">18%</td><td><span class="badge up"><span class="pip"></span>Up</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td>universities with strong alumni networks</td><td>AI Overviews</td><td class="num">12%</td><td><span class="badge down"><span class="pip"></span>Down</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tfoot">
+    <span class="tfc">Showing <b>1–20</b> of <b>128</b> prompts</span>
+    <span class="tfr"><span class="tfl">Rows per page</span><div class="sel xs"><button type="button" class="selv"><span>20</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it">10</div><div class="it on">20<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">50</div><div class="it">100</div></div></div></span>
+    <span class="pager"><button class="pg" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="pg on" type="button">1</button><button class="pg" type="button">2</button><button class="pg" type="button">3</button><span class="pgx">…</span><button class="pg" type="button">6</button><button class="pg" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></span>
+  </div>
+</div>
+<div class="sec">Selection table — compact · no frozen column</div>
+<p class="lede" style="margin:-6px 0 16px">For heavy data work: 31px rows, 12px type, filters and pagination attached to the table rather than the page. The table never scrolls inside itself — the page scrolls, and the header freezes at the top of the window once it gets there.</p>
+<div class="tc zebra freeze">
+  <div class="tcbar">
+    <input type="text" placeholder="Filter 128 prompts">
+    <div class="sel xs"><button type="button" class="selv"><span>All engines</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="selq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search"></div><div class="its"><div class="it on">All engines<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">ChatGPT</div><div class="it">Gemini</div><div class="it">Claude</div><div class="it">Perplexity</div><div class="it">Copilot</div><div class="it">AI Overviews</div></div><div class="nores">No matches</div></div></div>
+    <div class="sel xs"><button type="button" class="selv"><span>Any position</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">Any position<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">1st answer</div><div class="it">Not named</div></div></div>
+    <div class="segs io xs" role="group" aria-label="View">
+      <button class="seg on" type="button" aria-pressed="true" aria-label="List view"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button class="seg" type="button" aria-pressed="false" aria-label="Grid view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+    </div>
+    <a class="btn ink xs tcmore" href="#">More filters<span class="badge xs" style="margin-left:2px">6</span><span class="tile"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span></a>
+    <span class="tcdw">
+      <svg class="ci" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M8 3.5v3M16 3.5v3M3.5 10h17"></path></svg>
+      <input type="text" value="1–30 Jun 2026" readonly>
+      <svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+      <div class="tcdate">
+        <div class="pre">
+          <a href="#">Today</a><a href="#">Yesterday</a><a href="#">Last 7 days</a><a class="on" href="#">Last 30 days</a><a href="#">Last 90 days</a>
+          <hr>
+          <a href="#">This month</a><a href="#">Last month</a><a href="#">This quarter</a><a href="#">This year</a><a href="#">Last year</a>
+          <hr>
+          <a href="#">All time</a><a href="#">Custom range</a>
+        </div>
+        <div class="right">
+          <div class="inputs">
+            <div><label>From</label><input type="text" value="01 Jun 2026"></div>
+            <span class="to">→</span>
+            <div><label>To</label><input type="text" value="30 Jun 2026"></div>
+          </div>
+          <div class="months">
+            <div>
+              <div class="mhead"><span class="m">June 2026</span><button><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+              <div class="cal">
+            <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+            <div class="d mute">25</div><div class="d mute">26</div><div class="d mute">27</div><div class="d mute">28</div><div class="d mute">29</div><div class="d mute">30</div><div class="d mute">31</div>
+            <div class="d sel">1</div><div class="d range">2</div><div class="d range">3</div><div class="d range">4</div><div class="d range">5</div><div class="d range">6</div><div class="d range">7</div>
+            <div class="d range">8</div><div class="d range">9</div><div class="d range">10</div><div class="d range">11</div><div class="d range">12</div><div class="d range">13</div><div class="d range">14</div>
+            <div class="d range">15</div><div class="d range">16</div><div class="d range">17</div><div class="d range">18</div><div class="d range">19</div><div class="d range">20</div><div class="d range">21</div>
+            <div class="d range">22</div><div class="d range">23</div><div class="d range">24</div><div class="d range">25</div><div class="d range">26</div><div class="d range">27</div><div class="d range">28</div>
+            <div class="d range">29</div><div class="d sel">30</div><div class="d mute">1</div><div class="d mute">2</div><div class="d mute">3</div><div class="d mute">4</div><div class="d mute">5</div>
+              </div>
+            </div>
+            <div>
+              <div class="mhead"><span class="m">July 2026</span><button><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+              <div class="cal">
+            <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+            <div class="d mute">29</div><div class="d mute">30</div><div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d">4</div><div class="d">5</div>
+            <div class="d">6</div><div class="d">7</div><div class="d">8</div><div class="d">9</div><div class="d">10</div><div class="d">11</div><div class="d">12</div>
+            <div class="d">13</div><div class="d today">14</div><div class="d">15</div><div class="d">16</div><div class="d">17</div><div class="d">18</div><div class="d">19</div>
+            <div class="d">20</div><div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d">24</div><div class="d">25</div><div class="d">26</div>
+            <div class="d">27</div><div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div><div class="d mute">1</div><div class="d mute">2</div>
+              </div>
+            </div>
+          </div>
+          <div class="foot"><span>30 days selected · compared with 1–31 May</span><span class="sp"><a class="btn out xs plain" href="#">Cancel</a><a class="btn xs plain" href="#">Apply</a></span></div>
+        </div>
+      </div>
+    </span>
+    <a class="btn out xs" href="#">Columns<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></span></a>
+    <a class="btn out xs" href="#">Export<span class="tile"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
+  </div>
+  <div class="tcsel"><span class="check on" style="width:14px;height:14px;border-radius:5px;vertical-align:-2px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><b>2 selected</b><button type="button" class="btn out surf xxs">Re-run<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16"/><path d="M4 20v-4h4"/></svg></span></button><button type="button" class="btn out surf xxs">Move<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v9H4z"/></svg></span></button><button type="button" class="btn out surf xxs">Remove<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg></span></button><button type="button" class="btn out surf xxs" style="margin-left:auto">Clear<span class="tile"><svg viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span></button></div>
+  <table>
+      <thead><tr><th style="width:30px"><span class="check mixed"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize select column" aria-disabled="true" tabindex="-1"></button></th><th class="sort" tabindex="0" style="width:220px"><span class="thl">Prompt<span class="sar"><i></i><i></i></span></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Prompt column"></button></th><th style="width:60px"><span class="thl">Engine</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Engine column"></button></th><th style="width:82px"><span class="thl">Position</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Position column"></button></th><th class="num sort" aria-sort="descending" tabindex="0" style="width:64px"><span class="thl">Share<span class="sar"><i></i><i></i></span></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Share column"></button></th><th class="num" style="width:66px"><span class="thl">Change</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Change column"></button></th><th class="num" style="width:74px"><span class="thl">12 wk</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize 12 wk column"></button></th><th style="width:100px"><span class="thl">Status</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Status column"></button></th></tr></thead>
+      <tbody>
+      <tr class="on"><td><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="best online MBA for working parents">best online MBA for working parents</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>1st</td><td class="num">4%</td><td class="num"><span class="up">+1</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr class="on"><td><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="affordable nursing programs in the midwest">affordable nursing programs in the midwest</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>2nd</td><td class="num">11%</td><td class="num"><span class="dn">−2</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="universities with strong alumni networks">universities with strong alumni networks</td><td><span class="eng aio" title="AI Overviews">AIO</span></td><td>3rd</td><td class="num">18%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="is an online degree respected by employers">is an online degree respected by employers</td><td><span class="eng cld" title="Claude">CLD</span></td><td>4th</td><td class="num">25%</td><td class="num"><span class="up">+4</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="part-time MBA vs executive MBA">part-time MBA vs executive MBA</td><td><span class="eng cpl" title="Copilot">CPL</span></td><td>—</td><td class="num">32%</td><td class="num"><span class="dn">−5</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="best colleges for adult learners in ohio">best colleges for adult learners in ohio</td><td><span class="eng ppx" title="Perplexity">PPX</span></td><td>1st</td><td class="num">0%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="accredited online nursing bridge programs">accredited online nursing bridge programs</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>2nd</td><td class="num">12%</td><td class="num"><span class="up">+7</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="scholarships for working professionals">scholarships for working professionals</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>3rd</td><td class="num">19%</td><td class="num"><span class="dn">−3</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="online psychology degree with licensure">online psychology degree with licensure</td><td><span class="eng aio" title="AI Overviews">AIO</span></td><td>4th</td><td class="num">26%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="fastest bachelor completion programs">fastest bachelor completion programs</td><td><span class="eng cld" title="Claude">CLD</span></td><td>—</td><td class="num">33%</td><td class="num"><span class="up">+1</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="cheapest accredited MBA online">cheapest accredited MBA online</td><td><span class="eng cpl" title="Copilot">CPL</span></td><td>1st</td><td class="num">6%</td><td class="num"><span class="dn">−1</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="best schools for healthcare administration">best schools for healthcare administration</td><td><span class="eng ppx" title="Perplexity">PPX</span></td><td>2nd</td><td class="num">0%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="online engineering masters no GRE">online engineering masters no GRE</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>3rd</td><td class="num">20%</td><td class="num"><span class="up">+4</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="universities that accept transfer credits">universities that accept transfer credits</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>4th</td><td class="num">27%</td><td class="num"><span class="dn">−4</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="evening classes for full-time workers">evening classes for full-time workers</td><td><span class="eng aio" title="AI Overviews">AIO</span></td><td>—</td><td class="num">34%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="MBA with concentration in analytics">MBA with concentration in analytics</td><td><span class="eng cld" title="Claude">CLD</span></td><td>1st</td><td class="num">7%</td><td class="num"><span class="up">+7</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="best value private universities midwest">best value private universities midwest</td><td><span class="eng cpl" title="Copilot">CPL</span></td><td>2nd</td><td class="num">14%</td><td class="num"><span class="dn">−2</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="how long does an online MBA take">how long does an online MBA take</td><td><span class="eng ppx" title="Perplexity">PPX</span></td><td>3rd</td><td class="num">0%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="nursing school acceptance rates ohio">nursing school acceptance rates ohio</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>4th</td><td class="num">28%</td><td class="num"><span class="up">+1</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+      <tr><td><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td title="degree programs with monthly starts">degree programs with monthly starts</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>—</td><td class="num">35%</td><td class="num"><span class="dn">−5</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tcpager">
+    <span>1–20 of 128</span>
+    <span class="tcpg"><a href="#" aria-label="Previous page">‹</a><a class="on" href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">…</a><a href="#">7</a><a href="#" aria-label="Next page">›</a></span>
+    <span class="tcrows">Rows<div class="sel xs"><button type="button" class="selv" aria-label="Rows per page"><span>20</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">20<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">50</div><div class="it">100</div></div></div></span>
+  </div>
+</div>
+
+<div class="sec">Compact table — frozen first columns</div>
+<p class="lede" style="margin:-6px 0 16px">Same table, more columns than fit. Only the body scrolls sideways: the select and Prompt columns stay put, the header still freezes to the window, and the toolbar, selection bar and pager stay flush with the table. Drag the strip on any header edge to resize (double-click autofits, arrow keys when focused); use the pin in a header to freeze or release a column.</p>
+<div class="tc zebra freeze pinned" id="tcDemo">
+  <div class="rzguide"></div>
+  <div class="tcbar">
+    <input type="text" placeholder="Filter 128 prompts">
+    <div class="sel xs"><button type="button" class="selv"><span>All engines</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="selq"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg><input type="text" placeholder="Search"></div><div class="its"><div class="it on">All engines<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">ChatGPT</div><div class="it">Gemini</div><div class="it">Claude</div><div class="it">Perplexity</div><div class="it">Copilot</div><div class="it">AI Overviews</div></div><div class="nores">No matches</div></div></div>
+    <div class="sel xs"><button type="button" class="selv"><span>Any position</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">Any position<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">1st answer</div><div class="it">Not named</div></div></div>
+    <a class="btn ink xs tcmore" href="#">More filters<span class="badge xs" style="margin-left:2px">6</span><span class="tile"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span></a>
+    <span class="tcdw">
+      <svg class="ci" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M8 3.5v3M16 3.5v3M3.5 10h17"></path></svg>
+      <input type="text" value="1–30 Jun 2026" readonly>
+      <svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+      <div class="tcdate">
+        <div class="pre">
+          <a href="#">Today</a><a href="#">Yesterday</a><a href="#">Last 7 days</a><a class="on" href="#">Last 30 days</a><a href="#">Last 90 days</a>
+          <hr>
+          <a href="#">This month</a><a href="#">Last month</a><a href="#">This quarter</a><a href="#">This year</a><a href="#">Last year</a>
+          <hr>
+          <a href="#">All time</a><a href="#">Custom range</a>
+        </div>
+        <div class="right">
+          <div class="inputs">
+            <div><label>From</label><input type="text" value="01 Jun 2026"></div>
+            <span class="to">→</span>
+            <div><label>To</label><input type="text" value="30 Jun 2026"></div>
+          </div>
+          <div class="months">
+            <div>
+              <div class="mhead"><span class="m">June 2026</span><button><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+              <div class="cal">
+            <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+            <div class="d mute">25</div><div class="d mute">26</div><div class="d mute">27</div><div class="d mute">28</div><div class="d mute">29</div><div class="d mute">30</div><div class="d mute">31</div>
+            <div class="d sel">1</div><div class="d range">2</div><div class="d range">3</div><div class="d range">4</div><div class="d range">5</div><div class="d range">6</div><div class="d range">7</div>
+            <div class="d range">8</div><div class="d range">9</div><div class="d range">10</div><div class="d range">11</div><div class="d range">12</div><div class="d range">13</div><div class="d range">14</div>
+            <div class="d range">15</div><div class="d range">16</div><div class="d range">17</div><div class="d range">18</div><div class="d range">19</div><div class="d range">20</div><div class="d range">21</div>
+            <div class="d range">22</div><div class="d range">23</div><div class="d range">24</div><div class="d range">25</div><div class="d range">26</div><div class="d range">27</div><div class="d range">28</div>
+            <div class="d range">29</div><div class="d sel">30</div><div class="d mute">1</div><div class="d mute">2</div><div class="d mute">3</div><div class="d mute">4</div><div class="d mute">5</div>
+              </div>
+            </div>
+            <div>
+              <div class="mhead"><span class="m">July 2026</span><button><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+              <div class="cal">
+            <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+            <div class="d mute">29</div><div class="d mute">30</div><div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d">4</div><div class="d">5</div>
+            <div class="d">6</div><div class="d">7</div><div class="d">8</div><div class="d">9</div><div class="d">10</div><div class="d">11</div><div class="d">12</div>
+            <div class="d">13</div><div class="d today">14</div><div class="d">15</div><div class="d">16</div><div class="d">17</div><div class="d">18</div><div class="d">19</div>
+            <div class="d">20</div><div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d">24</div><div class="d">25</div><div class="d">26</div>
+            <div class="d">27</div><div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div><div class="d mute">1</div><div class="d mute">2</div>
+              </div>
+            </div>
+          </div>
+          <div class="foot"><span>30 days selected · compared with 1–31 May</span><span class="sp"><a class="btn out xs plain" href="#">Cancel</a><a class="btn xs plain" href="#">Apply</a></span></div>
+        </div>
+      </div>
+    </span>
+    <a class="btn out xs" href="#">Columns<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></span></a>
+    <a class="btn out xs" href="#">Export<span class="tile"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
+  </div>
+  <div class="tcsel"><span class="check on" style="width:14px;height:14px;border-radius:5px;vertical-align:-2px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><b>2 selected</b><button type="button" class="btn out surf xxs">Re-run<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16"/><path d="M4 20v-4h4"/></svg></span></button><button type="button" class="btn out surf xxs">Move<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v9H4z"/></svg></span></button><button type="button" class="btn out surf xxs">Remove<span class="tile"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg></span></button><button type="button" class="btn out surf xxs" style="margin-left:auto">Clear<span class="tile"><svg viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></span></button></div>
+  <div class="tcscroll"><table>
+      <thead><tr><th class="pin pin1" style="width:30px"><span class="check mixed"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize select column" aria-disabled="true" tabindex="-1"></button></th><th class="sort pin pin2 pin-edge" tabindex="0" style="width:220px"><span class="thl">Prompt<span class="sar"><i></i><i></i></span><button class="pn" type="button" aria-pressed="true" aria-label="Unpin Prompt column" title="Unpin column"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg></button></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Prompt column"></button></th><th style="width:60px"><span class="thl">Engine<button class="pn" type="button" aria-pressed="false" aria-label="Pin Engine column" title="Pin column"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg></button></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Engine column"></button></th><th style="width:82px"><span class="thl">Position<button class="pn" type="button" aria-pressed="false" aria-label="Pin Position column" title="Pin column"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg></button></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Position column"></button></th><th class="num sort" aria-sort="descending" tabindex="0" style="width:64px"><span class="thl">Share<span class="sar"><i></i><i></i></span></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Share column"></button></th><th class="num" style="width:66px"><span class="thl">Change</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Change column"></button></th><th class="num" style="width:74px"><span class="thl">12 wk</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize 12 wk column"></button></th><th style="width:100px"><span class="thl">Status</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Status column"></button></th><th style="width:150px"><span class="thl">Cited page<button class="pn" type="button" aria-pressed="false" aria-label="Pin Cited page column" title="Pin column"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg></button></span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Cited page column"></button></th><th style="width:126px"><span class="thl">Cited domain</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Cited domain column"></button></th><th class="num" style="width:84px"><span class="thl">Words</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Words column"></button></th><th style="width:92px"><span class="thl">First seen</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize First seen column"></button></th><th style="width:92px"><span class="thl">Last check</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Last check column"></button></th><th style="width:126px"><span class="thl">Owner</span><button class="rz" type="button" role="separator" aria-orientation="vertical" aria-label="Resize Owner column" aria-disabled="true" tabindex="-1"></button></th></tr></thead>
+      <tbody>
+      <tr class="on"><td class="pin pin1"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="best online MBA for working parents">best online MBA for working parents</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>1st</td><td class="num">4%</td><td class="num"><span class="up">+1</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/online-mba">/online-mba</td><td>northfield.edu</td><td class="num">240</td><td>12 Feb</td><td>6 Jul</td><td>Dana Whitfield</td></tr>
+      <tr class="on"><td class="pin pin1"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="affordable nursing programs in the midwest">affordable nursing programs in the midwest</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>2nd</td><td class="num">11%</td><td class="num"><span class="dn">−2</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/nursing/rn-bsn">/nursing/rn-bsn</td><td>northfield.edu</td><td class="num">253</td><td>2 Mar</td><td>7 Jul</td><td>Priya Raman</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="universities with strong alumni networks">universities with strong alumni networks</td><td><span class="eng aio" title="AI Overviews">AIO</span></td><td>3rd</td><td class="num">18%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/about/outcomes">/about/outcomes</td><td>northfield.edu</td><td class="num">266</td><td>19 Jan</td><td>7 Jul</td><td>Marcus Lee</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="is an online degree respected by employers">is an online degree respected by employers</td><td><span class="eng cld" title="Claude">CLD</span></td><td>4th</td><td class="num">25%</td><td class="num"><span class="up">+4</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td><td title="/mba/formats">/mba/formats</td><td>northfield.edu</td><td class="num">279</td><td>4 Apr</td><td>7 Jul</td><td>Ines Duarte</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="part-time MBA vs executive MBA">part-time MBA vs executive MBA</td><td><span class="eng cpl" title="Copilot">CPL</span></td><td>—</td><td class="num">32%</td><td class="num"><span class="dn">−5</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td><td title="/adult-learners">/adult-learners</td><td>northfield.edu</td><td class="num">292</td><td>8 Feb</td><td>6 Jul</td><td>Dana Whitfield</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="best colleges for adult learners in ohio">best colleges for adult learners in ohio</td><td><span class="eng ppx" title="Perplexity">PPX</span></td><td>1st</td><td class="num">0%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td><td title="/nursing/bridge">/nursing/bridge</td><td>northfield.edu</td><td class="num">305</td><td>23 Feb</td><td>7 Jul</td><td>Priya Raman</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="accredited online nursing bridge programs">accredited online nursing bridge programs</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>2nd</td><td class="num">12%</td><td class="num"><span class="up">+7</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/tuition/scholarships">/tuition/scholarships</td><td>northfield.edu</td><td class="num">318</td><td>11 Mar</td><td>7 Jul</td><td>Marcus Lee</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="scholarships for working professionals">scholarships for working professionals</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>3rd</td><td class="num">19%</td><td class="num"><span class="dn">−3</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/psychology/bs">/psychology/bs</td><td>northfield.edu</td><td class="num">331</td><td>30 Jan</td><td>7 Jul</td><td>Ines Duarte</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="online psychology degree with licensure">online psychology degree with licensure</td><td><span class="eng aio" title="AI Overviews">AIO</span></td><td>4th</td><td class="num">26%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/online-mba">/online-mba</td><td>northfield.edu</td><td class="num">344</td><td>17 Apr</td><td>6 Jul</td><td>Dana Whitfield</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="fastest bachelor completion programs">fastest bachelor completion programs</td><td><span class="eng cld" title="Claude">CLD</span></td><td>—</td><td class="num">33%</td><td class="num"><span class="up">+1</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td><td title="/nursing/rn-bsn">/nursing/rn-bsn</td><td>northfield.edu</td><td class="num">357</td><td>5 May</td><td>7 Jul</td><td>Priya Raman</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="cheapest accredited MBA online">cheapest accredited MBA online</td><td><span class="eng cpl" title="Copilot">CPL</span></td><td>1st</td><td class="num">6%</td><td class="num"><span class="dn">−1</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td><td title="/about/outcomes">/about/outcomes</td><td>northfield.edu</td><td class="num">370</td><td>12 Feb</td><td>7 Jul</td><td>Marcus Lee</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="best schools for healthcare administration">best schools for healthcare administration</td><td><span class="eng ppx" title="Perplexity">PPX</span></td><td>2nd</td><td class="num">0%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td><td title="/mba/formats">/mba/formats</td><td>northfield.edu</td><td class="num">383</td><td>2 Mar</td><td>7 Jul</td><td>Ines Duarte</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="online engineering masters no GRE">online engineering masters no GRE</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>3rd</td><td class="num">20%</td><td class="num"><span class="up">+4</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/adult-learners">/adult-learners</td><td>northfield.edu</td><td class="num">396</td><td>19 Jan</td><td>6 Jul</td><td>Dana Whitfield</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="universities that accept transfer credits">universities that accept transfer credits</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>4th</td><td class="num">27%</td><td class="num"><span class="dn">−4</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/nursing/bridge">/nursing/bridge</td><td>northfield.edu</td><td class="num">409</td><td>4 Apr</td><td>7 Jul</td><td>Priya Raman</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="evening classes for full-time workers">evening classes for full-time workers</td><td><span class="eng aio" title="AI Overviews">AIO</span></td><td>—</td><td class="num">34%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/tuition/scholarships">/tuition/scholarships</td><td>northfield.edu</td><td class="num">422</td><td>8 Feb</td><td>7 Jul</td><td>Marcus Lee</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="MBA with concentration in analytics">MBA with concentration in analytics</td><td><span class="eng cld" title="Claude">CLD</span></td><td>1st</td><td class="num">7%</td><td class="num"><span class="up">+7</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status queue"><span class="pip"></span>Queued</span></td><td title="/psychology/bs">/psychology/bs</td><td>northfield.edu</td><td class="num">435</td><td>23 Feb</td><td>7 Jul</td><td>Ines Duarte</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="best value private universities midwest">best value private universities midwest</td><td><span class="eng cpl" title="Copilot">CPL</span></td><td>2nd</td><td class="num">14%</td><td class="num"><span class="dn">−2</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status pause"><span class="pip"></span>Paused</span></td><td title="/online-mba">/online-mba</td><td>northfield.edu</td><td class="num">448</td><td>11 Mar</td><td>6 Jul</td><td>Dana Whitfield</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="how long does an online MBA take">how long does an online MBA take</td><td><span class="eng ppx" title="Perplexity">PPX</span></td><td>3rd</td><td class="num">0%</td><td class="num"><span class="flat">—</span></td><td class="num"><span class="spark"><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="" style="height:4px"></i><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="hi" style="height:10px"></i></span></td><td><span class="status fail"><span class="pip"></span>Failed</span></td><td title="/nursing/rn-bsn">/nursing/rn-bsn</td><td>northfield.edu</td><td class="num">251</td><td>30 Jan</td><td>7 Jul</td><td>Priya Raman</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="nursing school acceptance rates ohio">nursing school acceptance rates ohio</td><td><span class="eng gpt" title="ChatGPT">GPT</span></td><td>4th</td><td class="num">28%</td><td class="num"><span class="up">+1</span></td><td class="num"><span class="spark"><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="" style="height:7px"></i><i class="" style="height:9px"></i><i class="" style="height:11px"></i><i class="hi" style="height:4px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/about/outcomes">/about/outcomes</td><td>northfield.edu</td><td class="num">264</td><td>17 Apr</td><td>7 Jul</td><td>Marcus Lee</td></tr>
+      <tr><td class="pin pin1"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td class="pin pin2 pin-edge" title="degree programs with monthly starts">degree programs with monthly starts</td><td><span class="eng gem" title="Gemini">GEM</span></td><td>—</td><td class="num">35%</td><td class="num"><span class="dn">−5</span></td><td class="num"><span class="spark"><i class="" style="height:6px"></i><i class="" style="height:8px"></i><i class="" style="height:10px"></i><i class="" style="height:3px"></i><i class="" style="height:5px"></i><i class="hi" style="height:7px"></i></span></td><td><span class="status live"><span class="pip"></span>Tracking</span></td><td title="/mba/formats">/mba/formats</td><td>northfield.edu</td><td class="num">277</td><td>5 May</td><td>7 Jul</td><td>Ines Duarte</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tcpager">
+    <span>1–20 of 128</span>
+    <span class="tcpg"><a href="#" aria-label="Previous page">‹</a><a class="on" href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">…</a><a href="#">7</a><a href="#" aria-label="Next page">›</a></span>
+    <span class="tcrows">Rows<div class="sel xs"><button type="button" class="selv" aria-label="Rows per page"><span>20</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">20<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">50</div><div class="it">100</div></div></div></span>
+  </div>
+</div>
+
+<script>
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.sel>.selv'),it=e.target.closest('.sel>.menu .it');
+  if(it){const sel=it.closest('.sel');sel.querySelectorAll('.it').forEach(x=>{x.classList.remove('on');const c=x.querySelector('.ck');if(c)c.remove()});it.classList.add('on');it.insertAdjacentHTML('beforeend','<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>');sel.querySelector('.selv>span').textContent=it.textContent.trim();sel.classList.remove('open');return}
+  document.querySelectorAll('.sel.open').forEach(s=>{if(!btn||s!==btn.parentElement)s.classList.remove('open')});
+  if(btn&&!btn.disabled){const sel=btn.parentElement;sel.classList.toggle('open');const q=sel.querySelector('.selq input');if(q){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));if(sel.classList.contains('open'))q.focus()}}
+});
+document.addEventListener('input',e=>{
+  const q=e.target.closest('.sel .selq input');if(!q)return;
+  const menu=q.closest('.menu'),t=q.value.trim().toLowerCase();let hit=0;
+  menu.querySelectorAll('.its .it').forEach(it=>{const ok=it.textContent.toLowerCase().includes(t);it.style.display=ok?'':'none';if(ok)hit++});
+  menu.classList.toggle('empty',hit===0);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sel.open').forEach(s=>s.classList.remove('open'))});
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.themebar');
+  function set(t){document.body.classList.toggle('mf-dark',t==='dark');bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.theme===t)});try{localStorage.setItem('mf-uikit-theme',t)}catch(e){}}
+  bar.addEventListener('click',function(e){var b=e.target.closest('button[data-theme]');if(b)set(b.dataset.theme)});
+  var saved='light';try{saved=localStorage.getItem('mf-uikit-theme')||'light'}catch(e){}
+  set(saved);
+})();
+(function(){
+  document.querySelectorAll('.pop>.more').forEach(function(btn){
+    var pop=btn.parentNode;
+    btn.addEventListener('click',function(e){e.stopPropagation();var o=!pop.classList.contains('open');document.querySelectorAll('.pop.open').forEach(function(p){p.classList.remove('open');p.querySelector('.more').setAttribute('aria-expanded','false')});pop.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false')});
+  });
+  document.addEventListener('click',function(){document.querySelectorAll('.pop.open').forEach(function(p){p.classList.remove('open');p.querySelector('.more').setAttribute('aria-expanded','false')})});
+  document.querySelectorAll('.menu .sub, .side .sub').forEach(function(sub){
+    var trig=sub.querySelector(':scope > .it, :scope > a');
+    function toggle(){var o=sub.classList.toggle('open');trig.setAttribute('aria-expanded',o?'true':'false')}
+    trig.addEventListener('click',function(e){e.preventDefault();toggle()});
+    trig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+  });
+  document.querySelectorAll('.side .sgrp>button.grp2').forEach(function(b){
+    b.addEventListener('click',function(){var s=b.parentElement.classList.toggle('shut');b.setAttribute('aria-expanded',s?'false':'true')});
+  });
+})();
+</script>
+<script>
+/* ---- data table: column resize, pin, window-frozen header ---- */
+(function(){
+  var MIN=64;
+  document.querySelectorAll('.tc').forEach(function(tc){
+    var scroller=tc.querySelector('.tcscroll'), table=tc.querySelector('table'), guide=tc.querySelector('.rzguide');
+    if(!table)return;
+    var head=table.tHead;
+    function ths(){return [].slice.call(head.rows[0].cells)}
+    function colIndex(th){return ths().indexOf(th)}
+    function setWidth(th,w){
+      w=Math.max(MIN,Math.round(w)); th.style.width=w+'px';
+      if(th.classList.contains('pin1')) tc.style.setProperty('--tc-pin2',w+'px');
+    }
+    /* seam only once the body is scrolled sideways */
+    if(scroller) scroller.addEventListener('scroll',function(){tc.classList.toggle('scrolled',scroller.scrollLeft>0)},{passive:true});
+
+    /* header freezes to the window (a scroll container would otherwise capture it) */
+    if(scroller){
+      var freeze=function(){
+        var r=table.getBoundingClientRect(), hh=head.offsetHeight;
+        var y=Math.min(Math.max(0,-r.top), Math.max(0,r.height-hh));
+        ths().forEach(function(th){th.style.transform=y?'translateY('+y+'px)':''});
+        head.classList.toggle('floating',y>0);
+      };
+      window.addEventListener('scroll',freeze,{passive:true});
+      window.addEventListener('resize',freeze);
+      freeze();
+    }
+
+    /* header is held at the window top by hand: a horizontal scroll container captures sticky */
+    if(scroller){
+      var freeze=function(){
+        var r=table.getBoundingClientRect(), hh=head.offsetHeight;
+        var y=Math.min(Math.max(0,-r.top), Math.max(0,r.height-hh));
+        [].slice.call(head.rows[0].cells).forEach(function(th){th.style.transform=y?'translateY('+y+'px)':''});
+        head.classList.toggle('floating',y>0);
+      };
+      window.addEventListener('scroll',freeze,{passive:true});
+      window.addEventListener('resize',freeze);
+      freeze();
+    }
+
+    /* --- resize --- */
+    var drag=null;
+    tc.addEventListener('pointerdown',function(e){
+      var rzEl=e.target.closest('.rz'); if(!rzEl||rzEl.getAttribute('aria-disabled')==='true')return;
+      e.preventDefault(); e.stopPropagation();
+      var th=rzEl.closest('th');
+      drag={rz:rzEl,th:th,x:e.clientX,w:th.offsetWidth};
+      rzEl.setPointerCapture(e.pointerId);
+      rzEl.classList.add('dragging'); tc.classList.add('resizing');
+      moveGuide(th);
+    },true);
+    function moveGuide(th){
+      if(!guide)return;
+      var host=scroller||tc;
+      guide.style.top=(host.offsetTop+table.offsetTop)+'px';
+      guide.style.height=table.offsetHeight+'px';
+      guide.style.left=(th.offsetLeft+th.offsetWidth-1-(scroller?scroller.scrollLeft:0))+'px';
+    }
+    tc.addEventListener('pointermove',function(e){
+      if(!drag)return; setWidth(drag.th,drag.w+(e.clientX-drag.x)); moveGuide(drag.th);
+    });
+    function endDrag(){ if(!drag)return; drag.rz.classList.remove('dragging'); tc.classList.remove('resizing'); drag=null; }
+    tc.addEventListener('pointerup',endDrag);
+    tc.addEventListener('pointercancel',endDrag);
+
+    tc.addEventListener('keydown',function(e){
+      var rzEl=e.target.closest('.rz'); if(!rzEl)return;
+      var th=rzEl.closest('th'), step=e.shiftKey?32:8;
+      if(e.key==='ArrowLeft'){setWidth(th,th.offsetWidth-step);e.preventDefault()}
+      else if(e.key==='ArrowRight'){setWidth(th,th.offsetWidth+step);e.preventDefault()}
+      else if(e.key==='Enter'||e.key===' '){autofit(th);e.preventDefault()}
+    });
+    tc.addEventListener('dblclick',function(e){
+      var rzEl=e.target.closest('.rz'); if(!rzEl||rzEl.getAttribute('aria-disabled')==='true')return;
+      e.preventDefault(); autofit(rzEl.closest('th'));
+    });
+    function autofit(th){
+      var i=colIndex(th), max=0, body=table.tBodies[0];
+      var probe=document.createElement('span');
+      probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:'+getComputedStyle(body.rows[0].cells[i]).font;
+      document.body.appendChild(probe);
+      [].slice.call(body.rows).forEach(function(r){probe.textContent=r.cells[i].textContent.trim();max=Math.max(max,probe.offsetWidth)});
+      probe.style.font=getComputedStyle(th).font;
+      probe.textContent=(th.querySelector('.thl')||th).textContent.trim();
+      max=Math.max(max,probe.offsetWidth+34);
+      probe.remove();
+      setWidth(th,max+22);
+    }
+
+    /* --- pin toggle --- */
+    tc.addEventListener('click',function(e){
+      var b=e.target.closest('.pn'); if(!b)return;
+      e.preventDefault(); e.stopPropagation();
+      var th=b.closest('th'), i=colIndex(th), on=b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed',String(!on));
+      var label=(th.querySelector('.thl')||th).textContent.trim();
+      b.setAttribute('aria-label',(!on?'Unpin ':'Pin ')+label+' column');
+      cells(i).forEach(function(c){
+        c.classList.toggle('pin',!on); c.classList.toggle('pin2',!on);
+        if(on){c.classList.remove('pin-edge'); c.style.left=''}
+      });
+      relayout();
+    });
+    function cells(i){
+      return [head.rows[0].cells[i]].concat([].slice.call(table.tBodies[0].rows).map(function(r){return r.cells[i]}));
+    }
+    function relayout(){
+      var left=0;
+      ths().forEach(function(th,i){
+        if(!th.classList.contains('pin'))return;
+        cells(i).forEach(function(c){c.style.left=left+'px';c.classList.remove('pin-edge')});
+        left+=th.offsetWidth;
+      });
+      var pinned=ths().filter(function(t){return t.classList.contains('pin')});
+      if(pinned.length) cells(colIndex(pinned[pinned.length-1])).forEach(function(c){c.classList.add('pin-edge')});
+    }
+
+    /* demo: the dragging state on load, cleared on the first interaction anywhere */
+    var demo=tc.classList.contains('pinned')&&ths()[3]&&ths()[3].querySelector('.rz');
+    if(demo){
+      demo.classList.add('dragging'); tc.classList.add('resizing'); moveGuide(demo.closest('th'));
+      document.addEventListener('pointerdown',function clear(){
+        demo.classList.remove('dragging'); if(!drag) tc.classList.remove('resizing');
+        document.removeEventListener('pointerdown',clear);
+      });
+    }
+  });
+})();
+</script>
+</body></html>

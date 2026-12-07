@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Input with inline CTA" subtitle="AI Visibility Index URL field" viewport="800x200" -->
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:28px;background:var(--mf-ink);font-family:var(--font-sans);}
+.wrap{max-width:700px;}
+.input-row{
+  display:flex;align-items:center;background:#fff;border-radius:0;
+  border:3px solid rgb(var(--mf-ink-rgb) / 0.17);height:72px;padding:6px;
+}
+.input-row input{
+  flex:1;border:0;outline:0;background:transparent;font-family:var(--font-sans);
+  font-size:22px;padding:0 20px;color:var(--mf-ink);letter-spacing:-0.02em;
+}
+.input-row input::placeholder{color:rgb(var(--mf-ink-rgb) / 0.5);}
+.input-row .cta{
+  height:58px;border-radius:16px;background:var(--mf-ink);color:var(--mf-teal);
+  padding:0 22px;display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-sans);font-weight:500;font-size:18px;border:0;cursor:pointer;
+  letter-spacing:-0.03em;
+}
+.cta svg{width:22px;height:22px;stroke:var(--mf-mint);}
+.label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(var(--mf-white-rgb) / 0.5);margin-top:14px;}
+</style></head>
+<body>
+  <div class="wrap">
+    <div class="input-row">
+      <input placeholder="youruniversity.edu">
+      <button class="cta">Show my visibility
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+      </button>
+    </div>
+    <div class="label">AI Visibility Index — inline URL input, 72h · radius 16 · 3px border</div>
+  </div>
+</body></html>

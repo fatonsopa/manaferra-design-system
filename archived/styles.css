@@ -1,0 +1,3 @@
+/* Canonical entry point for the Manaferra design system. */
+@import "./colors_and_type.css";
+@import "./components.css";

@@ -1,0 +1,60 @@
+<!-- @dsCard group="Components" height=120 width=900 subtitle="Mint pill header + Work With Us CTA" page -->
+<!doctype html>
+<script>/* This card was drawn against the token layer only: it never loaded the component layer. The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the card renders as designed. */
+(function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
+function all(){[].forEach.call(document.styleSheets,strip);(document.adoptedStyleSheets||[]).forEach(strip)}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='LINK')n.addEventListener('load',all)})});all()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<html>
+<head><meta charset="utf-8"><style>
+body{margin:0;padding:24px;background:#FFFAF6;font-family:var(--font-sans);}
+
+.bar{
+  display:flex;align-items:center;gap:40px;padding:10px 14px 10px 22px;
+  background:#C1E8E5;color:var(--mf-ink);
+}
+
+.logo{display:flex;align-items:center;color:var(--mf-ink);}
+.logo img{height:20px;width:auto;display:block;}
+
+.nav{display:flex;gap:30px;flex:1;}
+.nav a{
+  font-family:var(--font-sans);font-size:14px;color:var(--mf-ink);
+  text-decoration:none;font-weight:400;letter-spacing:-0.02em;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+}
+.nav a .chev{width:10px;height:10px;opacity:0.75;}
+
+/* Primary button — standard from button component (mint 2, radius 7, 55h, inset icon tile) */
+.cta{
+  display:inline-flex;align-items:center;justify-content:space-between;
+  background:var(--mf-mint);color:var(--mf-ink);
+  border-radius:7px;height:48px;padding:0 0 0 18px;
+  font-family:var(--font-sans);font-weight:500;font-size:14px;letter-spacing:-0.02em;
+  text-decoration:none;border:none;cursor:pointer;gap:14px;
+}
+.cta .icon{
+  width:40px;height:38px;background:var(--mf-ink);border-radius:5px;margin:5px;
+  display:grid;place-items:center;
+}
+.cta .icon svg{width:16px;height:16px;stroke:var(--mf-mint);}
+
+.label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-muted);margin-top:14px;}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#FFFAF6}</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="logo">
+      <img src="../../assets/logo-wordmark-dark-mint.svg" alt="Manaferra">
+    </div>
+    <div class="nav">
+      <a>Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a>Intelligence</a>
+      <a>About</a>
+      <a>Careers</a>
+    </div>
+    <a class="cta">Work With Us<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+  </div>
+  <div class="label">Top Nav — bg C1E8E5 · wordmark left · primary button (standard)</div>
+</body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Semantic tokens" subtitle="fg / bg / accent / highlight" viewport="700x300" -->
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;background:#fff;font-family:var(--font-sans);}
+.card{padding:22px 24px;}
+.row{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;margin-bottom:10px;}
+.label{font-size:12px;color:var(--fg);font-weight:500;}
+.sub{font-size:11px;color:var(--fg-muted);}
+.bar{height:24px;border-radius:7px;}
+</style></head>
+<body class="card">
+  <div class="row"><div><div class="label">fg (text)</div><div class="sub">var(--fg) · Ink</div></div><div class="bar" style="background:var(--fg);"></div></div>
+  <div class="row"><div><div class="label">fg-muted</div><div class="sub">Slate</div></div><div class="bar" style="background:var(--fg-muted);"></div></div>
+  <div class="row"><div><div class="label">fg-accent</div><div class="sub">Teal · headings on dark</div></div><div class="bar" style="background:var(--fg-accent);"></div></div>
+  <div class="row"><div><div class="label">fg-highlight</div><div class="sub">Butter · eyebrows on dark</div></div><div class="bar" style="background:var(--fg-highlight);"></div></div>
+  <div class="row"><div><div class="label">bg-dark</div><div class="sub">Primary dark panel</div></div><div class="bar" style="background:var(--bg-dark);"></div></div>
+  <div class="row"><div><div class="label">bg-panel-mint</div><div class="sub">Soft mint panel</div></div><div class="bar" style="background:var(--bg-panel-mint);"></div></div>
+  <div class="row"><div><div class="label">bg-soft</div><div class="sub">Cloud neutral card</div></div><div class="bar" style="background:var(--bg-soft);border:1px solid var(--border);"></div></div>
+</body></html>

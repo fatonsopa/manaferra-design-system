@@ -1,0 +1,139 @@
+<!-- @dsCard group="Slides" height=900 width=1440 subtitle="The full 1920×1080 deck template — every layout, with grid and speaker notes" page -->
+<!doctype html>
+<script>/* The deck template never loads the component layer (its tables and type are styled inline). The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the slides render as the template does. */
+(function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
+function all(){[].forEach.call(document.styleSheets,strip);(document.adoptedStyleSheets||[]).forEach(strip)}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='LINK')n.addEventListener('load',all)})});all()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manaferra Slides — template</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--fg); font-family:var(--font-sans); letter-spacing:-0.01em; }
+  .deck { display:grid; grid-template-columns:272px 1fr; height:900px; }
+  .nav { border-right:1px solid var(--border); display:flex; flex-direction:column; min-height:0; background:var(--bg-raised); }
+  .nav-head { padding:20px 20px 14px; border-bottom:1px solid var(--border-soft); }
+  .nav-head h1 { margin:0; font-family:var(--font-display); font-weight:400; font-size:22px; line-height:1.15; letter-spacing:-0.02em; }
+  .nav-head p { margin:6px 0 0; font-size:12px; line-height:1.45; color:var(--fg-muted); }
+  .nav-list { overflow-y:auto; padding:8px 8px 16px; margin:0; list-style:none; flex:1; min-height:0; scrollbar-width:thin; }
+  .grp { font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--fg-accent); padding:16px 12px 6px; }
+  .nav-list button { all:unset; box-sizing:border-box; display:grid; grid-template-columns:28px 1fr; gap:2px 8px; width:100%; padding:7px 12px; border-radius:var(--radius-md); cursor:pointer; color:var(--fg); }
+  .nav-list button:hover { background:var(--bg-soft); }
+  .nav-list button:focus-visible { outline:2px solid var(--mf-mint); outline-offset:-2px; }
+  .nav-list button[aria-current="true"] { background:var(--fg); color:var(--bg); }
+  .nav-list button[aria-current="true"] .lay, .nav-list button[aria-current="true"] .n { color:inherit; opacity:.72; }
+  .n { font-size:11.5px; color:var(--fg-muted); font-variant-numeric:tabular-nums; padding-top:1px; }
+  .nm { font-size:13px; line-height:1.3; }
+  .lay { grid-column:2; font-family:var(--font-mono); font-size:10.5px; color:var(--fg-muted); letter-spacing:0; }
+  .main { display:flex; flex-direction:column; min-width:0; padding:20px 28px; gap:14px; }
+  .bar { display:flex; align-items:center; gap:12px; font-size:13px; }
+  .bar .t { font-family:var(--font-display); font-size:22px; letter-spacing:-0.02em; }
+  .bar .meta { color:var(--fg-muted); font-size:12px; }
+  .bar .sp { flex:1; }
+  .bar button { all:unset; cursor:pointer; width:32px; height:32px; display:grid; place-items:center; border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--fg); }
+  .bar button:hover { background:var(--bg-soft); }
+  .bar button:focus-visible { outline:2px solid var(--mf-mint); outline-offset:2px; }
+  .bar svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .stage { position:relative; width:100%; aspect-ratio:16 / 9; background:transparent; box-shadow:0 0 0 1px var(--border-soft); border-radius:var(--radius-lg); overflow:hidden; }
+  .stage .slide { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+  .stage .slide a { color:#40B5A9; text-decoration:none; }
+  .notes { font-size:13px; line-height:1.55; color:var(--fg-muted); max-width:900px; }
+  .notes b { color:var(--fg); font-weight:500; }
+  .src { font-size:12px; color:var(--fg-muted); }
+  .src code { font-family:var(--font-mono); font-size:11.5px; color:var(--fg-accent); }
+  .err { padding:40px; color:var(--fg-muted); }
+</style>
+</head>
+<body>
+<div class="deck">
+  <nav class="nav" aria-label="Slides">
+    <div class="nav-head"><h1>Manaferra Slides</h1><p>Every layout in the deck template. Read DECK-STANDARDS.md before building a deck.</p></div>
+    <ul class="nav-list" id="list"></ul>
+  </nav>
+  <main class="main">
+    <div class="bar">
+      <span class="t" id="title"></span><span class="meta" id="meta"></span><span class="sp"></span>
+      <button type="button" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="notes" id="notes"></div>
+    <div class="src">Source: <code>templates/manaferra-slides/ManaferraSlides.dc.html</code> · rules: <code>DECK-STANDARDS.md</code>, <code>KEYNOTE-PLAYBOOK.md</code></div>
+  </main>
+</div>
+<script>
+(function () {
+  var BASE = new URL('../../templates/manaferra-slides/', location.href);
+  var FILE = new URL('ManaferraSlides.dc.html', BASE);
+  var EMPTY = { '': 1, '&nbsp;': 1, 'LABEL HERE': 1, 'TOPIC': 1 };
+  var list = document.getElementById('list'), stage = document.getElementById('stage');
+  var slides = [], cur = 0, buttons = [];
+  function abs(u) { if (!u || /^(data:|https?:|#|blob:)/i.test(u)) return u; return new URL(u, BASE).href; }
+  function fixUrls(root) {
+    root.querySelectorAll('[src]').forEach(function (e) { e.setAttribute('src', abs(e.getAttribute('src'))); });
+    root.querySelectorAll('image[href], use[href]').forEach(function (e) { var h = e.getAttribute('href'); if (h && h[0] !== '#') e.setAttribute('href', abs(h)); });
+    root.querySelectorAll('[style*="url("]').forEach(function (e) {
+      e.setAttribute('style', e.getAttribute('style').replace(/url\((['"]?)([^'")]+)\1\)/g, function (m, q, u) { return 'url(' + q + abs(u) + q + ')'; }));
+    });
+  }
+  function human(s) { return s.replace(/-/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }); }
+  function decode(s) { var t = document.createElement('textarea'); t.innerHTML = s || ''; return t.value.trim(); }
+  function nameOf(sec) {
+    var l = (sec.getAttribute('data-label') || '').trim();
+    return EMPTY[l] || EMPTY[decode(l)] ? human(sec.getAttribute('data-layout') || 'slide') : decode(l);
+  }
+  function fit() {
+    var s = stage.querySelector('.slide'); if (!s) return;
+    s.style.transform = 'scale(' + (stage.clientWidth / 1920) + ')';
+  }
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    var sec = slides[cur], node = sec.cloneNode(true);
+    node.classList.add('slide'); node.style.position = 'absolute';
+    stage.innerHTML = ''; stage.appendChild(node); fit();
+    document.getElementById('title').textContent = (cur + 1) + ' · ' + nameOf(sec);
+    var grid = sec.getAttribute('data-grid');
+    document.getElementById('meta').textContent = (sec.getAttribute('data-layout') || '') + (grid ? ' · grid: ' + grid : '');
+    var n = sec.getAttribute('data-speaker-notes');
+    document.getElementById('notes').innerHTML = n ? '<b>Speaker notes.</b> ' : '';
+    if (n) document.getElementById('notes').appendChild(document.createTextNode(decode(n)));
+    buttons.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    var b = buttons[cur]; if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest' });
+  }
+  function build(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    slides = [].slice.call(doc.querySelectorAll('section[data-layout]'));
+    if (!slides.length) throw new Error('no slides found');
+    slides.forEach(fixUrls);
+    slides.forEach(function (sec, i) {
+      if (/^divider/.test(sec.getAttribute('data-layout') || '')) {
+        var g = document.createElement('li'); g.className = 'grp'; g.textContent = nameOf(sec); list.appendChild(g);
+      }
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="n"></span><span class="nm"></span><span class="lay"></span>';
+      b.querySelector('.n').textContent = String(i + 1).padStart(2, '0');
+      b.querySelector('.nm').textContent = nameOf(sec);
+      b.querySelector('.lay').textContent = sec.getAttribute('data-layout') || '';
+      b.addEventListener('click', function () { show(i); });
+      li.appendChild(b); list.appendChild(li); buttons.push(b);
+    });
+    show(0);
+  }
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { show(cur + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { show(cur - 1); e.preventDefault(); }
+  });
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+  fetch(FILE).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(build).catch(function (e) {
+    stage.innerHTML = '<div class="err">Could not load the deck template (' + String(e.message || e) + ').</div>';
+  });
+})();
+</script>
+</body>
+</html>

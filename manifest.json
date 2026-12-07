@@ -1,0 +1,351 @@
+{
+  "manifestVersion": 3,
+  "name": "Manaferra Design System",
+  "namespace": "ManaferraDesignSystem_e1a89f",
+  "files": [
+    "CHANGE-REQUESTS-REVIEW.md",
+    "DECK-STANDARDS.md",
+    "KEYNOTE-PLAYBOOK.md",
+    "assets/notes/CLAUDE.from-standalone.md",
+    "assets/notes/COMPONENTS.md",
+    "assets/notes/MIGRATION-REPORT.md",
+    "assets/notes/SKILL.from-standalone.md",
+    "collision-demo.html",
+    "components/ArrowUpRight.jsx",
+    "components/ArrowUpRight/ArrowUpRight.d.ts",
+    "components/ArrowUpRight/README.md",
+    "components/BodyType/README.md",
+    "components/BrandGradient/README.md",
+    "components/Button.jsx",
+    "components/Button/Button.d.ts",
+    "components/Button/README.md",
+    "components/CategoricalRamp/README.md",
+    "components/Chip.jsx",
+    "components/Chip/Chip.d.ts",
+    "components/Chip/README.md",
+    "components/ColorsPrimary/README.md",
+    "components/ColorsSemantic/README.md",
+    "components/ContentShell/README.md",
+    "components/CorePrimitives/README.md",
+    "components/CornerRadii/README.md",
+    "components/DashboardLayer/README.md",
+    "components/DatavizLibrary/README.md",
+    "components/DisplayType/README.md",
+    "components/Elements3D/README.md",
+    "components/Eyebrow.jsx",
+    "components/Eyebrow/Eyebrow.d.ts",
+    "components/Eyebrow/README.md",
+    "components/EyebrowType/README.md",
+    "components/FontFamilies/README.md",
+    "components/Headings/README.md",
+    "components/IconSystem/README.md",
+    "components/InputCta/README.md",
+    "components/ModalWizard/README.md",
+    "components/OrdinalRamp/README.md",
+    "components/Photography/README.md",
+    "components/ServiceTile/README.md",
+    "components/SignalPatterns/README.md",
+    "components/SlidesTemplate/README.md",
+    "components/StatCaption/README.md",
+    "components/SymbolUsage/README.md",
+    "components/TopNav/README.md",
+    "components/UiKit/README.md",
+    "components/WebsiteKit/README.md",
+    "components/Wordmark/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "fonts/BasierSquare-Bold.otf",
+    "fonts/BasierSquare-BoldItalic.otf",
+    "fonts/BasierSquare-Medium.otf",
+    "fonts/BasierSquare-MediumItalic.otf",
+    "fonts/BasierSquare-Regular.otf",
+    "fonts/BasierSquare-RegularItalic.otf",
+    "fonts/BasierSquare-SemiBold.otf",
+    "fonts/BasierSquare-SemiBoldItalic.otf",
+    "fonts/SeasonMix-Bold.otf",
+    "fonts/SeasonMix-BoldItalic.otf",
+    "fonts/SeasonMix-Heavy.otf",
+    "fonts/SeasonMix-HeavyItalic.otf",
+    "fonts/SeasonMix-Light.otf",
+    "fonts/SeasonMix-LightItalic.otf",
+    "fonts/SeasonMix-Medium.otf",
+    "fonts/SeasonMix-MediumItalic.otf",
+    "fonts/SeasonMix-Regular.otf",
+    "fonts/SeasonMix-RegularItalic.otf",
+    "fonts/SeasonMix-SemiBold.otf",
+    "fonts/SeasonMix-SemiBoldItalic.otf",
+    "github.md",
+    "preview/dataviz/viz-ads.js",
+    "preview/dataviz/viz-ai.js",
+    "preview/dataviz/viz-basics.js",
+    "preview/dataviz/viz-core.js",
+    "preview/dataviz/viz-enroll.js",
+    "preview/dataviz/viz-exec.js",
+    "preview/dataviz/viz-journey.js",
+    "preview/dataviz/viz-leads.js",
+    "preview/dataviz/viz-reputation.js",
+    "preview/dataviz/viz-search.js",
+    "preview/dataviz/viz-sentiment.js",
+    "preview/dataviz/viz-tables.js",
+    "preview/dataviz/viz-track.js",
+    "templates/manaferra-slides/ManaferraSlides.dc.html",
+    "templates/manaferra-slides/assets/logo-wordmark-dark-mint.svg",
+    "templates/manaferra-slides/assets/logo-wordmark-mint.svg",
+    "templates/manaferra-slides/assets/logo-wordmark-white.svg",
+    "templates/manaferra-slides/assets/patterns/clarity-control.svg",
+    "templates/manaferra-slides/assets/patterns/discovery-depth.svg",
+    "templates/manaferra-slides/assets/patterns/signal-density.svg",
+    "templates/manaferra-slides/assets/patterns/signal-fade.svg",
+    "templates/manaferra-slides/assets/patterns/signal-flow.svg",
+    "templates/manaferra-slides/assets/patterns/signal-pulse.svg",
+    "templates/manaferra-slides/assets/symbol-on-black.svg",
+    "templates/manaferra-slides/assets/symbol-on-cream.svg",
+    "templates/manaferra-slides/assets/symbol-on-dark-mint.svg",
+    "templates/manaferra-slides/assets/symbol-on-mint.svg",
+    "templates/manaferra-slides/deck-stage.js",
+    "templates/manaferra-slides/ds-base.js",
+    "templates/manaferra-slides/support.js",
+    "tokens.css",
+    "ui_kits/manaferra-website/Footer.jsx",
+    "ui_kits/manaferra-website/Hero.jsx",
+    "ui_kits/manaferra-website/Intro.jsx",
+    "ui_kits/manaferra-website/Method.jsx",
+    "ui_kits/manaferra-website/Nav.jsx",
+    "ui_kits/manaferra-website/Primitives.jsx",
+    "ui_kits/manaferra-website/Proof.jsx",
+    "ui_kits/manaferra-website/README.md",
+    "ui_kits/manaferra-website/Services.jsx",
+    "ui_kits/manaferra-website/Who.jsx",
+    "ui_kits/manaferra-website/index.html",
+    "uploads/DESIGN_SYSTEM_CHANGE_REQUESTS/00-master.md",
+    "uploads/DESIGN_SYSTEM_CHANGE_REQUESTS/01-bugs.md",
+    "uploads/DESIGN_SYSTEM_CHANGE_REQUESTS/02-rule-changes.md",
+    "uploads/DESIGN_SYSTEM_CHANGE_REQUESTS/03-01-new-components-layout-and-lists.md",
+    "uploads/DESIGN_SYSTEM_CHANGE_REQUESTS/03-02-new-components-charts.md"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "ArrowUpRight",
+      "group": "Components",
+      "summary": "The arrow glyph used inside Button tiles and CTAs; 24×24, 2.5px rounded stroke — the \"go / proceed\" arrow that appears in nearly every CTA."
+    },
+    {
+      "name": "Button",
+      "group": "Components",
+      "summary": "Manaferra button — signature 7px-radius button with the inset right-side arrow tile, no shadow."
+    },
+    {
+      "name": "Chip",
+      "group": "Components",
+      "summary": "Small pill label for metadata, tags and filters."
+    },
+    {
+      "name": "Eyebrow",
+      "group": "Components",
+      "summary": "Wide-tracked uppercase label that sits above a heading."
+    },
+    {
+      "name": "BodyType",
+      "group": "Type",
+      "summary": "Body & sub-headlines — Basier Square — H4, body, caption.",
+      "page": true
+    },
+    {
+      "name": "BrandGradient",
+      "group": "Colors",
+      "summary": "Brand gradient — #041F1D → #153C38.",
+      "page": true
+    },
+    {
+      "name": "CategoricalRamp",
+      "group": "Colors",
+      "summary": "Categorical ramp — Ten unordered steps for vendors, tools, owners, tags.",
+      "page": true
+    },
+    {
+      "name": "ColorsPrimary",
+      "group": "Colors",
+      "summary": "Primary palette — Dark Mint · Clean Mint · Calm Cream · Acid Green · neutrals.",
+      "page": true
+    },
+    {
+      "name": "ColorsSemantic",
+      "group": "Colors",
+      "summary": "Semantic tokens — fg / bg / accent / highlight.",
+      "page": true
+    },
+    {
+      "name": "ContentShell",
+      "group": "Components",
+      "summary": "Content, shell & states — prose · code · tree · uploads · avatars · placement · route bar.",
+      "page": true
+    },
+    {
+      "name": "CorePrimitives",
+      "group": "Components",
+      "summary": "Core primitives — Button, Chip, Eyebrow, ArrowUpRight.",
+      "page": true
+    },
+    {
+      "name": "CornerRadii",
+      "group": "Spacing",
+      "summary": "Corner radii — 5 / 7 / 9 / 12 / 16 / 30 / 44 — the whole scale.",
+      "page": true
+    },
+    {
+      "name": "DashboardLayer",
+      "group": "Components",
+      "summary": "Dashboard layer — metrics band · option list · ranked lists · record drawer · compact dialog and table.",
+      "page": true
+    },
+    {
+      "name": "DatavizLibrary",
+      "group": "Components",
+      "summary": "Data visualisation library — 67 chart forms for higher-ed marketing — 58 generated, 9 kit primitives — each with a when-to-use rule.",
+      "page": true
+    },
+    {
+      "name": "DisplayType",
+      "group": "Type",
+      "summary": "Display type — Season Mix · oversized stat display.",
+      "page": true
+    },
+    {
+      "name": "Elements3D",
+      "group": "Brand",
+      "summary": "3D elements — Mint plate renders — background art on Dark Mint gradient.",
+      "page": true
+    },
+    {
+      "name": "EyebrowType",
+      "group": "Type",
+      "summary": "Eyebrows & step labels — Wide-tracked caps on dark.",
+      "page": true
+    },
+    {
+      "name": "FontFamilies",
+      "group": "Type",
+      "summary": "Font families & weights — Every cut of Season Mix and Basier Square.",
+      "page": true
+    },
+    {
+      "name": "Headings",
+      "group": "Type",
+      "summary": "Headings — H1/H2/H3 serif display.",
+      "page": true
+    },
+    {
+      "name": "IconSystem",
+      "group": "Brand",
+      "summary": "Icon system — Lucide-style line, 24×24.",
+      "page": true
+    },
+    {
+      "name": "InputCta",
+      "group": "Components",
+      "summary": "Input with inline CTA — AI Visibility Index URL field.",
+      "page": true
+    },
+    {
+      "name": "ModalWizard",
+      "group": "Components",
+      "summary": "Modal — two-step wizard — Titled dialog, step rail, back / continue / finish.",
+      "page": true
+    },
+    {
+      "name": "OrdinalRamp",
+      "group": "Colors",
+      "summary": "Ordinal state ramp — 8 ordered steps, mint-700 → clay.",
+      "page": true
+    },
+    {
+      "name": "Photography",
+      "group": "Brand",
+      "summary": "Photography — Campus imagery in rounded panels.",
+      "page": true
+    },
+    {
+      "name": "ServiceTile",
+      "group": "Components",
+      "summary": "Service tile — Dark card · mint icon tile.",
+      "page": true
+    },
+    {
+      "name": "SignalPatterns",
+      "group": "Brand",
+      "summary": "Signal patterns — Square-dot fields — flow, fade, density, pulse, depth.",
+      "page": true
+    },
+    {
+      "name": "SlidesTemplate",
+      "group": "Slides",
+      "summary": "Manaferra Slides — the full 1920×1080 deck template: every layout, in deck order, with its data-layout name, grid and speaker notes.",
+      "page": true
+    },
+    {
+      "name": "StatCaption",
+      "group": "Components",
+      "summary": "Stat + caption — +312% proof pattern.",
+      "page": true
+    },
+    {
+      "name": "SymbolUsage",
+      "group": "Brand",
+      "summary": "Symbol usage — The M is knocked out — it always takes the background colour.",
+      "page": true
+    },
+    {
+      "name": "TopNav",
+      "group": "Components",
+      "summary": "Top nav bar — Mint pill header + Work With Us CTA.",
+      "page": true
+    },
+    {
+      "name": "UiKit",
+      "group": "Components",
+      "summary": "UI / UX kit — Forms, controls, calendars, tables, overlays, shells, states.",
+      "page": true
+    },
+    {
+      "name": "WebsiteKit",
+      "group": "UI Kit — Manaferra Website",
+      "summary": "Manaferra Website — UI Kit — full homepage prototype (interactive hero).",
+      "page": true
+    },
+    {
+      "name": "Wordmark",
+      "group": "Brand",
+      "summary": "Wordmark & symbol — Official wordmark (no ™) + M symbol.",
+      "page": true
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Other"
+    },
+    {
+      "name": "3d",
+      "tile": "l"
+    },
+    {
+      "name": "patterns"
+    },
+    {
+      "name": "notes",
+      "tile": "s"
+    }
+  ]
+}

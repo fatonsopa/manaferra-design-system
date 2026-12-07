@@ -1,0 +1,33 @@
+<!-- @dsCard group="Brand" height=300 width=900 subtitle="The M is knocked out — it always takes the background colour" page -->
+<!doctype html>
+<script>/* This card was drawn against the token layer only: it never loaded the component layer. The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the card renders as designed. */
+(function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
+function all(){[].forEach.call(document.styleSheets,strip);(document.adoptedStyleSheets||[]).forEach(strip)}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='LINK')n.addEventListener('load',all)})});all()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<html>
+<head><meta charset="utf-8"><style>body{margin:0;padding:0;font-family:var(--font-sans);}
+.row{display:grid;grid-template-columns:repeat(5,1fr);}
+.tile{display:flex;align-items:center;justify-content:center;height:170px;}
+.tile img{width:88px;height:88px;display:block;}
+.cap{padding:14px 0 4px;background:#fff;font-size:11px;color:#041F1D;letter-spacing:0.16em;text-transform:uppercase;display:grid;grid-template-columns:repeat(5,1fr);}
+.cap span{text-align:center;}
+.file{padding:0 0 14px;background:#fff;font-size:10.5px;color:#8A8A8A;display:grid;grid-template-columns:repeat(5,1fr);}
+.file span{text-align:center;}
+.rule{padding:16px 26px 22px;background:#fff;font-size:12.5px;color:#8A8A8A;line-height:1.6;letter-spacing:-0.01em;border-top:1px solid rgb(var(--mf-ink-rgb) / 0.141);}
+.rule b{color:#041F1D;font-weight:600;}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}</style>
+</head>
+<body>
+<div class="row">
+  <div class="tile" style="background:#FFFAF6;"><img src="../../assets/symbol-on-cream.svg" alt="Symbol on Calm Cream"></div>
+  <div class="tile" style="background:#041F1D;"><img src="../../assets/symbol-on-dark-mint.svg" alt="Symbol on Dark Mint"></div>
+  <div class="tile" style="background:#40B5A9;"><img src="../../assets/symbol-on-mint.svg" alt="Symbol on Clean Mint"></div>
+  <div class="tile" style="background:linear-gradient(135deg,#041F1D 0%,#153C38 100%);"><img src="../../assets/symbol-on-dark-mint.svg" alt="Symbol on gradient"></div>
+  <div class="tile" style="background:#000000;"><img src="../../assets/symbol-on-black.svg" alt="Symbol on black"></div>
+</div>
+<div class="cap"><span>On Calm Cream</span><span>On Dark Mint</span><span>On Clean Mint</span><span>On gradient</span><span>On black</span></div>
+<div class="file"><span>symbol-on-cream.svg</span><span>symbol-on-dark-mint.svg</span><span>symbol-on-mint.svg</span><span>symbol-on-dark-mint.svg</span><span>symbol-on-black.svg</span></div>
+<div class="rule"><b>The M is knocked out of the tile, so it always takes the colour of the surface the symbol sits on.</b> Calm Cream surface → Dark Mint tile, Calm Cream M. Dark Mint surface → Clean Mint tile, Dark Mint M. Clean Mint surface → Dark Mint tile, Clean Mint M. Gradient → Clean Mint tile, Dark Mint M (same file as Dark Mint). Black → white tile, black M. Tiles are square, radius 0. Never fill the M with a third colour, and never place the symbol on a colour outside the palette.</div>
+</body></html>

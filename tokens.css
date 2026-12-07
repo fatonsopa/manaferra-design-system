@@ -1,0 +1,650 @@
+/* Manaferra Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --mf-mint: #40b5a9; /* Clean Mint — PRIMARY brand colour. NON-TEXT: fills, active states, borders on dark. 2.40:1 on cream — never use it as text on a light surface; use --mf-mint-700 (6.29:1) for accent text instead. */
+  --mf-ink: #041f1d; /* Dark Mint — base dark surface */
+  --mf-cream: #fffaf6; /* Calm Cream — base light surface */
+  --mf-acid: #e8e680; /* Acid Green — accent, used sparingly */
+  --mf-mint-50: #ecf8f7; /* Clean Mint ramp (lightest → primary). Soft panels, success and inline-code grounds. */
+  --mf-mint-100: #c1e8e5; /* Clean Mint ramp (lightest → primary). Mint panels, info ground. */
+  --mf-mint-200: #96d7d1; /* Clean Mint ramp (lightest → primary). Chart series 5; light chart and dark-theme accent steps. */
+  --mf-mint-300: #6bc6bd; /* Clean Mint ramp (lightest → primary). Primary button ground (via action-primary). */
+  --mf-mint-500: #40b5a9; /* = Clean Mint */
+  --mf-mint-600: #318e84; /* Dark Mint ramp (primary → darkest). Links on light surfaces (3.8:1 on cream — see link). */
+  --mf-mint-700: #23655e; /* Dark Mint ramp (primary → darkest). Accent TEXT on cream (6.29:1) — use instead of Clean Mint for text. */
+  --mf-mint-800: #153c38; /* Dark Mint ramp (primary → darkest). Second stop of the brand gradient; dark soft panels. */
+  --mf-mint-900: #041f1d; /* = Dark Mint */
+  --mf-grey-100: #e7eae9; /* Disabled fills, hairline blocks */
+  --mf-grey-300: #b9c2bf; /* Placeholders, muted dates */
+  --mf-grey-500: #6e6e6e; /* TEXT: muted text, captions — 4.92:1 on cream */
+  --mf-dark-surface: #0b2f2c; /* Raised card on Dark Mint */
+  --mf-dark-shimmer: #1e524d; /* Skeleton highlight */
+  --mf-dark-grey: #93a29e; /* Muted text on dark */
+  --mf-dark-grey-2: #7e9a95; /* Secondary muted on dark */
+  --mf-dark-grey-3: #6e827d; /* Placeholders on dark */
+  --mf-dark-grey-4: #4e6b66; /* Disabled / out-of-range on dark */
+  --mf-clay: #8a5a44; /* Negative / failed */
+  --mf-clay-200: #d9a88e; /* The same hue on dark surfaces */
+  --mf-warning: #78600f; /* TEXT: needs attention — the Acid Green hue, darkened to hold text. 5.83:1 on cream, 4.64:1 on --mf-warning-bg (Acid Green). */
+  --mf-warning-bg: var(--mf-acid); /* Ground for a warning banner or badge; mf-warning text sits on it. */
+  --mf-danger-bg: rgba(138, 90, 68, 0.10); /* Ground for an error banner or badge; mf-clay text sits on it. */
+  --mf-row-zebra: rgba(64, 181, 169, 0.045); /* Table row states — translucent so they layer over any surface. Zebra stripe. */
+  --mf-row-hover: rgba(64, 181, 169, 0.09); /* Table row states — translucent so they layer over any surface. Hovered row. */
+  --mf-row-selected: rgba(64, 181, 169, 0.10); /* Table row states — translucent so they layer over any surface. Selected row. */
+  --mf-info: var(--mf-mint-700); /* Status TEXT: information. On bg and mf-info-bg. */
+  --mf-info-bg: var(--mf-mint-100); /* Status ground: information. */
+  --mf-success: #2a7a70; /* TEXT: 4.91:1 on cream, 4.61:1 on --mf-success-bg. Its own value, not a mint-ramp alias — the ramp step (#318E84) is 3.79:1. */
+  --mf-success-bg: var(--mf-mint-50); /* Status ground: success; mf-success text sits on it. */
+  --mf-white: #ffffff; /* Pure white — raised cards (bg-raised) on the cream page. */
+  --mf-black: #000000; /* Pure black — only for the symbol on black. */
+  --mf-butter: var(--mf-acid); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-teal: var(--mf-mint); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-mint-2: var(--mf-mint); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-mint-3: var(--mf-mint-200); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-mint-4: var(--mf-mint-100); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-mint-5: var(--mf-mint-50); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-teal-darker: var(--mf-mint-600); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-teal-deeper: var(--mf-mint-700); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-teal-deepest: var(--mf-mint-800); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-ink-dark: var(--mf-ink); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-ink-3: #072d2a; /* Deprecated alias — existing files still resolve; do not use in new work. Still backs bg-dark-2. */
+  --mf-ink-4: #073531; /* Deprecated alias — existing files still resolve; do not use in new work. Still backs bg-dark-3. */
+  --mf-ink-5: var(--mf-mint-800); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-cloud: var(--mf-cream); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-slate: var(--mf-grey-500); /* Deprecated alias — existing files still resolve; do not use in new work. */
+  --mf-chart-1: var(--mf-ink); /* Chart series 1 — walk the mint ramp, never adjacent steps. */
+  --mf-chart-2: var(--mf-mint-700); /* Chart series 2 — walk the mint ramp, never adjacent steps. */
+  --mf-chart-3: var(--mf-mint-600); /* Chart series 3 — walk the mint ramp, never adjacent steps. */
+  --mf-chart-4: var(--mf-mint); /* Chart series 4 — walk the mint ramp, never adjacent steps. */
+  --mf-chart-5: var(--mf-mint-200); /* Chart series 5 — walk the mint ramp, never adjacent steps. */
+  --mf-chart-6: var(--mf-mint-100); /* Chart series 6 — walk the mint ramp, never adjacent steps. */
+  --mf-chart-track: var(--mf-mint-50); /* Chart track / empty part of a bar or meter. */
+  --mf-chart-grid: rgba(4, 31, 29, 0.09); /* Chart gridlines. */
+  --mf-chart-axis: var(--mf-grey-500); /* Chart axis labels and ticks. */
+  --mf-ordinal-1: #008278; /* Ordinal state ramp step 1 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-1-on: var(--mf-cream); /* Ordinal state ramp step 1 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-1-bg: #cff7f1; /* Ordinal state ramp step 1 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-1-fg: #00736a; /* Ordinal state ramp step 1 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-1-strong: #006b62; /* Ordinal state ramp step 1 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-2: #1d8361; /* Ordinal state ramp step 2 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-2-on: var(--mf-cream); /* Ordinal state ramp step 2 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-2-bg: #d4f6e6; /* Ordinal state ramp step 2 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-2-fg: #1b7456; /* Ordinal state ramp step 2 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-2-strong: #186b50; /* Ordinal state ramp step 2 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-3: #458049; /* Ordinal state ramp step 3 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-3-on: var(--mf-cream); /* Ordinal state ramp step 3 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-3-bg: #dcf5dc; /* Ordinal state ramp step 3 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-3-fg: #3d7140; /* Ordinal state ramp step 3 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-3-strong: #39693c; /* Ordinal state ramp step 3 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-4: #637c32; /* Ordinal state ramp step 4 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-4-on: var(--mf-cream); /* Ordinal state ramp step 4 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-4-bg: #e6f2d4; /* Ordinal state ramp step 4 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-4-fg: #566d2b; /* Ordinal state ramp step 4 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-4-strong: #516629; /* Ordinal state ramp step 4 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-5: #7b751d; /* Ordinal state ramp step 5 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-5-on: var(--mf-cream); /* Ordinal state ramp step 5 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-5-bg: #f0efcf; /* Ordinal state ramp step 5 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-5-fg: #6b6619; /* Ordinal state ramp step 5 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-5-strong: #656018; /* Ordinal state ramp step 5 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-6: #8d6c16; /* Ordinal state ramp step 6 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-6-on: var(--mf-cream); /* Ordinal state ramp step 6 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-6-bg: #faebce; /* Ordinal state ramp step 6 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-6-fg: #7c5e13; /* Ordinal state ramp step 6 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-6-strong: #745912; /* Ordinal state ramp step 6 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-7: #9b6324; /* Ordinal state ramp step 7 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-7-on: var(--mf-cream); /* Ordinal state ramp step 7 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-7-bg: #ffe8d3; /* Ordinal state ramp step 7 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-7-fg: #88571f; /* Ordinal state ramp step 7 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-7-strong: #7f511e; /* Ordinal state ramp step 7 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-8: #a35c3a; /* Ordinal state ramp step 8 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: solid fill (filled control, pressed state). */
+  --mf-ordinal-8-on: var(--mf-cream); /* Ordinal state ramp step 8 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-8-bg: #ffe7dd; /* Ordinal state ramp step 8 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: tint (badge, tile, chip). */
+  --mf-ordinal-8-fg: #8f5032; /* Ordinal state ramp step 8 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-8-strong: #864c30; /* Ordinal state ramp step 8 (1 = strongest / most certain, 8 = weakest / failed); ordered things only: deeper fill for hover / active. */
+  --mf-ordinal-neutral: var(--mf-grey-500); /* Ordinal, off the axis — a control group, an absent verdict. Achromatic on purpose. Solid fill (filled control, pressed state). */
+  --mf-ordinal-neutral-on: var(--mf-cream); /* Ordinal, off the axis — a control group, an absent verdict. Achromatic on purpose. Text on that fill — ≥ 4.5:1 on the step fill. */
+  --mf-ordinal-neutral-bg: var(--mf-grey-100); /* Ordinal, off the axis — a control group, an absent verdict. Achromatic on purpose. Tint (badge, tile, chip). */
+  --mf-ordinal-neutral-fg: #4a4a4a; /* Ordinal, off the axis — a control group, an absent verdict. Achromatic on purpose. Text on that tint — ≥ 4.5:1 on the step -bg. */
+  --mf-ordinal-neutral-strong: #565656; /* Ordinal, off the axis — a control group, an absent verdict. Achromatic on purpose. Deeper fill for hover / active. */
+  --mf-categorical-1-bg: #cfe9e6; /* Categorical step 1 (teal), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-1-fg: #1f5f59; /* Categorical step 1 (teal), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-1-strong: #3e8f86; /* Categorical step 1 (teal), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-2-bg: #cde2ec; /* Categorical step 2 (blue), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-2-fg: #1d5570; /* Categorical step 2 (blue), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-2-strong: #3b7f9e; /* Categorical step 2 (blue), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-3-bg: #d6dbee; /* Categorical step 3 (indigo), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-3-fg: #3a4478; /* Categorical step 3 (indigo), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-3-strong: #5a64a0; /* Categorical step 3 (indigo), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-4-bg: #e4d8ea; /* Categorical step 4 (violet), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-4-fg: #5a3a6b; /* Categorical step 4 (violet), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-4-strong: #82568f; /* Categorical step 4 (violet), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-5-bg: #f0d8cf; /* Categorical step 5 (clay), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-5-fg: #7a4230; /* Categorical step 5 (clay), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-5-strong: #a66148; /* Categorical step 5 (clay), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-6-bg: #f2e3c6; /* Categorical step 6 (amber), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-6-fg: #6e5312; /* Categorical step 6 (amber), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-6-strong: #9a7622; /* Categorical step 6 (amber), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-7-bg: #dfe8c8; /* Categorical step 7 (olive), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-7-fg: #4e5c1e; /* Categorical step 7 (olive), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-7-strong: #71822f; /* Categorical step 7 (olive), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-8-bg: #cde7d8; /* Categorical step 8 (green), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-8-fg: #245840; /* Categorical step 8 (green), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-8-strong: #3d8060; /* Categorical step 8 (green), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-9-bg: #cce4e9; /* Categorical step 9 (cyan), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-9-fg: #235a62; /* Categorical step 9 (cyan), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-9-strong: #3d8390; /* Categorical step 9 (cyan), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-10-bg: #edd9e0; /* Categorical step 10 (plum), unordered sets — vendors, tools, owners, tags: tint (badge, chip, tile). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-10-fg: #6e3a4c; /* Categorical step 10 (plum), unordered sets — vendors, tools, owners, tags: text on that tint — ≥ 4.5:1 on its own -bg. Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-categorical-10-strong: #96566b; /* Categorical step 10 (plum), unordered sets — vendors, tools, owners, tags: solid mark (dot, legend swatch, series line). Hue carries identity, lightness nothing; past 10, cycle. */
+  --mf-seq-1: var(--mf-mint-50); /* Sequential ramp (choropleth, heat strip, density): light → dark is low → high. Step 1, lowest. */
+  --mf-seq-2: var(--mf-mint-100); /* Sequential ramp step 2; light → dark is low → high. Pair with mf-seq-none. */
+  --mf-seq-3: var(--mf-mint-200); /* Sequential ramp step 3; light → dark is low → high. Pair with mf-seq-none. */
+  --mf-seq-4: var(--mf-mint); /* Sequential ramp step 4; light → dark is low → high. Pair with mf-seq-none. */
+  --mf-seq-5: var(--mf-mint-600); /* Sequential ramp step 5; light → dark is low → high. Pair with mf-seq-none. */
+  --mf-seq-6: var(--mf-mint-700); /* Sequential ramp step 6; light → dark is low → high. Pair with mf-seq-none. */
+  --mf-seq-none: var(--mf-grey-100); /* Sequential ramp: no data — off the scale */
+  --mf-seq-stroke: var(--mf-cream); /* Sequential ramp: hairline between regions */
+  --mf-seq-on-light: var(--mf-ink); /* Sequential ramp: label on steps 1–3 */
+  --mf-seq-on-dark: var(--mf-cream); /* Sequential ramp: label on steps 4–6 */
+  --mf-icon: var(--mf-mint-700); /* One colour for every icon in the system. Tiles and coloured fills re-bind it locally; currentColor stays where the icon carries a semantic. */
+  --mf-code-bg: var(--mf-ink); /* Code ground — the panel only. */
+  --mf-code-fg: #c6d4d1; /* Code text on mf-code-bg. */
+  --mf-code-inline-bg: var(--mf-mint-50); /* Inline code ground. */
+  --mf-code-inline-fg: var(--mf-mint-700); /* Inline code text on mf-code-inline-bg. */
+  --bg: var(--mf-cream); /* Page ground (Calm Cream; Dark Mint in dark). */
+  --bg-raised: var(--mf-white); /* Raised cards, fields and panels on bg. */
+  --bg-soft: var(--mf-mint-50); /* Soft mint panels and hover grounds. */
+  --bg-panel-mint: var(--mf-mint-100); /* Mint section panels. */
+  --bg-dark: var(--mf-ink); /* Dark section panels on a light page. */
+  --bg-dark-2: var(--mf-ink-3); /* Second dark panel step. */
+  --bg-dark-3: var(--mf-ink-4); /* Third dark panel step. */
+  --bg-dark-4: var(--mf-mint-800); /* Fourth dark panel step. */
+  --fg: var(--mf-ink); /* Body and heading text on bg, bg-raised and bg-soft. */
+  --fg-muted: var(--mf-grey-500); /* Muted text and captions on bg, bg-raised and bg-soft. */
+  --fg-on-dark: var(--mf-cream); /* Text on bg-dark panels. */
+  --fg-muted-on-dark: rgba(255, 250, 246, 0.72); /* Muted text on bg-dark panels. */
+  --fg-accent: var(--mf-mint-700); /* Accent TEXT — mint itself is non-text on light */
+  --action-primary: var(--mf-mint-300); /* Primary button ground only — deliberately not Clean Mint (2.41:1 on cream). The Dark Mint label carries the contrast at 10.61:1. Clean Mint stays the accent/indicator fill. */
+  --fg-highlight: var(--mf-acid); /* Highlight on dark: eyebrows and step labels on bg-dark (Acid Green). */
+  --border: rgba(4, 31, 29, 0.17); /* Hairline borders on controls, tables and cards. */
+  --border-soft: rgba(4, 31, 29, 0.06); /* Faint dividers inside a surface. */
+  --border-on-dark: rgba(255, 250, 246, 0.18); /* Hairline borders on bg-dark panels. */
+  --link: var(--mf-mint-600); /* Link text on bg and bg-raised. Measures 3.8:1 on bg and 3.94:1 on bg-raised in Light — under the 4.5:1 text floor; the source value, kept exact. */
+  --link-hover: var(--mf-ink); /* Link text on hover. */
+  --ink: var(--fg); /* Component layer: text and filled-control ink. Follows fg. */
+  --cream: var(--bg); /* Component layer: page-coloured fills and rings. Follows bg, so it flips on dark. */
+  --surf: var(--bg-raised); /* Component layer: raised surfaces — cards, fields, table cells, pinned columns. */
+  --knob: var(--mf-white); /* Component layer: switch knob. */
+  --line: var(--border); /* Component layer: control and table borders; the rail hairline. */
+  --hair: var(--border-soft); /* Component layer: faint inner dividers. */
+  --grey: var(--fg-muted); /* Component layer: muted text and placeholders. */
+  --mint: var(--mf-mint); /* Component layer: Clean Mint for focus rings, active states, today ring. */
+  --pri: var(--action-primary); /* Component layer: primary button ground. */
+  --acid: var(--mf-acid); /* Component layer: Acid Green fills. */
+  --m1: var(--mf-mint-50); /* Component layer: light mint wash — hover fill, segmented trough, disabled field. Mint 800 on dark. */
+  --m2: var(--mf-mint-100); /* Component layer: second mint step — hovered wash, selection bar. Mint 700 on dark. */
+  --m3: var(--mf-mint-200); /* Component layer: third mint step — hovered field border. Mint 600 on dark. */
+  --d2: var(--mf-mint-600); /* Component layer: deep mint — active nav row text and icon. Mint 200 on dark. */
+  --d3: var(--mf-mint-700); /* Component layer: deeper mint — hints and accent text on surf. Mint 100 on dark. */
+  --d4: var(--mf-mint-800); /* Component layer: deepest mint. Mint 50 on dark. */
+  --icon: var(--mf-icon); /* Component layer: icon colour; tiles re-bind it locally. */
+}
+[data-theme="dark"] {
+  --mf-clay: var(--mf-clay-200);
+  --mf-warning: var(--mf-acid);
+  --mf-warning-bg: rgba(232, 230, 128, 0.16);
+  --mf-danger-bg: rgba(217, 168, 142, 0.14);
+  --mf-row-zebra: rgba(193, 232, 229, 0.05);
+  --mf-row-hover: rgba(193, 232, 229, 0.10);
+  --mf-row-selected: rgba(64, 181, 169, 0.18);
+  --mf-info: var(--mf-mint-200);
+  --mf-info-bg: var(--mf-mint-800);
+  --mf-success: var(--mf-mint-200);
+  --mf-success-bg: var(--mf-mint-800);
+  --mf-butter: var(--mf-acid);
+  --mf-teal: var(--mf-mint);
+  --mf-mint-2: var(--mf-mint);
+  --mf-mint-3: var(--mf-mint-200);
+  --mf-mint-4: var(--mf-mint-100);
+  --mf-mint-5: var(--mf-mint-50);
+  --mf-teal-darker: var(--mf-mint-600);
+  --mf-teal-deeper: var(--mf-mint-700);
+  --mf-teal-deepest: var(--mf-mint-800);
+  --mf-ink-dark: var(--mf-ink);
+  --mf-ink-5: var(--mf-mint-800);
+  --mf-cloud: var(--mf-cream);
+  --mf-slate: var(--mf-grey-500);
+  --mf-chart-1: var(--mf-mint-100);
+  --mf-chart-2: var(--mf-mint-200);
+  --mf-chart-3: var(--mf-mint-300);
+  --mf-chart-4: var(--mf-mint);
+  --mf-chart-5: var(--mf-mint-600);
+  --mf-chart-6: var(--mf-mint-700);
+  --mf-chart-track: var(--mf-mint-800);
+  --mf-chart-grid: rgba(255, 250, 246, 0.10);
+  --mf-chart-axis: var(--mf-dark-grey);
+  --mf-ordinal-1: #85e7db;
+  --mf-ordinal-1-on: var(--mf-ink);
+  --mf-ordinal-1-bg: #033631;
+  --mf-ordinal-1-fg: #85e7db;
+  --mf-ordinal-1-strong: #b1f6ed;
+  --mf-ordinal-2: #95e7c4;
+  --mf-ordinal-2-on: var(--mf-ink);
+  --mf-ordinal-2-bg: #023726;
+  --mf-ordinal-2-fg: #95e7c4;
+  --mf-ordinal-2-strong: #bbf6db;
+  --mf-ordinal-3: #abe4ad;
+  --mf-ordinal-3-on: var(--mf-ink);
+  --mf-ordinal-3-bg: #103714;
+  --mf-ordinal-3-fg: #abe4ad;
+  --mf-ordinal-3-strong: #caf3ca;
+  --mf-ordinal-4: #c4de99;
+  --mf-ordinal-4-on: var(--mf-ink);
+  --mf-ordinal-4-bg: #253401;
+  --mf-ordinal-4-fg: #c4de99;
+  --mf-ordinal-4-strong: #dbefbc;
+  --mf-ordinal-5: #dbd78d;
+  --mf-ordinal-5-on: var(--mf-ink);
+  --mf-ordinal-5-bg: #322f01;
+  --mf-ordinal-5-fg: #dbd78d;
+  --mf-ordinal-5-strong: #eceab4;
+  --mf-ordinal-6: #efcf89;
+  --mf-ordinal-6-on: var(--mf-ink);
+  --mf-ordinal-6-bg: #3b2b00;
+  --mf-ordinal-6-fg: #efcf89;
+  --mf-ordinal-6-strong: #fbe4b1;
+  --mf-ordinal-7: #fec690;
+  --mf-ordinal-7-on: var(--mf-ink);
+  --mf-ordinal-7-bg: #442500;
+  --mf-ordinal-7-fg: #fec690;
+  --mf-ordinal-7-strong: #fee0c4;
+  --mf-ordinal-8: #fec3a9;
+  --mf-ordinal-8-on: var(--mf-ink);
+  --mf-ordinal-8-bg: #4b1f08;
+  --mf-ordinal-8-fg: #fec3a9;
+  --mf-ordinal-8-strong: #fedfd1;
+  --mf-ordinal-neutral: var(--mf-grey-300);
+  --mf-ordinal-neutral-on: var(--mf-ink);
+  --mf-ordinal-neutral-bg: #1b2624;
+  --mf-ordinal-neutral-fg: var(--mf-grey-300);
+  --mf-ordinal-neutral-strong: #d3dad8;
+  --mf-categorical-1-bg: #123b37;
+  --mf-categorical-1-fg: #cfe9e6;
+  --mf-categorical-1-strong: #3e8f86;
+  --mf-categorical-2-bg: #12303d;
+  --mf-categorical-2-fg: #cde2ec;
+  --mf-categorical-2-strong: #3b7f9e;
+  --mf-categorical-3-bg: #1e2242;
+  --mf-categorical-3-fg: #d6dbee;
+  --mf-categorical-3-strong: #5a64a0;
+  --mf-categorical-4-bg: #2e1f37;
+  --mf-categorical-4-fg: #e4d8ea;
+  --mf-categorical-4-strong: #82568f;
+  --mf-categorical-5-bg: #3a2118;
+  --mf-categorical-5-fg: #f0d8cf;
+  --mf-categorical-5-strong: #a66148;
+  --mf-categorical-6-bg: #382a0c;
+  --mf-categorical-6-fg: #f2e3c6;
+  --mf-categorical-6-strong: #9a7622;
+  --mf-categorical-7-bg: #242b10;
+  --mf-categorical-7-fg: #dfe8c8;
+  --mf-categorical-7-strong: #71822f;
+  --mf-categorical-8-bg: #12301f;
+  --mf-categorical-8-fg: #cde7d8;
+  --mf-categorical-8-strong: #3d8060;
+  --mf-categorical-9-bg: #123034;
+  --mf-categorical-9-fg: #cce4e9;
+  --mf-categorical-9-strong: #3d8390;
+  --mf-categorical-10-bg: #341e27;
+  --mf-categorical-10-fg: #edd9e0;
+  --mf-categorical-10-strong: #96566b;
+  --mf-seq-1: #0b2f2c;
+  --mf-seq-2: var(--mf-mint-800);
+  --mf-seq-3: var(--mf-mint-700);
+  --mf-seq-4: var(--mf-mint-600);
+  --mf-seq-5: var(--mf-mint);
+  --mf-seq-6: var(--mf-mint-200);
+  --mf-seq-none: #1b2624;
+  --mf-seq-stroke: var(--mf-ink);
+  --mf-seq-on-light: var(--mf-cream);
+  --mf-seq-on-dark: var(--mf-ink);
+  --mf-icon: var(--mf-mint-200);
+  --mf-code-bg: #06100f;
+  --mf-code-inline-bg: var(--mf-mint-800);
+  --mf-code-inline-fg: var(--mf-mint-100);
+  --bg: var(--mf-ink);
+  --bg-raised: var(--mf-dark-surface);
+  --bg-soft: var(--mf-mint-800);
+  --bg-panel-mint: var(--mf-mint-700);
+  --bg-dark: var(--mf-ink);
+  --bg-dark-2: var(--mf-ink-3);
+  --bg-dark-3: var(--mf-ink-4);
+  --bg-dark-4: var(--mf-mint-800);
+  --fg: var(--mf-cream);
+  --fg-muted: var(--mf-dark-grey);
+  --fg-on-dark: var(--mf-cream);
+  --fg-accent: var(--mf-mint);
+  --action-primary: var(--mf-mint-300);
+  --fg-highlight: var(--mf-acid);
+  --border: rgba(255, 250, 246, 0.16);
+  --border-soft: rgba(255, 250, 246, 0.09);
+  --link: var(--mf-mint-100);
+  --link-hover: var(--mf-cream);
+  --ink: var(--fg);
+  --cream: var(--bg);
+  --surf: var(--mf-dark-surface);
+  --knob: var(--mf-cream);
+  --line: var(--border);
+  --hair: var(--border-soft);
+  --grey: var(--fg-muted);
+  --mint: var(--mf-mint);
+  --pri: var(--action-primary);
+  --acid: var(--mf-acid);
+  --m1: var(--mf-mint-800);
+  --m2: var(--mf-mint-700);
+  --m3: var(--mf-mint-600);
+  --d2: var(--mf-mint-200);
+  --d3: var(--mf-mint-100);
+  --d4: var(--mf-mint-50);
+  --icon: var(--mf-icon);
+}
+:root {
+  --sp-1: 4px; /* Spacing step 1 of 12 — paddings, gaps and section rhythm. */
+  --sp-2: 8px; /* Spacing step 2 of 12 — paddings, gaps and section rhythm. */
+  --sp-3: 12px; /* Spacing step 3 of 12 — paddings, gaps and section rhythm. */
+  --sp-4: 16px; /* Spacing step 4 of 12 — paddings, gaps and section rhythm. */
+  --sp-5: 20px; /* Spacing step 5 of 12 — paddings, gaps and section rhythm. */
+  --sp-6: 24px; /* Spacing step 6 of 12 — paddings, gaps and section rhythm. */
+  --sp-7: 32px; /* Spacing step 7 of 12 — paddings, gaps and section rhythm. */
+  --sp-8: 40px; /* Spacing step 8 of 12 — paddings, gaps and section rhythm. */
+  --sp-9: 56px; /* Spacing step 9 of 12 — paddings, gaps and section rhythm. */
+  --sp-10: 72px; /* Spacing step 10 of 12 — paddings, gaps and section rhythm. */
+  --sp-11: 96px; /* Spacing step 11 of 12 — paddings, gaps and section rhythm. */
+  --sp-12: 128px; /* Spacing step 12 of 12 — paddings, gaps and section rhythm. */
+  --radius-xs: 5px; /* Icon tile inside a button. */
+  --radius-sm: 7px; /* Buttons, chips, badges, small controls. */
+  --radius-md: 9px; /* Menu rows, compact fields, pagination. */
+  --radius-lg: 12px; /* Inputs, tables, small cards. */
+  --radius-xl: 16px; /* Cards, modals, small panels. */
+  --radius-2xl: 30px; /* Website cards, nav pill. */
+  --radius-3xl: 44px; /* Full-width section panels. */
+  --radius-pill: 999px; /* Status pills, toggles, avatars, dots, switches — fully-round controls. */
+  --fs-3xs: 9.5px; /* Table headers, engine chips — dense data UI only */
+  --fs-2xs: 11.5px; /* .badge, .tcpager, .tcrows label — the compact UI-label step. Was 11px and named three components that used other values; realigned to the value the components actually render. */
+  --fs-xs: 13px; /* Font-size step; the type styles above are built on it. */
+  --fs-sm: 15px; /* Font-size step; the type styles above are built on it. */
+  --fs-base: 16px; /* Font-size step; the type styles above are built on it. */
+  --fs-md: 18px; /* Font-size step; the type styles above are built on it. */
+  --fs-lg: 20px; /* Font-size step; the type styles above are built on it. */
+  --fs-xl: 22px; /* Font-size step; the type styles above are built on it. */
+  --fs-2xl: 24px; /* Font-size step; the type styles above are built on it. */
+  --fs-3xl: 30px; /* Font-size step; the type styles above are built on it. */
+  --fs-4xl: 32px; /* Font-size step; the type styles above are built on it. */
+  --fs-5xl: 38px; /* Font-size step; the type styles above are built on it. */
+  --fs-6xl: 45px; /* Font-size step; the type styles above are built on it. */
+  --fs-7xl: 56px; /* Font-size step; the type styles above are built on it. */
+  --fs-8xl: 85px; /* Font-size step; the type styles above are built on it. */
+  --tracking-eyebrow: 0.35em; /* Eyebrows — ALL CAPS, very wide tracking. */
+  --tracking-step: 0.2em; /* Small step labels ("01", "02"). */
+  --tracking-tight: -0.03em; /* Body and sub-headline tracking (-3). */
+  --tracking-display: -0.02em; /* Display and H1 serif tracking. */
+  --lh-tight: 1.0; /* Display numerals and single-line stats. */
+  --lh-heading: 1.08; /* Headings. */
+  --lh-body: 1.4; /* UI body text. */
+  --lh-loose: 1.65; /* Long-form reading copy. */
+  --shell-max: 1440px; /* The width the kit is drawn at */
+  --shell-max-wide: 1720px; /* .shell.wide page width. */
+  --shell-max-text: 760px; /* Prose measure */
+  --shell-gutter: 32px; /* Page shell side gutter. */
+  --shell-gutter-sm: 20px; /* Page shell gutter under 900px. */
+  --rail-w: 240px; /* App rail width — read by .side.flush and .appbar .brand, which must agree. */
+  --appbar-h: 44px; /* App bar height. */
+  --bp-sm: 640px; /* Phone → stacked, tables scroll Reference value for @media (custom properties cannot be used there). */
+  --bp-md: 900px; /* Tablet → sidebars collapse, grids drop to 2 Reference value for @media (custom properties cannot be used there). */
+  --bp-lg: 1200px; /* Laptop → full layout Reference value for @media (custom properties cannot be used there). */
+  --z-panel: 30; /* Side panels and drawers. One stacking ladder for everything that leaves the flow. */
+  --z-dropdown: 40; /* Dropdowns and menus. One stacking ladder for everything that leaves the flow. */
+  --z-scrim: 70; /* Overlay scrim. One stacking ladder for everything that leaves the flow. */
+  --z-modal: 71; /* Modals, above the scrim. One stacking ladder for everything that leaves the flow. */
+  --z-popover: 72; /* A menu or popover portalled to <body> while a dialog is open sits above the dialog. One stacking ladder for everything that leaves the flow. */
+  --z-toast: 80; /* Toasts. One stacking ladder for everything that leaves the flow. */
+  --z-progress: 90; /* Route progress bar, above everything. One stacking ladder for everything that leaves the flow. */
+  --font-display: "Season Mix", Georgia, serif;
+  --font-sans: "Basier Square", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --text-mf-display-xl: 400 85px/1.03 var(--font-display); /* Oversized hero statement and stat display. */
+  --text-mf-display: 400 56px/1.08 var(--font-display); /* Hero statement — Season Mix. */
+  --text-mf-h1: 400 56px/1.1 var(--font-display); /* Page H1. Mint (fg-accent) on dark surfaces. */
+  --text-mf-h2: 400 38px/1.13 var(--font-display); /* Section H2. */
+  --text-mf-h3: 400 30px/1.1 var(--font-display); /* Card and sub-section H3. */
+  --text-mf-h4: 400 32px/1.25 var(--font-sans); /* Sub-headline — Basier Square Regular, -3 tracking. */
+  --text-mf-lede: 400 18px/1.5 var(--font-sans); /* Centered intro copy, set on dark panels. */
+  --text-mf-body: 400 18px/1.65 var(--font-sans); /* Body copy. */
+  --text-mf-body-sm: 400 15px/1.5 var(--font-sans); /* Small body copy in cards and UI. */
+  --text-mf-caption: 400 13px/1.35 var(--font-sans); /* Captions and footnotes, in fg-muted. */
+  --text-mf-eyebrow: 400 16px/1.25 var(--font-sans); /* Eyebrow above a section — ALL CAPS, very wide tracking. */
+  --text-mf-eyebrow-step: 400 13px/1.4 var(--font-sans); /* Small step labels ("01", "02") in fg-highlight on dark. */
+}
+.mf-display-xl {
+  font-family: var(--font-display);
+  font-size: 85px;
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.mf-display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.mf-h1 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.mf-h2 {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1.13;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mf-h3 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mf-h4 {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.mf-lede {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.mf-body {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.mf-body-sm {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.mf-caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.mf-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+}
+.mf-eyebrow-step {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-MediumItalic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-SemiBoldItalic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("fonts/BasierSquare-BoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-LightItalic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-MediumItalic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-SemiBoldItalic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-BoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-Heavy.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("fonts/SeasonMix-HeavyItalic.otf") format("opentype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}

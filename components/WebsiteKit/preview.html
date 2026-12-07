@@ -1,0 +1,29 @@
+<!-- @dsCard group="UI Kit — Manaferra Website" height=900 width=1440 subtitle="Full homepage prototype (interactive hero)" page -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Manaferra — UI Kit</title>
+  <style>
+    html, body { margin:0; background:#fff; }
+    body { font-family: var(--font-sans); color: var(--fg); -webkit-font-smoothing: antialiased; }
+    *, *::before, *::after { box-sizing: border-box; }
+    button { font: inherit; }
+    #root { max-width: 1440px; margin: 0 auto; }
+  </style>
+<style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  /* The kit's sections (ui_kits/manaferra-website/*.jsx) are compiled into components/bundle.js as window.Nav … window.Footer. */
+  var h = React.createElement;
+  var App = function () {
+    return h('div', { 'data-screen-label': '01 Manaferra Home' },
+      h(Nav), h(Hero), h(Intro), h(Services), h(Method), h(Proof), h(Who), h(Footer));
+  };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

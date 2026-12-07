@@ -1,0 +1,823 @@
+/* ==========================================================================
+   Manaferra — Colors & Type
+   Design tokens lifted from the Figma file + brand identity.
+   ========================================================================== */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-RegularItalic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-MediumItalic.otf") format("opentype");
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-SemiBoldItalic.otf") format("opentype");
+  font-weight: 600; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Basier Square";
+  src: url("./fonts/BasierSquare-BoldItalic.otf") format("opentype");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-Light.otf") format("opentype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-LightItalic.otf") format("opentype");
+  font-weight: 300; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-RegularItalic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-MediumItalic.otf") format("opentype");
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-SemiBoldItalic.otf") format("opentype");
+  font-weight: 600; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-BoldItalic.otf") format("opentype");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-Heavy.otf") format("opentype");
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Season Mix";
+  src: url("./fonts/SeasonMix-HeavyItalic.otf") format("opentype");
+  font-weight: 800; font-style: italic; font-display: swap;
+}
+
+:root {
+  /* ---------- Core palette (official Brand Identity PDF) ---------- */
+  --mf-mint:  #40B5A9;   /* Clean Mint — PRIMARY brand colour. NON-TEXT: fills, active states,
+                            borders on dark. 2.40:1 on cream — never use it as text on a light
+                            surface; use --mf-mint-700 (6.29:1) for accent text instead. */
+  --mf-ink:   #041F1D;   /* Dark Mint — base dark surface */
+  --mf-cream: #FFFAF6;   /* Calm Cream — base light surface */
+  --mf-acid:  #E8E680;   /* Acid Green — accent, used sparingly */
+
+  /* Clean Mint ramp (lightest → primary) */
+  --mf-mint-50:  #ECF8F7;
+  --mf-mint-100: #C1E8E5;
+  --mf-mint-200: #96D7D1;
+  --mf-mint-300: #6BC6BD;
+  --mf-mint-500: #40B5A9;   /* = Clean Mint */
+  /* Dark Mint ramp (primary → darkest) */
+  --mf-mint-600: #318E84;
+  --mf-mint-700: #23655E;
+  --mf-mint-800: #153C38;
+  --mf-mint-900: #041F1D;   /* = Dark Mint */
+
+  /* Neutrals — the only greys in the system */
+  --mf-grey-100: #E7EAE9;   /* disabled fills, hairline blocks */
+  --mf-grey-300: #B9C2BF;   /* placeholders, muted dates */
+  --mf-grey-500: #6E6E6E;   /* TEXT: muted text, captions — 4.92:1 on cream */
+
+  /* Dark-surface neutrals (only inside .mf-dark / a dark panel) */
+  --mf-dark-surface: #0B2F2C;   /* raised card on Dark Mint */
+  --mf-dark-shimmer: #1E524D;   /* skeleton highlight */
+  --mf-dark-grey:    #93A29E;   /* muted text on dark */
+  --mf-dark-grey-2:  #7E9A95;   /* secondary muted on dark */
+  --mf-dark-grey-3:  #6E827D;   /* placeholders on dark */
+  --mf-dark-grey-4:  #4E6B66;   /* disabled / out-of-range on dark */
+
+  /* Status — expressed in brand colour, not a borrowed traffic-light set */
+  --mf-clay:     #8A5A44;   /* negative / failed */
+  --mf-clay-200: #D9A88E;   /* the same hue on dark surfaces */
+  --mf-warning:  #78600F;   /* TEXT: needs attention — the Acid Green hue, darkened to hold text.
+                               5.83:1 on cream, 4.64:1 on --mf-warning-bg (Acid Green). */
+  --mf-warning-bg: var(--mf-acid);
+  --mf-danger-bg: rgba(138, 90, 68, 0.10);
+
+  /* Table row states — translucent so they layer over any surface */
+  --mf-row-zebra:    rgba(64, 181, 169, 0.045);
+  --mf-row-hover:    rgba(64, 181, 169, 0.09);
+  --mf-row-selected: rgba(64, 181, 169, 0.10);
+  --mf-info:     var(--mf-mint-700);
+  --mf-info-bg:  var(--mf-mint-100);
+  --mf-success:  #2A7A70;   /* TEXT: 4.91:1 on cream, 4.61:1 on --mf-success-bg. Its own value,
+                               not a mint-ramp alias — the ramp step (#318E84) is 3.79:1. */
+  --mf-success-bg: var(--mf-mint-50);
+
+  --mf-gradient-dark: linear-gradient(135deg, #041F1D 0%, #153C38 100%); /* @kind color */
+
+  --mf-white: #FFFFFF;
+  --mf-black: #000000;
+
+  /* Deprecated aliases — existing files still resolve; do not use in new work */
+  --mf-butter:       var(--mf-acid);
+  --mf-teal:         var(--mf-mint);
+  --mf-mint-2:       var(--mf-mint);
+  --mf-mint-3:       var(--mf-mint-200);
+  --mf-mint-4:       var(--mf-mint-100);
+  --mf-mint-5:       var(--mf-mint-50);
+  --mf-teal-darker:  var(--mf-mint-600);
+  --mf-teal-deeper:  var(--mf-mint-700);
+  --mf-teal-deepest: var(--mf-mint-800);
+  --mf-ink-dark:     var(--mf-ink);
+  --mf-ink-3:        #072D2A;
+  --mf-ink-4:        #073531;
+  --mf-ink-5:        var(--mf-mint-800);
+  --mf-cloud:        var(--mf-cream);
+  --mf-slate:        var(--mf-grey-500);
+
+  /* ---------- Semantic tokens (light, default) ---------- */
+  /* Chart series — walk the mint ramp, never adjacent steps */
+  --mf-chart-1:     var(--mf-ink);
+  --mf-chart-2:     var(--mf-mint-700);
+  --mf-chart-3:     var(--mf-mint-600);
+  --mf-chart-4:     var(--mf-mint);
+  --mf-chart-5:     var(--mf-mint-200);
+  --mf-chart-6:     var(--mf-mint-100);
+  --mf-chart-track: var(--mf-mint-50);
+  --mf-chart-grid:  rgba(4,31,29,0.09);
+  --mf-chart-axis:  var(--mf-grey-500);
+
+  /* ---------- Ordinal state ramp ----------
+     Ordered evidence with more steps than the status set can carry: 1 = strongest /
+     most certain, 8 = weakest / failed. One monotonic hue arc from --mf-mint-700
+     through to --mf-clay, walked in OKLab — it is the brand palette interpolated,
+     not a new one. Five values per step:
+       --mf-ordinal-N          solid fill (filled control, pressed state)
+       --mf-ordinal-N-on       text on that fill        — ≥ 4.5:1
+       --mf-ordinal-N-bg       tint (badge, tile, chip)
+       --mf-ordinal-N-fg       text on that tint        — ≥ 4.5:1
+       --mf-ordinal-N-strong   deeper fill for hover / active
+     Use it for ordered things only. Categorical sets (syntax highlighting, tags)
+     must not borrow it — doing so asserts an order that does not exist. */
+  --mf-ordinal-1: #008278; --mf-ordinal-1-on: var(--mf-cream); --mf-ordinal-1-bg: #CFF7F1; --mf-ordinal-1-fg: #00736A; --mf-ordinal-1-strong: #006B62;
+  --mf-ordinal-2: #1D8361; --mf-ordinal-2-on: var(--mf-cream); --mf-ordinal-2-bg: #D4F6E6; --mf-ordinal-2-fg: #1B7456; --mf-ordinal-2-strong: #186B50;
+  --mf-ordinal-3: #458049; --mf-ordinal-3-on: var(--mf-cream); --mf-ordinal-3-bg: #DCF5DC; --mf-ordinal-3-fg: #3D7140; --mf-ordinal-3-strong: #39693C;
+  --mf-ordinal-4: #637C32; --mf-ordinal-4-on: var(--mf-cream); --mf-ordinal-4-bg: #E6F2D4; --mf-ordinal-4-fg: #566D2B; --mf-ordinal-4-strong: #516629;
+  --mf-ordinal-5: #7B751D; --mf-ordinal-5-on: var(--mf-cream); --mf-ordinal-5-bg: #F0EFCF; --mf-ordinal-5-fg: #6B6619; --mf-ordinal-5-strong: #656018;
+  --mf-ordinal-6: #8D6C16; --mf-ordinal-6-on: var(--mf-cream); --mf-ordinal-6-bg: #FAEBCE; --mf-ordinal-6-fg: #7C5E13; --mf-ordinal-6-strong: #745912;
+  --mf-ordinal-7: #9B6324; --mf-ordinal-7-on: var(--mf-cream); --mf-ordinal-7-bg: #FFE8D3; --mf-ordinal-7-fg: #88571F; --mf-ordinal-7-strong: #7F511E;
+  --mf-ordinal-8: #A35C3A; --mf-ordinal-8-on: var(--mf-cream); --mf-ordinal-8-bg: #FFE7DD; --mf-ordinal-8-fg: #8F5032; --mf-ordinal-8-strong: #864C30;
+  /* Off the axis — a control group, an absent verdict. Achromatic on purpose. */
+  --mf-ordinal-neutral: var(--mf-grey-500); --mf-ordinal-neutral-on: var(--mf-cream);
+  --mf-ordinal-neutral-bg: var(--mf-grey-100); --mf-ordinal-neutral-fg: #4A4A4A;
+  --mf-ordinal-neutral-strong: #565656;
+
+  /* ---------- Categorical ramp (unordered sets) ----------
+     For a set of things that have no order: vendors, tools, owners, tags. Three
+     values per step:
+       --mf-categorical-N-bg       tint (badge, chip, tile)
+       --mf-categorical-N-fg       text on that tint          — >= 4.5:1
+       --mf-categorical-N-strong   solid mark (dot, legend swatch, series line)
+     HUE carries the identity; LIGHTNESS carries nothing. Every -bg sits at the same
+     value with the same weight of -fg on it, so no step outranks another and contrast
+     is one number for the whole set. That is the difference from --mf-ordinal-* (a
+     lightness arc, which reads as ranked) and from --mf-seq-* (lightness IS the
+     value). Pick any step; the sequence carries no meaning, so 1 is not "first".
+     TEN steps, deliberately. Past about eight hues at one lightness the remaining
+     gaps get smaller than the difference a chip's own ground already makes, so a
+     ninth and a first start being confused at badge size. Past step 10, CYCLE — go
+     back to 1 and let the label carry the distinction. An honest repeat beats four
+     steps nobody can tell apart. If a surface needs more than ten simultaneous
+     categories, colour has stopped being the encoding: group them, or label them. */
+  --mf-categorical-1-bg: #CFE9E6; --mf-categorical-1-fg: #1F5F59; --mf-categorical-1-strong: #3E8F86;   /* teal */
+  --mf-categorical-2-bg: #CDE2EC; --mf-categorical-2-fg: #1D5570; --mf-categorical-2-strong: #3B7F9E;   /* blue */
+  --mf-categorical-3-bg: #D6DBEE; --mf-categorical-3-fg: #3A4478; --mf-categorical-3-strong: #5A64A0;   /* indigo */
+  --mf-categorical-4-bg: #E4D8EA; --mf-categorical-4-fg: #5A3A6B; --mf-categorical-4-strong: #82568F;   /* violet */
+  --mf-categorical-5-bg: #F0D8CF; --mf-categorical-5-fg: #7A4230; --mf-categorical-5-strong: #A66148;   /* clay */
+  --mf-categorical-6-bg: #F2E3C6; --mf-categorical-6-fg: #6E5312; --mf-categorical-6-strong: #9A7622;   /* amber */
+  --mf-categorical-7-bg: #DFE8C8; --mf-categorical-7-fg: #4E5C1E; --mf-categorical-7-strong: #71822F;   /* olive */
+  --mf-categorical-8-bg: #CDE7D8; --mf-categorical-8-fg: #245840; --mf-categorical-8-strong: #3D8060;   /* green */
+  --mf-categorical-9-bg: #CCE4E9; --mf-categorical-9-fg: #235A62; --mf-categorical-9-strong: #3D8390;   /* cyan */
+  --mf-categorical-10-bg: #EDD9E0; --mf-categorical-10-fg: #6E3A4C; --mf-categorical-10-strong: #96566B;   /* plum */
+
+  /* ---------- Sequential ramp (choropleth, heat strip, density) ----------
+     Ordered LIGHTNESS on one hue — a different object from --mf-chart-*, which is
+     six categorical series. Light → dark is low → high. Always pair with -none:
+     an unshaded region must read as "no data", never as zero. */
+  --mf-seq-1: var(--mf-mint-50);
+  --mf-seq-2: var(--mf-mint-100);
+  --mf-seq-3: var(--mf-mint-200);
+  --mf-seq-4: var(--mf-mint);
+  --mf-seq-5: var(--mf-mint-600);
+  --mf-seq-6: var(--mf-mint-700);
+  --mf-seq-none:   var(--mf-grey-100);   /* no data — off the scale */
+  --mf-seq-stroke: var(--mf-cream);      /* hairline between regions */
+  --mf-seq-on-light: var(--mf-ink);      /* label on steps 1–3 */
+  --mf-seq-on-dark:  var(--mf-cream);    /* label on steps 4–6 */
+
+  /* ---------- Icons ----------
+     One colour for every icon in the system. Tiles and coloured fills re-bind it
+     locally (--mf-icon: … on the tile), because one literal cannot serve both a
+     mint capsule and a cream panel. currentColor stays currentColor where the
+     icon carries a semantic — a clay banner icon must stay clay. */
+  --mf-icon: var(--mf-mint-700);
+
+  /* ---------- Code ground ----------
+     The panel only. The six categorical syntax hues are deliberately NOT in the kit:
+     they are not brand-derived and they are not ordered. */
+  --mf-code-bg: var(--mf-ink);
+  --mf-code-fg: #C6D4D1;
+  --mf-code-inline-bg: var(--mf-mint-50);
+  --mf-code-inline-fg: var(--mf-mint-700);
+
+  /* ---------- Page shell ---------- */
+  --shell-max:      1440px;  /* the width the kit is drawn at */
+  --shell-max-wide: 1720px;
+  --shell-max-text:  760px;  /* prose measure */
+  --shell-gutter:     32px;
+  --shell-gutter-sm:  20px;
+  --bg:             var(--mf-cream);
+  --bg-raised:      var(--mf-white);
+  --bg-soft:        var(--mf-mint-50);
+  --bg-panel-mint:  var(--mf-mint-100);
+  --bg-dark:        var(--mf-ink);
+  --bg-dark-2:      var(--mf-ink-3);
+  --bg-dark-3:      var(--mf-ink-4);
+  --bg-dark-4:      var(--mf-mint-800);
+
+  --fg:               var(--mf-ink);
+  --fg-muted:         var(--mf-grey-500);
+  --fg-on-dark:       var(--mf-cream);
+  --fg-muted-on-dark: rgba(255, 250, 246, 0.72);
+  --fg-accent:        var(--mf-mint-700);   /* accent TEXT — mint itself is non-text on light */
+
+  /* Primary action fill. Deliberately NOT Clean Mint: at 2.41:1 against cream, a
+     Clean Mint button barely separates from the page. Mint 200 is 1.57:1 — softer
+     still — and was chosen for the lighter, quieter primary. The plate is meant to
+     be a quiet ground; the Dark Mint label is what carries the contrast, at 10.61:1.
+     Clean Mint remains the brand colour and the accent/indicator fill (focus rings,
+     switches, pips); this token is only the primary button's ground. */
+  --action-primary:   var(--mf-mint-300);
+  --fg-highlight:     var(--mf-acid);
+
+  --border:         rgba(4, 31, 29, 0.17);
+  --border-soft:    rgba(4, 31, 29, 0.06);
+  --border-on-dark: rgba(255, 250, 246, 0.18);
+
+  --link:       var(--mf-mint-600);
+  --link-hover: var(--mf-ink);
+
+  /* ---------- Radius (the brand uses light, near-square corners) ---------- */
+  --radius-xs:   5px;    /* icon tile inside a button */
+  --radius-sm:   7px;    /* buttons, chips, badges, small controls */
+  --radius-md:   9px;    /* menu rows, compact fields, pagination */
+  --radius-lg:   12px;   /* inputs, tables, small cards */
+  --radius-xl:   16px;   /* cards, modals, small panels */
+  --radius-2xl:  30px;   /* website cards, nav pill */
+  --radius-3xl:  44px;   /* full-width section panels */
+  --radius-pill: 999px;  /* status pills, toggles, avatars, fully-round controls */
+
+  /* ---------- Type ---------- */
+  --font-display: "Season Mix", Georgia, serif;
+  --font-sans:    "Basier Square", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-3xs:  9.5px;  /* table headers, engine chips — dense data UI only */
+  --fs-2xs:  11.5px; /* .badge, .tcpager, .tcrows label — the compact UI-label step.
+                        Was 11px and named three components that used other values;
+                        realigned to the value the components actually render. */
+  --fs-xs:   13px;
+  --fs-sm:   15px;
+  --fs-base: 16px;
+  --fs-md:   18px;
+  --fs-lg:   20px;
+  --fs-xl:   22px;
+  --fs-2xl:  24px;
+  --fs-3xl:  30px;
+  --fs-4xl:  32px;
+  --fs-5xl:  38px;
+  --fs-6xl:  45px;
+  --fs-7xl:  56px;
+  --fs-8xl:  85px;
+
+  --tracking-eyebrow: 0.35em;
+  --tracking-step:    0.2em;
+  --tracking-tight:   -0.03em;
+  --tracking-display: -0.02em;
+
+  --lh-tight:   1.0;  /* @kind font */
+  --lh-heading: 1.08; /* @kind font */
+  --lh-body:    1.4;  /* @kind font */
+  --lh-loose:   1.65; /* @kind font */
+
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-7:  32px;
+  --sp-8:  40px;
+  --sp-9:  56px;
+  --sp-10: 72px;
+  --sp-11: 96px;
+  --sp-12: 128px;
+
+  /* Breakpoints — for reference in @media (custom properties can't be used there) */
+  --bp-sm: 640px;    /* phone → stacked, tables scroll */
+  --bp-md: 900px;    /* tablet → sidebars collapse, grids drop to 2 */
+  --bp-lg: 1200px;   /* laptop → full layout */
+
+  /* ---------- Motion ---------- */
+  /* One duration for every UI state change — hover, focus, selection, disclosure.
+     Lives here, not in components.css, because consumers that link only this file
+     (ui_kits/manaferra-website) resolve it too. Progress and loading animations
+     set their own longer timings; they are not state changes. */
+  --t-ui: 150ms ease;   /* @kind other */
+
+  /* ---------- Stacking order ----------
+     One ladder for everything that leaves the flow, so two components cannot each
+     pick a number and collide. The values are the ones already in use, named.
+     --z-popover is the one addition: a menu or popover that is portalled to <body>
+     while a dialog is open sits ABOVE the dialog, which is why a select opened
+     inside a dialog used to paint behind it. Table internals (cells, pinned
+     columns, the resize guide) stay on their own 0–6 ladder inside .tc — they are
+     local to a stacking context and never compete with these. */
+  --z-panel:    30;   /* @kind other */
+  --z-dropdown: 40;   /* @kind other */
+  --z-scrim:    70;   /* @kind other */
+  --z-modal:    71;   /* @kind other */
+  --z-popover:  72;   /* @kind other */
+  --z-toast:    80;   /* @kind other */
+  --z-progress: 90;   /* @kind other */
+
+  /* ---------- App shell geometry ---------- */
+  /* One rail width, read by .side.flush and by .appbar .brand — the two have to agree
+     or the first toolbar control stops lining up with the page title beneath it. */
+  --rail-w:  240px;   /* @kind other */
+  --appbar-h: 44px;   /* @kind other */
+
+  /* ---------- Channel triples ----------
+     "R G B" for every colour token, so a consumer can reference a kit colour AT AN
+     ALPHA without hardcoding it: rgb(var(--mf-ink-rgb) / 0.08). This exists because
+     the CSS-native forms do not preserve the computed value — both
+     color-mix(in srgb, var(--mf-ink) 8%, transparent) and
+     rgb(from var(--mf-ink) r g b / 0.08) compute to color(srgb ...) rather than
+     rgba(4, 31, 29, 0.08), which breaks every getComputedStyle comparison a consumer
+     writes. Only channel triples are byte-identical. Aliases point at the alias, so
+     the indirection survives. Generated from the tokens above; keep them in step. */
+  --mf-mint-rgb: 64 181 169;   /* @kind other */
+  --mf-ink-rgb: 4 31 29;   /* @kind other */
+  --mf-cream-rgb: 255 250 246;   /* @kind other */
+  --mf-acid-rgb: 232 230 128;   /* @kind other */
+  --mf-mint-50-rgb: 236 248 247;   /* @kind other */
+  --mf-mint-100-rgb: 193 232 229;   /* @kind other */
+  --mf-mint-200-rgb: 150 215 209;   /* @kind other */
+  --mf-mint-300-rgb: 107 198 189;   /* @kind other */
+  --mf-mint-500-rgb: 64 181 169;   /* @kind other */
+  --mf-mint-600-rgb: 49 142 132;   /* @kind other */
+  --mf-mint-700-rgb: 35 101 94;   /* @kind other */
+  --mf-mint-800-rgb: 21 60 56;   /* @kind other */
+  --mf-mint-900-rgb: 4 31 29;   /* @kind other */
+  --mf-grey-100-rgb: 231 234 233;   /* @kind other */
+  --mf-grey-300-rgb: 185 194 191;   /* @kind other */
+  --mf-grey-500-rgb: 110 110 110;   /* @kind other */
+  --mf-dark-surface-rgb: 11 47 44;   /* @kind other */
+  --mf-dark-shimmer-rgb: 30 82 77;   /* @kind other */
+  --mf-dark-grey-rgb: 147 162 158;   /* @kind other */
+  --mf-dark-grey-2-rgb: 126 154 149;   /* @kind other */
+  --mf-dark-grey-3-rgb: 110 130 125;   /* @kind other */
+  --mf-dark-grey-4-rgb: 78 107 102;   /* @kind other */
+  --mf-clay-rgb: 138 90 68;   /* @kind other */
+  --mf-clay-200-rgb: 217 168 142;   /* @kind other */
+  --mf-warning-rgb: 120 96 15;   /* @kind other */
+  --mf-warning-bg-rgb: var(--mf-acid-rgb);
+  --mf-info-rgb: var(--mf-mint-700-rgb);
+  --mf-info-bg-rgb: var(--mf-mint-100-rgb);
+  --mf-success-rgb: 42 122 112;   /* @kind other */
+  --mf-success-bg-rgb: var(--mf-mint-50-rgb);
+  --mf-white-rgb: 255 255 255;   /* @kind other */
+  --mf-black-rgb: 0 0 0;   /* @kind other */
+  --mf-butter-rgb: var(--mf-acid-rgb);
+  --mf-teal-rgb: var(--mf-mint-rgb);
+  --mf-mint-2-rgb: var(--mf-mint-rgb);
+  --mf-mint-3-rgb: var(--mf-mint-200-rgb);
+  --mf-mint-4-rgb: var(--mf-mint-100-rgb);
+  --mf-mint-5-rgb: var(--mf-mint-50-rgb);
+  --mf-teal-darker-rgb: var(--mf-mint-600-rgb);
+  --mf-teal-deeper-rgb: var(--mf-mint-700-rgb);
+  --mf-teal-deepest-rgb: var(--mf-mint-800-rgb);
+  --mf-ink-dark-rgb: var(--mf-ink-rgb);
+  --mf-ink-3-rgb: 7 45 42;   /* @kind other */
+  --mf-ink-4-rgb: 7 53 49;   /* @kind other */
+  --mf-ink-5-rgb: var(--mf-mint-800-rgb);
+  --mf-cloud-rgb: var(--mf-cream-rgb);
+  --mf-slate-rgb: var(--mf-grey-500-rgb);
+  --mf-chart-1-rgb: var(--mf-ink-rgb);
+  --mf-chart-2-rgb: var(--mf-mint-700-rgb);
+  --mf-chart-3-rgb: var(--mf-mint-600-rgb);
+  --mf-chart-4-rgb: var(--mf-mint-rgb);
+  --mf-chart-5-rgb: var(--mf-mint-200-rgb);
+  --mf-chart-6-rgb: var(--mf-mint-100-rgb);
+  --mf-chart-track-rgb: var(--mf-mint-50-rgb);
+  --mf-chart-axis-rgb: var(--mf-grey-500-rgb);
+  --mf-ordinal-1-rgb: 0 130 120;   /* @kind other */
+  --mf-ordinal-2-rgb: 29 131 97;   /* @kind other */
+  --mf-ordinal-3-rgb: 69 128 73;   /* @kind other */
+  --mf-ordinal-4-rgb: 99 124 50;   /* @kind other */
+  --mf-ordinal-5-rgb: 123 117 29;   /* @kind other */
+  --mf-ordinal-6-rgb: 141 108 22;   /* @kind other */
+  --mf-ordinal-7-rgb: 155 99 36;   /* @kind other */
+  --mf-ordinal-8-rgb: 163 92 58;   /* @kind other */
+  --mf-ordinal-neutral-rgb: var(--mf-grey-500-rgb);
+  --mf-ordinal-neutral-bg-rgb: var(--mf-grey-100-rgb);
+  --mf-ordinal-neutral-strong-rgb: 86 86 86;   /* @kind other */
+  --mf-categorical-1-bg-rgb: 207 233 230;   /* @kind other */
+  --mf-categorical-2-bg-rgb: 205 226 236;   /* @kind other */
+  --mf-categorical-3-bg-rgb: 214 219 238;   /* @kind other */
+  --mf-categorical-4-bg-rgb: 228 216 234;   /* @kind other */
+  --mf-categorical-5-bg-rgb: 240 216 207;   /* @kind other */
+  --mf-categorical-6-bg-rgb: 242 227 198;   /* @kind other */
+  --mf-categorical-7-bg-rgb: 223 232 200;   /* @kind other */
+  --mf-categorical-8-bg-rgb: 205 231 216;   /* @kind other */
+  --mf-categorical-9-bg-rgb: 204 228 233;   /* @kind other */
+  --mf-categorical-10-bg-rgb: 237 217 224;   /* @kind other */
+  --mf-seq-1-rgb: var(--mf-mint-50-rgb);
+  --mf-seq-2-rgb: var(--mf-mint-100-rgb);
+  --mf-seq-3-rgb: var(--mf-mint-200-rgb);
+  --mf-seq-4-rgb: var(--mf-mint-rgb);
+  --mf-seq-5-rgb: var(--mf-mint-600-rgb);
+  --mf-seq-6-rgb: var(--mf-mint-700-rgb);
+  --mf-seq-none-rgb: var(--mf-grey-100-rgb);
+  --mf-seq-stroke-rgb: var(--mf-cream-rgb);
+  --mf-seq-on-light-rgb: var(--mf-ink-rgb);
+  --mf-seq-on-dark-rgb: var(--mf-cream-rgb);
+  --mf-icon-rgb: var(--mf-mint-700-rgb);
+  --mf-code-bg-rgb: var(--mf-ink-rgb);
+  --mf-code-fg-rgb: 198 212 209;   /* @kind other */
+  --mf-code-inline-bg-rgb: var(--mf-mint-50-rgb);
+  --mf-code-inline-fg-rgb: var(--mf-mint-700-rgb);
+  --bg-rgb: var(--mf-cream-rgb);
+  --bg-raised-rgb: var(--mf-white-rgb);
+  --bg-soft-rgb: var(--mf-mint-50-rgb);
+  --bg-panel-mint-rgb: var(--mf-mint-100-rgb);
+  --bg-dark-rgb: var(--mf-ink-rgb);
+  --bg-dark-2-rgb: var(--mf-ink-3-rgb);
+  --bg-dark-3-rgb: var(--mf-ink-4-rgb);
+  --bg-dark-4-rgb: var(--mf-mint-800-rgb);
+  --fg-rgb: var(--mf-ink-rgb);
+  --fg-muted-rgb: var(--mf-grey-500-rgb);
+  --fg-on-dark-rgb: var(--mf-cream-rgb);
+  --fg-accent-rgb: var(--mf-mint-700-rgb);
+  --action-primary-rgb: var(--mf-mint-300-rgb);
+  --fg-highlight-rgb: var(--mf-acid-rgb);
+  --link-rgb: var(--mf-mint-600-rgb);
+  --link-hover-rgb: var(--mf-ink-rgb);
+}
+
+/* Reduced motion is honoured at the token layer so it also reaches consumers that
+   never load components.css, and inline React styles (an !important author rule
+   beats a non-important inline style). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  /* Loading indicators are exempted in components.css, the layer that owns .spin,
+     .rbar and their keyframes — this layer must not reach forward into it. A .spin
+     class-selector !important beats this universal one whatever the load order. */
+}
+
+/* ---------- Dark surface: remap the semantic layer ---------- */
+.mf-dark {
+  /* Categorical: the tint darkens and the text takes the light theme's tint value, so
+     hue identity survives the flip. -strong is unchanged — a mid-tone solid reads on
+     both grounds, and a legend swatch that changed hue between themes would break the
+     one thing this ramp is for. */
+  --mf-categorical-1-bg: #123B37; --mf-categorical-1-fg: #CFE9E6; --mf-categorical-1-strong: #3E8F86;   /* teal */
+  --mf-categorical-2-bg: #12303D; --mf-categorical-2-fg: #CDE2EC; --mf-categorical-2-strong: #3B7F9E;   /* blue */
+  --mf-categorical-3-bg: #1E2242; --mf-categorical-3-fg: #D6DBEE; --mf-categorical-3-strong: #5A64A0;   /* indigo */
+  --mf-categorical-4-bg: #2E1F37; --mf-categorical-4-fg: #E4D8EA; --mf-categorical-4-strong: #82568F;   /* violet */
+  --mf-categorical-5-bg: #3A2118; --mf-categorical-5-fg: #F0D8CF; --mf-categorical-5-strong: #A66148;   /* clay */
+  --mf-categorical-6-bg: #382A0C; --mf-categorical-6-fg: #F2E3C6; --mf-categorical-6-strong: #9A7622;   /* amber */
+  --mf-categorical-7-bg: #242B10; --mf-categorical-7-fg: #DFE8C8; --mf-categorical-7-strong: #71822F;   /* olive */
+  --mf-categorical-8-bg: #12301F; --mf-categorical-8-fg: #CDE7D8; --mf-categorical-8-strong: #3D8060;   /* green */
+  --mf-categorical-9-bg: #123034; --mf-categorical-9-fg: #CCE4E9; --mf-categorical-9-strong: #3D8390;   /* cyan */
+  --mf-categorical-10-bg: #341E27; --mf-categorical-10-fg: #EDD9E0; --mf-categorical-10-strong: #96566B;   /* plum */
+
+  /* channel triples for the tokens this theme remaps */
+  --mf-categorical-1-bg-rgb: 18 59 55;   /* @kind other */
+  --mf-categorical-2-bg-rgb: 18 48 61;   /* @kind other */
+  --mf-categorical-3-bg-rgb: 30 34 66;   /* @kind other */
+  --mf-categorical-4-bg-rgb: 46 31 55;   /* @kind other */
+  --mf-categorical-5-bg-rgb: 58 33 24;   /* @kind other */
+  --mf-categorical-6-bg-rgb: 56 42 12;   /* @kind other */
+  --mf-categorical-7-bg-rgb: 36 43 16;   /* @kind other */
+  --mf-categorical-8-bg-rgb: 18 48 31;   /* @kind other */
+  --mf-categorical-9-bg-rgb: 18 48 52;   /* @kind other */
+  --mf-categorical-10-bg-rgb: 52 30 39;   /* @kind other */
+  --bg-rgb: var(--mf-ink-rgb);
+  --bg-raised-rgb: var(--mf-dark-surface-rgb);
+  --bg-soft-rgb: var(--mf-mint-800-rgb);
+  --bg-panel-mint-rgb: var(--mf-mint-700-rgb);
+  --fg-rgb: var(--mf-cream-rgb);
+  --fg-muted-rgb: var(--mf-dark-grey-rgb);
+  --fg-accent-rgb: var(--mf-mint-rgb);
+  --link-rgb: var(--mf-mint-100-rgb);
+  --link-hover-rgb: var(--mf-cream-rgb);
+  --mf-warning-rgb: var(--mf-acid-rgb);
+  --mf-info-rgb: var(--mf-mint-200-rgb);
+  --mf-info-bg-rgb: var(--mf-mint-800-rgb);
+  --mf-success-rgb: var(--mf-mint-200-rgb);
+  --mf-success-bg-rgb: var(--mf-mint-800-rgb);
+  --mf-clay-rgb: var(--mf-clay-200-rgb);
+  --mf-chart-1-rgb: var(--mf-mint-100-rgb);
+  --mf-chart-2-rgb: var(--mf-mint-200-rgb);
+  --mf-chart-3-rgb: var(--mf-mint-300-rgb);
+  --mf-chart-4-rgb: var(--mf-mint-rgb);
+  --mf-chart-5-rgb: var(--mf-mint-600-rgb);
+  --mf-chart-6-rgb: var(--mf-mint-700-rgb);
+  --mf-chart-track-rgb: var(--mf-mint-800-rgb);
+  --mf-chart-axis-rgb: var(--mf-dark-grey-rgb);
+  --mf-ordinal-1-rgb: 133 231 219;   /* @kind other */
+  --mf-ordinal-2-rgb: 149 231 196;   /* @kind other */
+  --mf-ordinal-3-rgb: 171 228 173;   /* @kind other */
+  --mf-ordinal-4-rgb: 196 222 153;   /* @kind other */
+  --mf-ordinal-5-rgb: 219 215 141;   /* @kind other */
+  --mf-ordinal-6-rgb: 239 207 137;   /* @kind other */
+  --mf-ordinal-7-rgb: 254 198 144;   /* @kind other */
+  --mf-ordinal-8-rgb: 254 195 169;   /* @kind other */
+  --mf-ordinal-neutral-rgb: var(--mf-grey-300-rgb);
+  --mf-ordinal-neutral-bg-rgb: 27 38 36;   /* @kind other */
+  --mf-ordinal-neutral-strong-rgb: 211 218 216;   /* @kind other */
+  --mf-seq-1-rgb: 11 47 44;   /* @kind other */
+  --mf-seq-2-rgb: var(--mf-mint-800-rgb);
+  --mf-seq-3-rgb: var(--mf-mint-700-rgb);
+  --mf-seq-4-rgb: var(--mf-mint-600-rgb);
+  --mf-seq-5-rgb: var(--mf-mint-rgb);
+  --mf-seq-6-rgb: var(--mf-mint-200-rgb);
+  --mf-seq-none-rgb: 27 38 36;   /* @kind other */
+  --mf-seq-stroke-rgb: var(--mf-ink-rgb);
+  --mf-seq-on-light-rgb: var(--mf-cream-rgb);
+  --mf-seq-on-dark-rgb: var(--mf-ink-rgb);
+  --mf-icon-rgb: var(--mf-mint-200-rgb);
+  --mf-code-bg-rgb: 6 16 15;   /* @kind other */
+  --mf-code-inline-bg-rgb: var(--mf-mint-800-rgb);
+  --mf-code-inline-fg-rgb: var(--mf-mint-100-rgb);
+
+  --bg:             var(--mf-ink);
+  --bg-raised:      var(--mf-dark-surface);
+  --bg-soft:        var(--mf-mint-800);
+  --bg-panel-mint:  var(--mf-mint-700);
+  --fg:             var(--mf-cream);
+  --fg-muted:       var(--mf-dark-grey);
+  --fg-accent:      var(--mf-mint);
+  --border:         rgba(255, 250, 246, 0.16);
+  --border-soft:    rgba(255, 250, 246, 0.09);
+  --link:           var(--mf-mint-100);
+  --link-hover:     var(--mf-cream);
+  --mf-warning:     var(--mf-acid);
+  --mf-warning-bg:  rgba(232, 230, 128, 0.16);
+  --mf-danger-bg:   rgba(217, 168, 142, 0.14);
+  --mf-row-zebra:    rgba(193, 232, 229, 0.05);
+  --mf-row-hover:    rgba(193, 232, 229, 0.10);
+  --mf-row-selected: rgba(64, 181, 169, 0.18);
+  --mf-info:        var(--mf-mint-200);
+  --mf-info-bg:     var(--mf-mint-800);
+  --mf-success:     var(--mf-mint-200);
+  --mf-success-bg:  var(--mf-mint-800);
+  --mf-clay:        var(--mf-clay-200);
+  /* Chart series — ramp reversed so the dark steps don't vanish on the dark field */
+  --mf-chart-1:     var(--mf-mint-100);
+  --mf-chart-2:     var(--mf-mint-200);
+  --mf-chart-3:     var(--mf-mint-300);
+  --mf-chart-4:     var(--mf-mint);
+  --mf-chart-5:     var(--mf-mint-600);
+  --mf-chart-6:     var(--mf-mint-700);
+  --mf-chart-track: var(--mf-mint-800);
+  --mf-chart-grid:  rgba(255,250,246,0.10);
+  --mf-chart-axis:  var(--mf-dark-grey);
+  /* Ordinal ramp — the HUE ARC IS HELD CONSTANT ACROSS THEMES; only lightness and
+     chroma change. Do not mirror lightness here the way --mf-chart-* does: a
+     categorical ramp encodes identity in hue and only needs its steps to stay
+     visible, but an ordinal ramp encodes ORDER in hue, so compressing the arc
+     destroys the property the ramp exists for. Each step below sits on the exact
+     hue of its light twin — seven monotonic ~20° turns, same 141° span.
+     Two invariants, worth asserting at build time: hue must be monotonic (no sign
+     flips), and adjacent-step ΔE in OKLab must be ≥ 0.02. */
+  --mf-ordinal-1: #85E7DB; --mf-ordinal-1-on: var(--mf-ink); --mf-ordinal-1-bg: #033631; --mf-ordinal-1-fg: #85E7DB; --mf-ordinal-1-strong: #B1F6ED;
+  --mf-ordinal-2: #95E7C4; --mf-ordinal-2-on: var(--mf-ink); --mf-ordinal-2-bg: #023726; --mf-ordinal-2-fg: #95E7C4; --mf-ordinal-2-strong: #BBF6DB;
+  --mf-ordinal-3: #ABE4AD; --mf-ordinal-3-on: var(--mf-ink); --mf-ordinal-3-bg: #103714; --mf-ordinal-3-fg: #ABE4AD; --mf-ordinal-3-strong: #CAF3CA;
+  --mf-ordinal-4: #C4DE99; --mf-ordinal-4-on: var(--mf-ink); --mf-ordinal-4-bg: #253401; --mf-ordinal-4-fg: #C4DE99; --mf-ordinal-4-strong: #DBEFBC;
+  --mf-ordinal-5: #DBD78D; --mf-ordinal-5-on: var(--mf-ink); --mf-ordinal-5-bg: #322F01; --mf-ordinal-5-fg: #DBD78D; --mf-ordinal-5-strong: #ECEAB4;
+  --mf-ordinal-6: #EFCF89; --mf-ordinal-6-on: var(--mf-ink); --mf-ordinal-6-bg: #3B2B00; --mf-ordinal-6-fg: #EFCF89; --mf-ordinal-6-strong: #FBE4B1;
+  --mf-ordinal-7: #FEC690; --mf-ordinal-7-on: var(--mf-ink); --mf-ordinal-7-bg: #442500; --mf-ordinal-7-fg: #FEC690; --mf-ordinal-7-strong: #FEE0C4;
+  --mf-ordinal-8: #FEC3A9; --mf-ordinal-8-on: var(--mf-ink); --mf-ordinal-8-bg: #4B1F08; --mf-ordinal-8-fg: #FEC3A9; --mf-ordinal-8-strong: #FEDFD1;
+  --mf-ordinal-neutral: var(--mf-grey-300); --mf-ordinal-neutral-on: var(--mf-ink);
+  --mf-ordinal-neutral-bg: #1B2624; --mf-ordinal-neutral-fg: var(--mf-grey-300);
+  --mf-ordinal-neutral-strong: #D3DAD8;
+  /* Sequential ramp — reversed: on ink, low is dark and high is bright. */
+  --mf-seq-1: #0B2F2C;
+  --mf-seq-2: var(--mf-mint-800);
+  --mf-seq-3: var(--mf-mint-700);
+  --mf-seq-4: var(--mf-mint-600);
+  --mf-seq-5: var(--mf-mint);
+  --mf-seq-6: var(--mf-mint-200);
+  --mf-seq-none:   #1B2624;
+  --mf-seq-stroke: var(--mf-ink);
+  --mf-seq-on-light: var(--mf-cream);
+  --mf-seq-on-dark:  var(--mf-ink);
+  --mf-icon: var(--mf-mint-200);
+  --mf-code-bg: #06100F;
+  --mf-code-inline-bg: var(--mf-mint-800);
+  --mf-code-inline-fg: var(--mf-mint-100);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ---------- Links ---------- */
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); }
+
+/* ---------- Semantic typography (add .mf-type to opt in) ---------- */
+
+.mf-type,
+.mf-type * { box-sizing: border-box; }
+
+.mf-type {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  letter-spacing: var(--tracking-tight);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mf-display {                       /* Hero statement — Season Mix */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-7xl);         /* 56 */
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg);
+  text-wrap: pretty;
+}
+.mf-display-xl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-8xl);         /* 85 */
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+.mf-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-7xl);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg);
+}
+.mf-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-5xl);         /* 38 */
+  line-height: 1.13;
+  color: var(--fg);
+}
+.mf-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-3xl);         /* 30 */
+  line-height: 1.1;
+  color: var(--fg);
+}
+.mf-h4 {                            /* Sub-headline — Basier Square Regular, -3 tracking */
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--fs-4xl);         /* 32 */
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.mf-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--fs-base);
+  line-height: 1.25;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.mf-eyebrow-step {                  /* "01", "02" — small step labels */
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-step);
+  color: var(--fg-highlight);
+  font-weight: 400;
+}
+.mf-lede {                          /* Centered intro copy */
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--fs-md);          /* 18 */
+  line-height: 1.5;
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-on-dark);
+}
+.mf-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.mf-body-sm {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+}
+.mf-caption {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-muted);
+}
+.mf-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.mf-link:hover { color: var(--link-hover); }
+
+/* ---------- Utility: surfaces ---------- */
+.mf-surface-light {
+  background: var(--bg);
+  color: var(--fg);
+}
+.mf-surface-soft {
+  background: var(--bg-soft);
+  color: var(--fg);
+}
+.mf-surface-mint {
+  background: var(--bg-panel-mint);
+  color: var(--fg);
+}
+.mf-surface-dark {
+  background: var(--bg-dark);
+  color: var(--fg-on-dark);
+}
+.mf-surface-dark .mf-h1,
+.mf-surface-dark .mf-h2,
+.mf-surface-dark .mf-h3,
+.mf-surface-dark .mf-display,
+.mf-surface-dark .mf-display-xl {
+  color: var(--fg-accent);   /* teal headlines on dark — signature pattern */
+}
+.mf-surface-dark .mf-body { color: var(--fg-on-dark); }
+.mf-surface-dark .mf-eyebrow { color: var(--fg-highlight); }

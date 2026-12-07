@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Primary palette" subtitle="Dark Mint · Clean Mint · Calm Cream · Acid Green · neutrals" viewport="700x340" -->
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}
+.lbl{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:14px;}
+.sub code{font-family:var(--font-mono);font-size:10px;letter-spacing:0;text-transform:none}
+.sub{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-muted);margin:22px 0 10px;}
+
+.primary{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+.cell{display:flex;flex-direction:column;gap:6px;}
+.chip{height:78px;border-radius:9px;border:1px solid rgba(0,0,0,0.06);}
+.name{font-size:13px;color:var(--mf-ink);font-weight:500;}
+.role{font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg-muted);}
+.hex{font-size:11px;color:var(--fg-muted);font-variant-numeric:tabular-nums;}
+
+.mono{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;}
+.mc{display:flex;flex-direction:column;gap:4px;}
+.mchip{height:54px;border-radius:0;border:1px solid rgba(0,0,0,0.05);}
+.mhex{font-size:9.5px;color:var(--fg-muted);font-variant-numeric:tabular-nums;}
+</style></head>
+<body>
+<div class="lbl">Primary palette — Brand Identity PDF (p.18)</div>
+<div class="primary">
+  <div class="cell"><div class="chip" style="background:#041F1D"></div><div class="role">Primary</div><div class="name">Dark Mint</div><div class="hex">#041F1D</div></div>
+  <div class="cell"><div class="chip" style="background:#40B5A9"></div><div class="role">Secondary</div><div class="name">Clean Mint</div><div class="hex">#40B5A9</div></div>
+  <div class="cell"><div class="chip" style="background:#FFFAF6"></div><div class="role">Base surface</div><div class="name">Calm Cream</div><div class="hex">#FFFAF6</div></div>
+  <div class="cell"><div class="chip" style="background:#E8E680"></div><div class="role">Accent</div><div class="name">Acid Green</div><div class="hex">#E8E680</div></div>
+  <div class="cell"><div class="chip" style="background:#FFFFFF"></div><div class="role">Neutral</div><div class="name">White</div><div class="hex">#FFFFFF</div></div>
+  <div class="cell"><div class="chip" style="background:#E7EAE9"></div><div class="role">Neutral</div><div class="name">Grey 100</div><div class="hex">#E7EAE9</div></div>
+</div>
+
+<div class="sub">Monochromatic color system (PDF p.19) — nine steps, <code>--mf-mint-900</code> → <code>--mf-mint-50</code></div>
+<div class="mono">
+  <div class="mc"><div class="mchip" style="background:#041F1D"></div><div class="mhex">#041F1D</div></div>
+  <div class="mc"><div class="mchip" style="background:#153C38"></div><div class="mhex">#153C38</div></div>
+  <div class="mc"><div class="mchip" style="background:#23655E"></div><div class="mhex">#23655E</div></div>
+  <div class="mc"><div class="mchip" style="background:#318E84"></div><div class="mhex">#318E84</div></div>
+  <div class="mc"><div class="mchip" style="background:#40B5A9"></div><div class="mhex">#40B5A9</div></div>
+  <div class="mc"><div class="mchip" style="background:#6BC6BD"></div><div class="mhex">#6BC6BD</div></div>
+  <div class="mc"><div class="mchip" style="background:#96D7D1"></div><div class="mhex">#96D7D1</div></div>
+  <div class="mc"><div class="mchip" style="background:#C1E8E5"></div><div class="mhex">#C1E8E5</div></div>
+  <div class="mc"><div class="mchip" style="background:#ECF8F7"></div><div class="mhex">#ECF8F7</div></div>
+</div>
+</body></html>

@@ -1,0 +1,2236 @@
+/* Manaferra Design System — component and utility styles.
+   Load after tokens.css. Colours, type styles, spacing, radii, font sizes, tracking, line heights,
+   layout, breakpoints and z-index live in tokens.json. This sheet keeps what tokens.json cannot
+   hold — the brand gradient, motion, channel triples, the .mf-dark surface remap and the utility
+   classes — lifted from colors_and_type.css, followed by components.css whole. */
+
+/* ==========================================================================
+   Manaferra — Colors & Type
+   Design tokens lifted from the Figma file + brand identity.
+   ========================================================================== */
+
+:root {
+  --mf-gradient-dark: linear-gradient(135deg, #041F1D 0%, #153C38 100%); /* @kind color */
+
+  /* ---------- Motion ---------- */
+  /* One duration for every UI state change — hover, focus, selection, disclosure.
+     Lives here, not in components.css, because consumers that link only this file
+     (ui_kits/manaferra-website) resolve it too. Progress and loading animations
+     set their own longer timings; they are not state changes. */
+  --t-ui: 150ms ease;   /* @kind other */
+
+  /* ---------- Channel triples ----------
+     "R G B" for every colour token, so a consumer can reference a kit colour AT AN
+     ALPHA without hardcoding it: rgb(var(--mf-ink-rgb) / 0.08). This exists because
+     the CSS-native forms do not preserve the computed value — both
+     color-mix(in srgb, var(--mf-ink) 8%, transparent) and
+     rgb(from var(--mf-ink) r g b / 0.08) compute to color(srgb ...) rather than
+     rgba(4, 31, 29, 0.08), which breaks every getComputedStyle comparison a consumer
+     writes. Only channel triples are byte-identical. Aliases point at the alias, so
+     the indirection survives. Generated from the tokens above; keep them in step. */
+  --mf-mint-rgb: 64 181 169;   /* @kind other */
+  --mf-ink-rgb: 4 31 29;   /* @kind other */
+  --mf-cream-rgb: 255 250 246;   /* @kind other */
+  --mf-acid-rgb: 232 230 128;   /* @kind other */
+  --mf-mint-50-rgb: 236 248 247;   /* @kind other */
+  --mf-mint-100-rgb: 193 232 229;   /* @kind other */
+  --mf-mint-200-rgb: 150 215 209;   /* @kind other */
+  --mf-mint-300-rgb: 107 198 189;   /* @kind other */
+  --mf-mint-500-rgb: 64 181 169;   /* @kind other */
+  --mf-mint-600-rgb: 49 142 132;   /* @kind other */
+  --mf-mint-700-rgb: 35 101 94;   /* @kind other */
+  --mf-mint-800-rgb: 21 60 56;   /* @kind other */
+  --mf-mint-900-rgb: 4 31 29;   /* @kind other */
+  --mf-grey-100-rgb: 231 234 233;   /* @kind other */
+  --mf-grey-300-rgb: 185 194 191;   /* @kind other */
+  --mf-grey-500-rgb: 110 110 110;   /* @kind other */
+  --mf-dark-surface-rgb: 11 47 44;   /* @kind other */
+  --mf-dark-shimmer-rgb: 30 82 77;   /* @kind other */
+  --mf-dark-grey-rgb: 147 162 158;   /* @kind other */
+  --mf-dark-grey-2-rgb: 126 154 149;   /* @kind other */
+  --mf-dark-grey-3-rgb: 110 130 125;   /* @kind other */
+  --mf-dark-grey-4-rgb: 78 107 102;   /* @kind other */
+  --mf-clay-rgb: 138 90 68;   /* @kind other */
+  --mf-clay-200-rgb: 217 168 142;   /* @kind other */
+  --mf-warning-rgb: 120 96 15;   /* @kind other */
+  --mf-warning-bg-rgb: var(--mf-acid-rgb);
+  --mf-info-rgb: var(--mf-mint-700-rgb);
+  --mf-info-bg-rgb: var(--mf-mint-100-rgb);
+  --mf-success-rgb: 42 122 112;   /* @kind other */
+  --mf-success-bg-rgb: var(--mf-mint-50-rgb);
+  --mf-white-rgb: 255 255 255;   /* @kind other */
+  --mf-black-rgb: 0 0 0;   /* @kind other */
+  --mf-butter-rgb: var(--mf-acid-rgb);
+  --mf-teal-rgb: var(--mf-mint-rgb);
+  --mf-mint-2-rgb: var(--mf-mint-rgb);
+  --mf-mint-3-rgb: var(--mf-mint-200-rgb);
+  --mf-mint-4-rgb: var(--mf-mint-100-rgb);
+  --mf-mint-5-rgb: var(--mf-mint-50-rgb);
+  --mf-teal-darker-rgb: var(--mf-mint-600-rgb);
+  --mf-teal-deeper-rgb: var(--mf-mint-700-rgb);
+  --mf-teal-deepest-rgb: var(--mf-mint-800-rgb);
+  --mf-ink-dark-rgb: var(--mf-ink-rgb);
+  --mf-ink-3-rgb: 7 45 42;   /* @kind other */
+  --mf-ink-4-rgb: 7 53 49;   /* @kind other */
+  --mf-ink-5-rgb: var(--mf-mint-800-rgb);
+  --mf-cloud-rgb: var(--mf-cream-rgb);
+  --mf-slate-rgb: var(--mf-grey-500-rgb);
+  --mf-chart-1-rgb: var(--mf-ink-rgb);
+  --mf-chart-2-rgb: var(--mf-mint-700-rgb);
+  --mf-chart-3-rgb: var(--mf-mint-600-rgb);
+  --mf-chart-4-rgb: var(--mf-mint-rgb);
+  --mf-chart-5-rgb: var(--mf-mint-200-rgb);
+  --mf-chart-6-rgb: var(--mf-mint-100-rgb);
+  --mf-chart-track-rgb: var(--mf-mint-50-rgb);
+  --mf-chart-axis-rgb: var(--mf-grey-500-rgb);
+  --mf-ordinal-1-rgb: 0 130 120;   /* @kind other */
+  --mf-ordinal-2-rgb: 29 131 97;   /* @kind other */
+  --mf-ordinal-3-rgb: 69 128 73;   /* @kind other */
+  --mf-ordinal-4-rgb: 99 124 50;   /* @kind other */
+  --mf-ordinal-5-rgb: 123 117 29;   /* @kind other */
+  --mf-ordinal-6-rgb: 141 108 22;   /* @kind other */
+  --mf-ordinal-7-rgb: 155 99 36;   /* @kind other */
+  --mf-ordinal-8-rgb: 163 92 58;   /* @kind other */
+  --mf-ordinal-neutral-rgb: var(--mf-grey-500-rgb);
+  --mf-ordinal-neutral-bg-rgb: var(--mf-grey-100-rgb);
+  --mf-ordinal-neutral-strong-rgb: 86 86 86;   /* @kind other */
+  --mf-categorical-1-bg-rgb: 207 233 230;   /* @kind other */
+  --mf-categorical-2-bg-rgb: 205 226 236;   /* @kind other */
+  --mf-categorical-3-bg-rgb: 214 219 238;   /* @kind other */
+  --mf-categorical-4-bg-rgb: 228 216 234;   /* @kind other */
+  --mf-categorical-5-bg-rgb: 240 216 207;   /* @kind other */
+  --mf-categorical-6-bg-rgb: 242 227 198;   /* @kind other */
+  --mf-categorical-7-bg-rgb: 223 232 200;   /* @kind other */
+  --mf-categorical-8-bg-rgb: 205 231 216;   /* @kind other */
+  --mf-categorical-9-bg-rgb: 204 228 233;   /* @kind other */
+  --mf-categorical-10-bg-rgb: 237 217 224;   /* @kind other */
+  --mf-seq-1-rgb: var(--mf-mint-50-rgb);
+  --mf-seq-2-rgb: var(--mf-mint-100-rgb);
+  --mf-seq-3-rgb: var(--mf-mint-200-rgb);
+  --mf-seq-4-rgb: var(--mf-mint-rgb);
+  --mf-seq-5-rgb: var(--mf-mint-600-rgb);
+  --mf-seq-6-rgb: var(--mf-mint-700-rgb);
+  --mf-seq-none-rgb: var(--mf-grey-100-rgb);
+  --mf-seq-stroke-rgb: var(--mf-cream-rgb);
+  --mf-seq-on-light-rgb: var(--mf-ink-rgb);
+  --mf-seq-on-dark-rgb: var(--mf-cream-rgb);
+  --mf-icon-rgb: var(--mf-mint-700-rgb);
+  --mf-code-bg-rgb: var(--mf-ink-rgb);
+  --mf-code-fg-rgb: 198 212 209;   /* @kind other */
+  --mf-code-inline-bg-rgb: var(--mf-mint-50-rgb);
+  --mf-code-inline-fg-rgb: var(--mf-mint-700-rgb);
+  --bg-rgb: var(--mf-cream-rgb);
+  --bg-raised-rgb: var(--mf-white-rgb);
+  --bg-soft-rgb: var(--mf-mint-50-rgb);
+  --bg-panel-mint-rgb: var(--mf-mint-100-rgb);
+  --bg-dark-rgb: var(--mf-ink-rgb);
+  --bg-dark-2-rgb: var(--mf-ink-3-rgb);
+  --bg-dark-3-rgb: var(--mf-ink-4-rgb);
+  --bg-dark-4-rgb: var(--mf-mint-800-rgb);
+  --fg-rgb: var(--mf-ink-rgb);
+  --fg-muted-rgb: var(--mf-grey-500-rgb);
+  --fg-on-dark-rgb: var(--mf-cream-rgb);
+  --fg-accent-rgb: var(--mf-mint-700-rgb);
+  --action-primary-rgb: var(--mf-mint-300-rgb);
+  --fg-highlight-rgb: var(--mf-acid-rgb);
+  --link-rgb: var(--mf-mint-600-rgb);
+  --link-hover-rgb: var(--mf-ink-rgb);
+}
+
+/* Reduced motion is honoured at the token layer so it also reaches consumers that
+   never load components.css, and inline React styles (an !important author rule
+   beats a non-important inline style). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  /* Loading indicators are exempted in components.css, the layer that owns .spin,
+     .rbar and their keyframes — this layer must not reach forward into it. A .spin
+     class-selector !important beats this universal one whatever the load order. */
+}
+
+/* ---------- Dark surface: remap the semantic layer ---------- */
+:is(.mf-dark,html:where([data-theme="dark"])) {
+  /* Categorical: the tint darkens and the text takes the light theme's tint value, so
+     hue identity survives the flip. -strong is unchanged — a mid-tone solid reads on
+     both grounds, and a legend swatch that changed hue between themes would break the
+     one thing this ramp is for. */
+  --mf-categorical-1-bg: #123B37; --mf-categorical-1-fg: #CFE9E6; --mf-categorical-1-strong: #3E8F86;   /* teal */
+  --mf-categorical-2-bg: #12303D; --mf-categorical-2-fg: #CDE2EC; --mf-categorical-2-strong: #3B7F9E;   /* blue */
+  --mf-categorical-3-bg: #1E2242; --mf-categorical-3-fg: #D6DBEE; --mf-categorical-3-strong: #5A64A0;   /* indigo */
+  --mf-categorical-4-bg: #2E1F37; --mf-categorical-4-fg: #E4D8EA; --mf-categorical-4-strong: #82568F;   /* violet */
+  --mf-categorical-5-bg: #3A2118; --mf-categorical-5-fg: #F0D8CF; --mf-categorical-5-strong: #A66148;   /* clay */
+  --mf-categorical-6-bg: #382A0C; --mf-categorical-6-fg: #F2E3C6; --mf-categorical-6-strong: #9A7622;   /* amber */
+  --mf-categorical-7-bg: #242B10; --mf-categorical-7-fg: #DFE8C8; --mf-categorical-7-strong: #71822F;   /* olive */
+  --mf-categorical-8-bg: #12301F; --mf-categorical-8-fg: #CDE7D8; --mf-categorical-8-strong: #3D8060;   /* green */
+  --mf-categorical-9-bg: #123034; --mf-categorical-9-fg: #CCE4E9; --mf-categorical-9-strong: #3D8390;   /* cyan */
+  --mf-categorical-10-bg: #341E27; --mf-categorical-10-fg: #EDD9E0; --mf-categorical-10-strong: #96566B;   /* plum */
+
+  /* channel triples for the tokens this theme remaps */
+  --mf-categorical-1-bg-rgb: 18 59 55;   /* @kind other */
+  --mf-categorical-2-bg-rgb: 18 48 61;   /* @kind other */
+  --mf-categorical-3-bg-rgb: 30 34 66;   /* @kind other */
+  --mf-categorical-4-bg-rgb: 46 31 55;   /* @kind other */
+  --mf-categorical-5-bg-rgb: 58 33 24;   /* @kind other */
+  --mf-categorical-6-bg-rgb: 56 42 12;   /* @kind other */
+  --mf-categorical-7-bg-rgb: 36 43 16;   /* @kind other */
+  --mf-categorical-8-bg-rgb: 18 48 31;   /* @kind other */
+  --mf-categorical-9-bg-rgb: 18 48 52;   /* @kind other */
+  --mf-categorical-10-bg-rgb: 52 30 39;   /* @kind other */
+  --bg-rgb: var(--mf-ink-rgb);
+  --bg-raised-rgb: var(--mf-dark-surface-rgb);
+  --bg-soft-rgb: var(--mf-mint-800-rgb);
+  --bg-panel-mint-rgb: var(--mf-mint-700-rgb);
+  --fg-rgb: var(--mf-cream-rgb);
+  --fg-muted-rgb: var(--mf-dark-grey-rgb);
+  --fg-accent-rgb: var(--mf-mint-rgb);
+  --link-rgb: var(--mf-mint-100-rgb);
+  --link-hover-rgb: var(--mf-cream-rgb);
+  --mf-warning-rgb: var(--mf-acid-rgb);
+  --mf-info-rgb: var(--mf-mint-200-rgb);
+  --mf-info-bg-rgb: var(--mf-mint-800-rgb);
+  --mf-success-rgb: var(--mf-mint-200-rgb);
+  --mf-success-bg-rgb: var(--mf-mint-800-rgb);
+  --mf-clay-rgb: var(--mf-clay-200-rgb);
+  --mf-chart-1-rgb: var(--mf-mint-100-rgb);
+  --mf-chart-2-rgb: var(--mf-mint-200-rgb);
+  --mf-chart-3-rgb: var(--mf-mint-300-rgb);
+  --mf-chart-4-rgb: var(--mf-mint-rgb);
+  --mf-chart-5-rgb: var(--mf-mint-600-rgb);
+  --mf-chart-6-rgb: var(--mf-mint-700-rgb);
+  --mf-chart-track-rgb: var(--mf-mint-800-rgb);
+  --mf-chart-axis-rgb: var(--mf-dark-grey-rgb);
+  --mf-ordinal-1-rgb: 133 231 219;   /* @kind other */
+  --mf-ordinal-2-rgb: 149 231 196;   /* @kind other */
+  --mf-ordinal-3-rgb: 171 228 173;   /* @kind other */
+  --mf-ordinal-4-rgb: 196 222 153;   /* @kind other */
+  --mf-ordinal-5-rgb: 219 215 141;   /* @kind other */
+  --mf-ordinal-6-rgb: 239 207 137;   /* @kind other */
+  --mf-ordinal-7-rgb: 254 198 144;   /* @kind other */
+  --mf-ordinal-8-rgb: 254 195 169;   /* @kind other */
+  --mf-ordinal-neutral-rgb: var(--mf-grey-300-rgb);
+  --mf-ordinal-neutral-bg-rgb: 27 38 36;   /* @kind other */
+  --mf-ordinal-neutral-strong-rgb: 211 218 216;   /* @kind other */
+  --mf-seq-1-rgb: 11 47 44;   /* @kind other */
+  --mf-seq-2-rgb: var(--mf-mint-800-rgb);
+  --mf-seq-3-rgb: var(--mf-mint-700-rgb);
+  --mf-seq-4-rgb: var(--mf-mint-600-rgb);
+  --mf-seq-5-rgb: var(--mf-mint-rgb);
+  --mf-seq-6-rgb: var(--mf-mint-200-rgb);
+  --mf-seq-none-rgb: 27 38 36;   /* @kind other */
+  --mf-seq-stroke-rgb: var(--mf-ink-rgb);
+  --mf-seq-on-light-rgb: var(--mf-cream-rgb);
+  --mf-seq-on-dark-rgb: var(--mf-ink-rgb);
+  --mf-icon-rgb: var(--mf-mint-200-rgb);
+  --mf-code-bg-rgb: 6 16 15;   /* @kind other */
+  --mf-code-inline-bg-rgb: var(--mf-mint-800-rgb);
+  --mf-code-inline-fg-rgb: var(--mf-mint-100-rgb);
+
+  --bg:             var(--mf-ink);
+  --bg-raised:      var(--mf-dark-surface);
+  --bg-soft:        var(--mf-mint-800);
+  --bg-panel-mint:  var(--mf-mint-700);
+  --fg:             var(--mf-cream);
+  --fg-muted:       var(--mf-dark-grey);
+  --fg-accent:      var(--mf-mint);
+  --border:         rgba(255, 250, 246, 0.16);
+  --border-soft:    rgba(255, 250, 246, 0.09);
+  --link:           var(--mf-mint-100);
+  --link-hover:     var(--mf-cream);
+  --mf-warning:     var(--mf-acid);
+  --mf-warning-bg:  rgba(232, 230, 128, 0.16);
+  --mf-danger-bg:   rgba(217, 168, 142, 0.14);
+  --mf-row-zebra:    rgba(193, 232, 229, 0.05);
+  --mf-row-hover:    rgba(193, 232, 229, 0.10);
+  --mf-row-selected: rgba(64, 181, 169, 0.18);
+  --mf-info:        var(--mf-mint-200);
+  --mf-info-bg:     var(--mf-mint-800);
+  --mf-success:     var(--mf-mint-200);
+  --mf-success-bg:  var(--mf-mint-800);
+  --mf-clay:        var(--mf-clay-200);
+  /* Chart series — ramp reversed so the dark steps don't vanish on the dark field */
+  --mf-chart-1:     var(--mf-mint-100);
+  --mf-chart-2:     var(--mf-mint-200);
+  --mf-chart-3:     var(--mf-mint-300);
+  --mf-chart-4:     var(--mf-mint);
+  --mf-chart-5:     var(--mf-mint-600);
+  --mf-chart-6:     var(--mf-mint-700);
+  --mf-chart-track: var(--mf-mint-800);
+  --mf-chart-grid:  rgba(255,250,246,0.10);
+  --mf-chart-axis:  var(--mf-dark-grey);
+  /* Ordinal ramp — the HUE ARC IS HELD CONSTANT ACROSS THEMES; only lightness and
+     chroma change. Do not mirror lightness here the way --mf-chart-* does: a
+     categorical ramp encodes identity in hue and only needs its steps to stay
+     visible, but an ordinal ramp encodes ORDER in hue, so compressing the arc
+     destroys the property the ramp exists for. Each step below sits on the exact
+     hue of its light twin — seven monotonic ~20° turns, same 141° span.
+     Two invariants, worth asserting at build time: hue must be monotonic (no sign
+     flips), and adjacent-step ΔE in OKLab must be ≥ 0.02. */
+  --mf-ordinal-1: #85E7DB; --mf-ordinal-1-on: var(--mf-ink); --mf-ordinal-1-bg: #033631; --mf-ordinal-1-fg: #85E7DB; --mf-ordinal-1-strong: #B1F6ED;
+  --mf-ordinal-2: #95E7C4; --mf-ordinal-2-on: var(--mf-ink); --mf-ordinal-2-bg: #023726; --mf-ordinal-2-fg: #95E7C4; --mf-ordinal-2-strong: #BBF6DB;
+  --mf-ordinal-3: #ABE4AD; --mf-ordinal-3-on: var(--mf-ink); --mf-ordinal-3-bg: #103714; --mf-ordinal-3-fg: #ABE4AD; --mf-ordinal-3-strong: #CAF3CA;
+  --mf-ordinal-4: #C4DE99; --mf-ordinal-4-on: var(--mf-ink); --mf-ordinal-4-bg: #253401; --mf-ordinal-4-fg: #C4DE99; --mf-ordinal-4-strong: #DBEFBC;
+  --mf-ordinal-5: #DBD78D; --mf-ordinal-5-on: var(--mf-ink); --mf-ordinal-5-bg: #322F01; --mf-ordinal-5-fg: #DBD78D; --mf-ordinal-5-strong: #ECEAB4;
+  --mf-ordinal-6: #EFCF89; --mf-ordinal-6-on: var(--mf-ink); --mf-ordinal-6-bg: #3B2B00; --mf-ordinal-6-fg: #EFCF89; --mf-ordinal-6-strong: #FBE4B1;
+  --mf-ordinal-7: #FEC690; --mf-ordinal-7-on: var(--mf-ink); --mf-ordinal-7-bg: #442500; --mf-ordinal-7-fg: #FEC690; --mf-ordinal-7-strong: #FEE0C4;
+  --mf-ordinal-8: #FEC3A9; --mf-ordinal-8-on: var(--mf-ink); --mf-ordinal-8-bg: #4B1F08; --mf-ordinal-8-fg: #FEC3A9; --mf-ordinal-8-strong: #FEDFD1;
+  --mf-ordinal-neutral: var(--mf-grey-300); --mf-ordinal-neutral-on: var(--mf-ink);
+  --mf-ordinal-neutral-bg: #1B2624; --mf-ordinal-neutral-fg: var(--mf-grey-300);
+  --mf-ordinal-neutral-strong: #D3DAD8;
+  /* Sequential ramp — reversed: on ink, low is dark and high is bright. */
+  --mf-seq-1: #0B2F2C;
+  --mf-seq-2: var(--mf-mint-800);
+  --mf-seq-3: var(--mf-mint-700);
+  --mf-seq-4: var(--mf-mint-600);
+  --mf-seq-5: var(--mf-mint);
+  --mf-seq-6: var(--mf-mint-200);
+  --mf-seq-none:   #1B2624;
+  --mf-seq-stroke: var(--mf-ink);
+  --mf-seq-on-light: var(--mf-cream);
+  --mf-seq-on-dark:  var(--mf-ink);
+  --mf-icon: var(--mf-mint-200);
+  --mf-code-bg: #06100F;
+  --mf-code-inline-bg: var(--mf-mint-800);
+  --mf-code-inline-fg: var(--mf-mint-100);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ---------- Links ---------- */
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); }
+
+/* ---------- Semantic typography (add .mf-type to opt in) ---------- */
+
+.mf-type,
+.mf-type * { box-sizing: border-box; }
+
+.mf-type {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  letter-spacing: var(--tracking-tight);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mf-display {                       /* Hero statement — Season Mix */
+  color: var(--fg);
+  text-wrap: pretty;
+}
+.mf-display-xl {
+  color: var(--fg);
+}
+.mf-h1 {
+  color: var(--fg);
+}
+.mf-h2 {
+  color: var(--fg);
+}
+.mf-h3 {
+  color: var(--fg);
+}
+.mf-h4 {                            /* Sub-headline — Basier Square Regular, -3 tracking */
+  color: var(--fg);
+}
+.mf-eyebrow {
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.mf-eyebrow-step {                  /* "01", "02" — small step labels */
+  color: var(--fg-highlight);
+}
+.mf-lede {                          /* Centered intro copy */
+  color: var(--fg-on-dark);
+}
+.mf-body {
+  color: var(--fg);
+}
+.mf-body-sm {
+  color: var(--fg);
+}
+.mf-caption {
+  color: var(--fg-muted);
+}
+.mf-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.mf-link:hover { color: var(--link-hover); }
+
+/* ---------- Utility: surfaces ---------- */
+.mf-surface-light {
+  background: var(--bg);
+  color: var(--fg);
+}
+.mf-surface-soft {
+  background: var(--bg-soft);
+  color: var(--fg);
+}
+.mf-surface-mint {
+  background: var(--bg-panel-mint);
+  color: var(--fg);
+}
+.mf-surface-dark {
+  background: var(--bg-dark);
+  color: var(--fg-on-dark);
+}
+.mf-surface-dark .mf-h1,
+.mf-surface-dark .mf-h2,
+.mf-surface-dark .mf-h3,
+.mf-surface-dark .mf-display,
+.mf-surface-dark .mf-display-xl {
+  color: var(--fg-accent);   /* teal headlines on dark — signature pattern */
+}
+.mf-surface-dark .mf-body { color: var(--fg-on-dark); }
+.mf-surface-dark .mf-eyebrow { color: var(--fg-highlight); }
+
+/* ==========================================================================
+   Components (from components.css)
+   ========================================================================== */
+/* Marker: where the component layer starts. Preview cards drawn against the token layer only
+   switch off the rules from here down, so they render with the stylesheets they were designed with. */
+.mf-component-layer{}
+/* ==========================================================================
+   Manaferra — component layer
+   Imported by styles.css. Requires colors_and_type.css for the token layer.
+   ========================================================================== */
+
+/* Local aliases — every component reads these, and they resolve from the
+   semantic layer in colors_and_type.css, so .mf-dark is the only switch. */
+:root{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+.grid{display:grid;gap:22px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+label,.lbl{font-size:12px;font-weight:500;display:block;margin-bottom:6px}
+.hint{font-size:12px;color:var(--d3);margin-top:6px}
+.err{font-size:11.5px;color:var(--mf-mint-700);margin-top:6px}
+input[type=text],input[type=email],input[type=password],input[type=search],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+input::placeholder,textarea::placeholder{color:var(--mf-grey-300)}
+.pg:focus-visible,
+.chip:focus-visible,
+.seg:focus-visible,
+.menu .it:focus-visible,
+.choice:focus-within .check,
+.choice:focus-within .radio,
+.switch:focus-visible,
+.acc .q:focus-visible,
+.side a:focus-visible,
+.side a:focus,
+.crumbs a:focus-visible,
+.stars:focus-visible,
+.tc tbody tr:focus-visible,
+a:focus-visible,
+a:focus{outline:2px solid var(--mint);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgb(var(--mf-mint-rgb) / 0.18)}
+/* ---- .field — the adoptable text input ----
+   The bare input[type=…] rule above styles inputs by ELEMENT, which ships in no slice by
+   design (a slice that restyled every input in a consuming app would be unusable). So
+   the text field was the one kit concept with no class form, and three registered
+   consumers each wrote their own — .mf-field, .adm-auth-field. This is that form; the
+   declarations are the same ones .srch input and .sel>.selv already carry, so a field, a
+   search box and a select trigger are interchangeable in a row.
+   The rung ladder is 48 / 30 and there is NO 40. See the size note below. */
+input.field,textarea.field{display:flex;align-items:center;width:100%;height:48px;padding:0 14px;font-family:inherit;font-size:14px;letter-spacing:-0.01em;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;outline:none;box-sizing:border-box}
+input.field::placeholder,textarea.field::placeholder{color:var(--grey)}
+input.field:hover:not(:disabled):not(:focus),textarea.field:hover:not(:disabled):not(:focus){border-color:var(--m3)}
+input.field:focus,textarea.field:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgb(var(--mf-mint-rgb) / 0.18)}
+input.field:disabled,textarea.field:disabled,input.field[aria-disabled="true"],textarea.field[aria-disabled="true"]{background:var(--m1);color:var(--grey);cursor:not-allowed}
+/* multi-line: the one place height gives way to min-height */
+textarea.field{height:auto;min-height:88px;padding:12px 14px;resize:vertical;display:block;line-height:1.55}
+/* dead rule removed: this used to be declared twice with identical bodies, once here
+   and once above textarea.field — specificity (0,2,0) already wins wherever it sits,
+   so only one copy is needed. */
+input.field.xs,textarea.field.xs{height:30px;padding:0 10px;font-size:12px;border-radius:7px}
+textarea.field.xs{height:auto;min-height:30px;padding:10px;line-height:1.5}
+/* The single-line rule above is `padding:0 10px`, written for a 30px input. On a multi-line
+   textarea that leaves no top padding and the first line touches the border, so the
+   multi-line form takes equal padding on every side. */
+/* invalid — matches .field-err, which stays for the bare-element form */
+input.field.bad,textarea.field.bad,input.field[aria-invalid="true"],textarea.field[aria-invalid="true"]{border-color:var(--d3)}
+.field-err input{border-color:var(--d3)}
+input:disabled{background:var(--m1);color:var(--grey);cursor:not-allowed}
+textarea{resize:vertical;min-height:88px}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23041F1D' stroke-width='2' stroke-linecap='round'><path d='M4 6l4 4 4-4'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.sel{position:relative}
+.sel>.selv{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:48px;padding:0 14px;font-family:inherit;font-size:14px;letter-spacing:-0.01em;color:var(--ink);text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.sel>.selv>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel>.selv:hover{border-color:var(--m3)}
+
+.sel>.selv .cv{width:16px;height:16px;flex:0 0 auto;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sel.off>.selv{background:var(--m1);color:var(--grey);cursor:not-allowed}
+.sel>.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;z-index:var(--z-dropdown);display:none;max-height:264px;overflow:auto;white-space:nowrap}
+.sel.open>.menu{display:block}
+.sel .selq{position:relative;padding:2px 2px 6px}
+.sel .selq svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);margin-top:-3px;width:14px;height:14px;stroke:var(--icon);fill:none;stroke-width:2;stroke-linecap:round}
+.sel .selq input{width:100%;height:36px;padding:0 12px 0 34px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--m1);border:1px solid transparent;border-radius:9px}
+.sel .selq input:focus{background:var(--surf);border-color:var(--mint);box-shadow:0 0 0 2px rgb(var(--mf-mint-rgb) / 0.18)}
+/* bordered controls carry focus as a mint border + soft glow, never border + ring */
+.sel>.selv:focus,.tcdw>input:focus,.tokens:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px rgb(var(--mf-mint-rgb) / 0.18)}
+.sel .its{display:block}
+.sel .nores{display:none;padding:10px 12px;font-size:12px;color:var(--d3)}
+.sel .menu.empty .nores{display:block}
+.menu .it .ck{width:15px;height:15px;flex:0 0 auto;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* .srch is self-contained: every property is declared here rather than inherited from
+   the bare input[type=text] rule, so a consumer that declines bare-element selectors
+   still gets a field and not just a glyph. */
+.srch{position:relative}
+.srch input{width:100%;height:48px;font:inherit;font-size:14px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:0 14px 0 42px;outline:none}
+.srch input::placeholder{color:var(--grey)}
+.srch input:focus{border-color:var(--mint)}
+.srch>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--icon);fill:none;stroke-width:2;pointer-events:none}
+/* .xs — the 30px control rung, for an app bar or a toolbar */
+.srch.xs input{height:30px;font-size:13px;border-radius:var(--radius-sm);padding:0 46px 0 34px}
+.srch.xs>svg{left:11px;width:14px;height:14px}
+/* shortcut hint, pinned right — every product with a command palette needs one */
+.srch .kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;letter-spacing:0.04em;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--grey);pointer-events:none}
+.srch.xs .kbd{right:8px}
+/* ---- application top bar ----
+   Height is derived, not chosen: the control rung is 30px (.btn.xs, .sel.xs, .tcbar
+   input) and .tcbar is 30 + 2x8 = 47, so this is the same rung at 30 + 2x7. On a
+   listing route the app bar and a table bar sit within ~100px of each other, and two
+   heights there read as two systems.
+   The brand block is --rail-w wide with the bar's own left padding at 0, so with a
+   24px gutter the first control begins exactly where the breadcrumb, the page title
+   and the first card begin. */
+.appbar{display:flex;align-items:center;gap:24px;height:var(--appbar-h);padding:0 16px 0 0;background:var(--surf);border-bottom:1px solid var(--line)}
+.appbar .brand{display:flex;align-items:center;gap:9px;width:var(--rail-w);flex:none;padding-left:16px;font-size:14px;font-weight:500;letter-spacing:-0.02em;color:var(--ink)}
+.appbar .brand>svg,.appbar .brand>img{width:22px;height:22px;flex:none;display:block}
+.appbar .spacer{margin-left:auto;display:flex;align-items:center;gap:8px}
+.appbar .srch{flex:1;max-width:420px}
+/* the shell itself: bar over a rail-plus-pane row, both panes scrolling independently */
+.appshell{display:grid;grid-template-rows:var(--appbar-h) 1fr;height:100%;min-height:0}
+.appshell>.shellbody{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:0}
+.appshell .pane{overflow:auto;min-width:0;padding:20px 24px 40px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;white-space:nowrap;gap:12px;height:55px;padding:0 4px 0 18px;border:1px solid transparent;border-radius:7px;font:inherit;font-size:15px;font-weight:500;letter-spacing:-0.02em;cursor:pointer;background:var(--pri);color:var(--mf-ink)}
+.btn .tile{width:47px;height:45px;border-radius:5px;background:var(--ink);display:grid;place-items:center}
+/* Tiles invert the icon against their own fill — the one documented exception to
+   --mf-icon, because a mint capsule and a cream panel cannot share one literal. */
+.btn .tile svg{width:22px;height:22px;stroke:var(--mf-mint-300);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.btn.ink .tile svg{stroke:var(--ink)}
+.btn.out .tile svg{stroke:var(--mf-cream)}
+.btn.ghost .tile svg{stroke:var(--d2)}
+.btn.io .tile svg{stroke:var(--mf-ink)}
+.btn.io.ink .tile svg{stroke:var(--mf-mint-300)}
+.btn.io.out .tile svg,.btn.io.ghost .tile svg{stroke:var(--d2)}
+.btn.io:disabled .tile svg{stroke:var(--grey)}
+.btn.ink{background:var(--mf-ink);color:var(--mf-white)}.btn.ink .tile{background:var(--mf-white)}
+.btn.out{background:transparent;border-color:var(--mf-mint-300);color:var(--d2)}.btn.out .tile{background:var(--d2)}
+/* .surf — outline on a cream body. For outline buttons placed on a tinted ground
+   (the selection bar, a banner, a mint card): transparent would let the tint through
+   and the row would read as one mint mass. Same border, same --d2 plate. */
+.btn.out.surf{background:var(--mf-cream)}.btn.out.surf .tile{background:var(--d2)}.btn.out.surf .tile svg{stroke:var(--mf-cream)}
+.btn.plain{padding:0 20px 0 18px}.btn.plain .tile{display:none}
+.btn.ghost{background:transparent;color:var(--mf-ink)}.btn.ghost .tile{background:transparent}
+.btn.sm{height:45px;font-size:14px;padding:0 3px 0 16px;gap:10px}
+.btn.sm .tile{width:39px;height:37px}
+.btn.sm .tile svg{width:18px;height:18px}
+.btn.sm.plain{padding:0 18px 0 16px}
+.btn.xs{height:30px;font-size:12px;padding:0 2px 0 11px;gap:8px;border-radius:7px}
+.btn.xs .tile{width:26px;height:24px;border-radius:5px}
+.btn.xs .tile svg{width:13px;height:13px;stroke-width:2.2}
+.btn.xs.plain{padding:0 12px 0 11px}
+.btn.xxs{height:26px;font-size:11.5px;padding:0 2px 0 9px;gap:6px;border-radius:7px}
+.btn.xxs .tile{width:22px;height:20px;border-radius:5px}
+.btn.xxs .tile svg{width:11px;height:11px}
+/* A label-only button gets symmetric padding automatically. The base right padding is
+   4px because it is the gutter for the tile; with no tile in the button that reads as a
+   missing edge. .plain is still there for hiding a tile that IS in the markup, but it no
+   longer has to be remembered. Placed after the size rules — same specificity, later
+   wins. */
+.btn:not(:has(.tile)){padding-right:20px}
+.btn.sm:not(:has(.tile)){padding-right:18px}
+.btn.xs:not(:has(.tile)){padding-right:12px}
+.btn.xxs:not(:has(.tile)){padding-right:11px}
+.btn.xxs.plain{padding:0 10px 0 9px}
+/* icon-only: no inset tile plate — the icon sits directly on the button surface.
+   Declared AFTER every size block on purpose: .btn.io and .btn.<size> have equal
+   specificity, so source order is what stops a size rule reinstating the label
+   padding on an icon-only button. */
+.btn.io{width:55px;padding:0;justify-content:center;gap:0}
+.btn.io.sm{width:45px}
+.btn.io.xs{width:30px}
+.btn.io.xxs{width:26px}
+.btn.io .tile,.btn.io.sm .tile,.btn.io.xs .tile,.btn.io.xxs .tile,.btn.out.surf.io .tile{width:auto;height:auto;margin:0;border-radius:0;background:transparent;box-shadow:none}
+/* .nb — numeric badge on an icon-only trigger. Overlaps the corner, half outside the
+   border, so adding it never changes the button's box or the toolbar's metrics. It is
+   not a .badge (that one is an uppercase inline label with padding). Count only —
+   .nb.pip for an unread dot with no number. */
+.btn.io{position:relative}
+.btn.io .nb{position:absolute;top:0;right:0;transform:translate(38%,-38%);min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:10px;font-weight:600;line-height:1;letter-spacing:0;display:grid;place-items:center;pointer-events:none;font-variant-numeric:tabular-nums}
+.btn.io.xs .nb,.btn.io.xxs .nb{min-width:14px;height:14px;font-size:9px;padding:0 3px}
+.btn.io .nb.pip{min-width:8px;width:8px;height:8px;padding:0}
+.btn.io.xs .nb.pip,.btn.io.xxs .nb.pip{min-width:7px;width:7px;height:7px}
+/* .nb colours key off the BUTTON it sits on, never the page. The default .btn is the
+   filled primary, so the default badge is the inverted one and needs no separating ring
+   — the button body already separates it. .pip sets no colour of its own so an unread
+   dot is always the same fill as a counted badge would be in the same place. */
+.btn.io .nb{background:var(--mf-cream);color:var(--mf-ink);box-shadow:none}
+.btn.out.io .nb,.btn.ghost.io .nb{background:var(--ink);color:var(--mf-cream);box-shadow:0 0 0 2px var(--bg)}
+/* .surf has a literal cream body in both themes, so its badge does not invert */
+/* .io drops the tile plate, so the glyph must take the outline ink, not the cream
+   it wears when it sits on the .surf tile. */
+.btn.out.surf.io .tile svg{stroke:var(--d2)}
+.btn.out.surf.io .nb{background:var(--mf-ink);color:var(--mf-cream);box-shadow:0 0 0 2px var(--mf-cream)}
+.btn.io:not(:disabled):hover,.btn.io.is-hover{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.08),rgb(var(--mf-ink-rgb) / 0.08))}
+.btn.io:not(:disabled):active,.btn.io.is-active{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.16),rgb(var(--mf-ink-rgb) / 0.16))}
+/* every variant repaints when disabled rather than fading — a 50% label is the one
+   thing that reliably drops below contrast on both grounds */
+.btn:disabled{background:var(--m2);color:color-mix(in srgb,var(--mf-ink) 55%,var(--mf-cream));cursor:not-allowed;opacity:1}.btn:disabled .tile{background:rgb(var(--mf-ink-rgb) / 0.25)}
+.btn.ghost:disabled{color:var(--mf-ink)}
+.btn.ghost:disabled .tile svg{stroke:var(--mf-ink)}
+/* ink and outline carry their own disabled grounds; the base already repaints. */
+.btn.ink:disabled,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:disabled{background:color-mix(in srgb,var(--mf-mint-300) 55%,var(--mf-cream));color:var(--mf-ink);border-color:transparent}
+.btn.out:disabled,:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:disabled{background:var(--mf-cream);color:color-mix(in srgb,var(--mf-ink) 55%,var(--mf-cream));border-color:color-mix(in srgb,var(--mf-ink) 35%,var(--mf-cream))}
+.btn.ink:disabled .tile,.btn.out:disabled .tile{background:color-mix(in srgb,var(--mf-ink) 35%,transparent)}
+.btn.out:disabled .tile svg,:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:disabled .tile svg{stroke:var(--mf-cream)}
+.btn.ghost:disabled,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:disabled{background:transparent;color:color-mix(in srgb,var(--mf-ink) 55%,var(--mf-cream))}
+.btn.ghost:disabled .tile,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:disabled .tile{background:transparent}
+.btn.ghost:disabled .tile svg,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:disabled .tile svg{stroke:color-mix(in srgb,var(--mf-ink) 55%,var(--mf-cream))}
+/* choice controls */
+.choice{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:400;cursor:pointer;margin:0}
+.check{width:20px;height:20px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;background:var(--surf);flex:none}
+.check.on{background:var(--ink);border-color:var(--ink)}.check.on svg{stroke:var(--mint)}
+.check svg{width:12px;height:12px;fill:none;stroke:transparent;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.radio{width:20px;height:20px;border:1px solid var(--line);border-radius:999px;display:grid;place-items:center;background:var(--surf);flex:none}
+.radio.on{border-color:var(--ink)}.radio.on::after{content:"";width:10px;height:10px;border-radius:999px;background:var(--ink)}
+.switch{width:46px;height:26px;border-radius:999px;background:var(--m2);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:999px;background:var(--knob)}
+.switch.on{background:var(--mint)}.switch.on::after{left:23px}
+.rng{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mint) 0 62%,var(--m2) 62% 100%);outline:none}
+.rng:focus,.rng:focus-visible{outline:none;border-color:transparent}
+.rng:focus::-webkit-slider-thumb,.rng:focus-visible::-webkit-slider-thumb{border-color:var(--mint)}
+.rng:focus::-moz-range-thumb,.rng:focus-visible::-moz-range-thumb{border-color:var(--mint)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:999px;background:var(--ink);border:3px solid var(--surf)}
+/* chips + badges */
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--m3);color:var(--ink);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500}
+.chip.light{background:var(--m1)}.chip.dark{background:var(--d4);color:var(--cream)}.chip.out{background:transparent;border:1px solid rgb(var(--mf-ink-rgb) / 0.25)}
+.chip .x{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;opacity:0.65}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:5px 10px;border-radius:7px;background:var(--m1);color:var(--d3)}
+.badge .pip{width:6px;height:6px;border-radius:999px;background:currentColor}
+.badge.up{background:var(--m2);color:var(--d3)}.badge.flat{background:var(--m1);color:var(--grey)}.badge.down{background:var(--d4);color:var(--m2)}.badge.acid{background:var(--acid);color:var(--ink)}
+/* tabs */
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;background:none;border:0;padding:0 0 12px;font-size:14px;font-weight:500;color:var(--grey);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-color:var(--mint)}
+.tab:not(.on):hover{color:var(--ink)}
+.tab:focus-visible,.tab:focus{outline:none;color:var(--ink);border-bottom-color:var(--mint)}
+.segs{display:inline-flex;align-items:center;background:var(--m1);border-radius:12px;padding:4px;gap:4px}
+/* inline-flex, not the browser default: a .seg with an icon used to stack the glyph
+   above the label and take the control to 68px. */
+.seg{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:33px;padding:0 16px;font:inherit;font-size:13px;font-weight:500;color:var(--d3);background:none;border:0;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg>svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg.on{background:var(--ink);color:var(--cream)}
+/* .xs — the 30px control rung, so a segmented control can sit in a toolbar or app bar */
+.segs.xs{padding:3px;gap:3px;border-radius:var(--radius-sm)}
+.segs.xs .seg{height:24px;padding:0 11px;font-size:12.5px;border-radius:6px}
+.segs.xs .seg>svg{width:13px;height:13px}
+/* .io — icon-only segments, the view switcher. Square, so a two-segment grid/list
+   toggle reads as one control rather than two buttons that happen to be adjacent. */
+.segs.io .seg{width:33px;padding:0}
+.segs.io.xs .seg{width:24px}
+/* calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+/* .m is display type. button.m is the operable form — the month caption opens a
+   month/year picker, which is how a user gets out of the current year without
+   clicking the arrow twelve times. */
+.cal-head button.m{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);font-size:20px;font-weight:400;letter-spacing:inherit;color:var(--ink);background:none;border:0;padding:2px 6px;margin:-2px -6px;border-radius:var(--radius-xs);cursor:pointer}
+.cal-head button.m>svg{width:13px;height:13px;stroke:var(--icon);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cal-head button.m:hover{color:var(--d2)}
+.cal-head button.m:hover>svg{stroke:var(--d2)}
+.cal-head .m{font-family:var(--font-display);font-size:20px}
+.nav{display:flex;gap:8px}
+.nav button{width:32px;height:32px;border-radius:7px;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center;cursor:pointer}
+.nav svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey);text-align:center;padding:6px 0}
+.cal .d{aspect-ratio:1;display:grid;place-items:center;font-size:13.5px;border-radius:9px;cursor:pointer}
+/* Three non-standard day states, all composable with .sel/.range/.today:
+   .mute = adjacent month or weekend — recessive but fully selectable, keeps hover.
+   .off  = outside min/max — faintest, inert.
+   .no   = excluded by rule (blackout, non-business day) — legible + struck, inert. */
+.cal .d.mute{color:var(--mf-grey-300)}
+.cal .d:hover{background:var(--m1)}
+.cal .d.sel{background:var(--ink);color:var(--cream)}
+.cal .d.range{background:var(--m1);border-radius:0}
+.cal .d.today{box-shadow:inset 0 0 0 1px var(--mint)}
+.cal .d.off,.cal .d.no,.cal .d[aria-disabled="true"]{cursor:default;pointer-events:none;background:none}
+.cal .d.off,.cal .d[aria-disabled="true"]{color:color-mix(in srgb,var(--mf-grey-300) 82%,var(--cream))}
+.cal .d.no{color:var(--mf-grey-300);position:relative}
+.cal .d.no::before{content:"";position:absolute;left:22%;right:22%;top:50%;height:1px;background:currentColor;opacity:.7;transform:rotate(-18deg)}
+.cal .d.off.mark::after,.cal .d.no.mark::after,.cal .d[aria-disabled="true"].mark::after{display:none}
+/* A stored value that has fallen out of range: reads as both — outlined, not filled. */
+.cal .d.sel.off,.cal .d.sel.no,.cal .d.sel[aria-disabled="true"]{color:var(--grey);box-shadow:inset 0 0 0 1px var(--line)}
+.cal .d.mark{position:relative}.cal .d.mark::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:999px;background:var(--mint)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey);font-weight:500;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--hair)}
+tbody tr:last-child td{border-bottom:none}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+/* compact table — heavy data */
+.tc{border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+/* One row, always. A toolbar that wraps changes height, and because .tcsel replaces it
+   in the same slot, ticking one checkbox then moves thead by the difference — measured
+   38px on a 12-control bar. Surplus controls collapse into a .tcmore trigger whose count
+   keeps the hidden filters honest; a filter that disappears silently is worse than a
+   second row. Consumers that want wrapping opt in with .tcbar.wrap. */
+.tc .tcbar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--m1);border-radius:12px 11px 0 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--m3) transparent}
+/* While a menu, overflow menu or the date range is open, the bar stops being a scroll box.
+   Otherwise the open panel is clipped, and focusing its search field scrolls the bar to it,
+   pushing every other control out of view. It scrolls again once the panel closes. */
+.tc .tcbar:has(.sel.open,.pop.open,.tcdw:focus-within,.tcdw:hover){overflow:visible}
+.tc .tcbar input{height:30px;padding:0 10px 0 28px;font-size:12px;border-radius:7px;flex:1 1 220px;min-width:160px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2384938E' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E") no-repeat 8px 50%/13px}
+.tc .tcbar .sel{flex:0 0 auto}
+.tc .tcbar.wrap{flex-wrap:wrap}
+.tc .tcbar>.tcmore{flex:none;margin-left:auto;position:sticky;right:0}
+.tc .tcbar::-webkit-scrollbar{height:6px}
+.tc .tcbar::-webkit-scrollbar-thumb{background:var(--m3);border-radius:999px}
+.tc .tcbar::-webkit-scrollbar-track{background:transparent}
+/* the filter bar is the compact step — mark it up as .sel.xs; nothing restated here */
+.tc .tcbar .sel .selq{padding:1px 1px 5px}
+.tc .tcbar .sel .selq input{height:28px;font-size:12px;padding:0 10px 0 30px;border-radius:7px}
+.tc .tcbar .sel .selq svg{left:10px;width:12px;height:12px;margin-top:-2px}
+.calcap{font-size:11.5px;line-height:1.5;color:var(--grey);margin-top:12px}
+.tc .tcsel{display:flex;align-items:center;gap:14px;padding:7px 10px;background:var(--m2);border-bottom:1px solid var(--line);font-size:12px}
+.tc .tcsel b{font-weight:500}
+.tc table{font-size:12px;table-layout:fixed}
+.tc th{background:var(--surf);font-size:9.5px;letter-spacing:0.1em;padding:0 10px;height:32px;line-height:32px;vertical-align:middle;white-space:nowrap}
+.tc th.num,.tc td.num{text-align:right}
+.tc td{padding:0 10px;height:31px;line-height:31px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--hair)}
+.tc tbody tr.on td:not(.pin){background:var(--mf-row-selected)}
+.tc tbody tr:hover td:not(.pin){background:var(--mf-row-hover)}
+.tc tbody tr:last-child td{border-bottom:1px solid var(--hair)}
+.tc .check{width:14px;height:14px;border-radius:5px;vertical-align:-2px}
+.tc .check svg{width:9px;height:9px;stroke-width:3.4}
+/* .xs — the dense badge, on the same 30px-rung logic as .btn.xs and .sel.xs. It used
+   to exist only as .tc .chip2, so a badge outside a table had nothing to reach for and
+   consumers transcribed the values. .chip2 is kept as a table-scoped alias. */
+.badge.xs{font-size:10px;padding:2px 7px;gap:5px}
+.badge.xs .pip{width:5px;height:5px}
+.tc .chip2{display:inline-block;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--m1);color:var(--d3)}
+.tc .eng{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:8.5px;font-weight:600;letter-spacing:0.02em;vertical-align:-6px;cursor:default}
+.tc .eng.gpt{background:var(--ink);color:var(--m2)}
+.tc .eng.gem{background:var(--mint);color:var(--ink)}
+.tc .eng.aio{background:var(--m2);color:var(--d3)}
+.tc .eng.ppx{background:var(--acid);color:var(--ink)}
+.tc .eng.cld{background:var(--d4);color:var(--m3)}
+.tc .eng.cpl{background:var(--m1);color:var(--d3);box-shadow:inset 0 0 0 1px var(--line)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--d3);white-space:nowrap}
+.status .pip{width:6px;height:6px;border-radius:999px;flex:0 0 auto}
+.status.live .pip{background:var(--mint)}
+.status.pause .pip{background:var(--grey)}
+.status.queue .pip{background:var(--acid);box-shadow:inset 0 0 0 1px rgb(var(--mf-ink-rgb) / 0.2)}
+.status.fail .pip{background:var(--mf-clay)}
+.status.pause,.status.fail{color:var(--d3)}
+.tc .up{color:var(--d2);font-variant-numeric:tabular-nums}
+.tc .dn{color:var(--mf-clay);font-variant-numeric:tabular-nums}
+.tc .flat{color:var(--grey)}
+.tc .spark{display:inline-flex;align-items:flex-end;gap:2px;height:14px;vertical-align:-2px}
+.tc .spark i{width:3px;background:var(--m3);border-radius:1px}
+.tc .spark i.hi{background:var(--mint)}
+.tc .tcpager{display:flex;align-items:center;gap:12px;padding:7px 10px;border-top:1px solid var(--line);background:var(--m1);font-size:11.5px;color:var(--d3);border-radius:0 0 11px 11px}
+.tc .tcpager .tcpg{display:flex;align-items:center;gap:4px;margin:0 auto}
+.tc .tcpager .tcrows{display:flex;align-items:center;gap:7px}
+.tc .tcpager .tcpg a{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:var(--d3);text-decoration:none;font-size:11.5px}
+.tc .tcpager .tcpg a:hover{background:var(--surf);color:var(--ink)}
+.tc .tcpager .tcpg a.on{background:var(--ink);color:var(--cream)}
+/* the pager select is the compact step too; it only needs its own placement */
+.tc .tcpager .sel>.menu{top:auto;bottom:calc(100% + 4px);right:0;left:auto}
+/* compact table — date range popover */
+.tcdw{position:relative;flex:0 0 auto}
+.tcdw>input{height:30px;font-size:12px;padding:0 26px 0 28px;border-radius:7px;border:1px solid var(--line);background:var(--surf);width:150px;cursor:pointer}
+.tcdw>input:focus{border-color:var(--mint);outline:none}
+.tcdw>.ci{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--grey);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.tcdw>.cv{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:12px;height:12px;stroke:var(--grey);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.tcdate{position:absolute;top:calc(100% + 6px);right:0;z-index:var(--z-panel);background:var(--surf);border:1px solid var(--line);border-radius:9px;display:none;grid-template-columns:124px 1fr;width:520px;overflow:hidden}
+.tcdw:hover .tcdate,.tcdw:focus-within .tcdate,.tcdate:hover{display:grid}
+.tcdate .pre{border-right:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:1px;background:var(--m1)}
+.tcdate .pre a{display:block;padding:4px 8px;border-radius:7px;font-size:11px;color:var(--d3);text-decoration:none;white-space:nowrap}
+.tcdate .pre a:hover{background:var(--m1);color:var(--ink)}
+.tcdate .pre a.on{background:var(--m1);color:var(--ink);font-weight:500}
+.tcdate .pre hr{border:none;border-top:1px solid var(--hair);margin:4px 2px}
+.tcdate .right{padding:9px 10px 9px}
+.tcdate .inputs{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.tcdate .inputs>div{flex:1 1 0;min-width:0}
+.tcdate .inputs input{height:26px;font-size:11px;padding:0 8px;border-radius:7px;border:1px solid var(--line);width:100%;background-image:none}
+.tcdate .inputs .to{font-size:11px;color:var(--grey)}
+.tcdate .months{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tcdate .cal{width:100%}
+.tcdate .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.tcdate .mhead .m{font-size:11px;font-weight:500}
+.tcdate .mhead>button{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center;cursor:pointer;padding:0}
+.tcdate .mhead>button:hover{border-color:var(--m3)}
+/* The 18px square is the ARROW form, so it is scoped to the header's own children. A month
+   or year picker placed in the header is a button too, and an 18px grid box stacked its
+   label over its chevron. */
+.tcdate .mhead svg{width:10px;height:10px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tcdate .cal{gap:0}
+.tcdate .cal .dow{font-size:8px;padding:1px 0;letter-spacing:0.08em}
+.tcdate .cal .d{font-size:10.5px;border-radius:5px;aspect-ratio:auto;height:22px}
+.tcdate .foot{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:7px;border-top:1px solid var(--hair);font-size:10.5px;color:var(--d3)}
+.tcdate .foot .sp{margin-left:auto;display:flex;gap:6px}
+.tcdate .foot .btn.xs{height:24px;font-size:11px}
+.tcdate .foot .btn.xs.plain{padding:0 10px}
+/* misc data */
+.stat{font-family:var(--font-display);font-size:40px;line-height:1.2}
+.kpi-lbl{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.bar{height:6px;border-radius:3px;background:var(--m1);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--mint)}
+.ring{transform:rotate(-90deg)}
+.card.chart{display:flex;flex-direction:column}
+.ch-t{font-family:var(--font-display);font-size:23px;line-height:1.15;letter-spacing:-0.02em;color:var(--ink)}
+.ch-s{font-size:12.5px;line-height:1.5;color:var(--grey);margin-top:5px;max-width:46ch}
+.ch-c{width:100%;height:auto;margin-top:16px;display:block}
+.ch-c .s1{fill:var(--mf-chart-1)}.ch-c .s2{fill:var(--mf-chart-2)}.ch-c .s3{fill:var(--mf-chart-3)}.ch-c .s4{fill:var(--mf-chart-4)}.ch-c .s5{fill:var(--mf-chart-5)}.ch-c .s6{fill:var(--mf-chart-6)}
+.ch-c .l1{fill:none;stroke:var(--mf-chart-1);stroke-width:2.5}
+.ch-c .l2{fill:none;stroke:var(--mf-chart-3);stroke-width:2.5}
+.ch-c .area{fill:var(--mint);fill-opacity:0.10;stroke:none}
+.ch-c .grid{fill:none;stroke:var(--mf-chart-grid)}
+.ch-c .axis{fill:var(--mf-chart-axis);font-family:var(--font-sans);font-size:10px}
+.ch-c .mark{fill:var(--mint)}
+.ring .track{stroke:var(--mf-chart-track)}.ring .val{stroke:var(--mint)}
+.ch-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--grey)}
+.ch-f>span:first-child{padding-top:4px}
+.ch-m{flex:0 0 auto;width:20px;height:20px;display:grid;place-items:center;background:var(--mint);color:var(--ink)}
+.ch-m svg{width:11px;height:auto;display:block}
+.ringwrap{position:relative;margin:18px 0 20px;display:grid;place-items:center}
+.ringwrap .ring{width:100%;max-width:230px;height:auto;display:block}
+.ringval{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
+.ringval .stat{font-size:56px}
+.ringsub{font-size:12px;color:var(--d3);margin-top:2px}
+.avatars{display:flex}
+.av{width:40px;height:40px;border-radius:999px;background:var(--m2);border:2px solid var(--surf);margin-left:-10px;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--d3)}
+.av:first-child{margin-left:0}
+.av.dark{background:var(--ink);color:var(--m2)}
+/* an avatar's PRIMARY content is an image; initials are the fallback */
+.av{overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+/* institutions get the square: a circular crop eats a wordmark */
+.av.sq{border-radius:var(--radius-sm)}
+.av.sq img{object-fit:contain;padding:3px;background:var(--mf-white)}
+.av.lg{width:56px;height:56px;font-size:16px}
+.av.smx{width:28px;height:28px;font-size:11px;border-width:1.5px}
+.pager{display:flex;gap:6px;align-items:center}
+.pg{min-width:34px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;display:grid;place-items:center;font-size:13px;cursor:pointer}
+.pg.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:var(--m1);font-size:13px;line-height:1.5}
+.note .pipe{width:3px;border-radius:2px;background:var(--mint);flex:none}
+.note.acid .pipe{background:var(--acid)}
+.tip{display:inline-block;background:var(--ink);color:var(--cream);font-size:12px;padding:7px 11px;border-radius:9px}
+/* type only. It used to ship margin-top:12px, so any consumer with a .mini of their
+   own inherited a silent 12px shift; spacing belongs on the container. */
+.micro{font-size:12px;color:var(--d3)}
+.steps{display:flex;align-items:center;gap:10px}
+.step{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--grey)}
+.step .n{width:24px;height:24px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font-size:11.5px}
+.step.done .n{background:var(--ink);color:var(--mint);border-color:var(--ink)}.step.done{color:var(--ink)}
+.step.now .n{background:var(--mint);color:var(--ink);border-color:var(--mint)}.step.now{color:var(--ink);font-weight:500}
+.rail{flex:1;height:1px;background:var(--line)}
+
+/* — practical additions — */
+.req::after{content:" *";color:var(--d2)}
+.help{width:15px;height:15px;border-radius:999px;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:9.5px;color:var(--grey);vertical-align:1px;margin-left:5px}
+.grp{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:var(--surf);overflow:hidden}
+.grp:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px rgb(var(--mf-mint-rgb) / 0.18)}
+.grp input,.grp .sel>.selv{border:0;border-radius:0;box-shadow:none!important}
+.grp .sel{flex:0 0 auto}
+.grp .sel>.selv{height:100%;background:var(--m1);color:var(--d3);padding:0 12px}
+.grp .sel>.menu{border-radius:12px}
+.grp input:focus,.grp .sel>.selv:focus{box-shadow:none}
+.grp .fix{display:grid;place-items:center;padding:0 14px;background:var(--m1);font-size:13px;color:var(--d3);white-space:nowrap}
+.grp select.pre{background-color:var(--m1);width:auto;border-right:1px solid var(--line)}
+.grp button{border:0;background:var(--ink);color:var(--cream);font:inherit;font-size:13px;font-weight:500;padding:0 18px;cursor:pointer}
+.step2{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;width:max-content;background:var(--surf)}
+.step2 button{width:42px;height:44px;border:0;background:var(--surf);font-size:18px;color:var(--ink);cursor:pointer}
+.step2 button:hover{background:var(--m1)}
+.step2 span{width:52px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:44px}
+.otp{display:flex;gap:8px}
+.otp input{width:46px;height:52px;text-align:center;font-size:18px;padding:0;border-radius:9px;border:1px solid var(--line)}
+.otp input:not(:placeholder-shown){border-color:var(--ink)}
+.pw{position:relative}.pw input{padding-right:44px}
+.dt{position:relative}.dt input{padding-right:40px}
+.dt svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--icon);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pw .eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--grey);fill:none;stroke-width:1.8;cursor:pointer}
+.meter{display:flex;gap:4px;margin-top:8px}.meter i{height:4px;flex:1;border-radius:2px;background:var(--m1)}
+.meter i.on{background:var(--mint)}.meter i.on.strong{background:var(--ink)}
+.count{font-size:11.5px;color:var(--d3);text-align:right;margin-top:6px}
+.combo{position:relative}
+.menu{min-width:180px;border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:6px;margin-top:6px}
+.menu .it{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:9px;font-size:13.5px;cursor:pointer}
+.menu .it:hover{background:var(--m1)}.menu .it.on{background:var(--m1);font-weight:500}
+.menu .it small{color:var(--d3);font-size:11.5px}
+.menu .sep{height:1px;background:var(--hair);margin:6px 4px}
+.menu .it.danger{color:var(--d3)}
+/* menu items with a leading icon, and one sublevel opened on click */
+.menu .it .lb{display:flex;align-items:center;gap:10px;min-width:0}
+.menu .it .ic{width:16px;height:16px;flex:0 0 auto;stroke:var(--d3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu .it.on .ic,.menu .sub.open>.it .ic{stroke:var(--d2)}
+.menu .sub>.it .cv{width:14px;height:14px;flex:0 0 auto;stroke:var(--d3);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.menu .sub.open>.it{font-weight:500}
+.menu .sub.open>.it .cv{transform:rotate(180deg)}
+.menu .subm{display:none;margin:2px 0 4px 22px;padding-left:11px;border-left:1px solid var(--hair)}
+.menu .sub.open>.subm{display:block}
+.menu .subm .it{padding:8px 12px;font-size:13px}
+.menu .subm .it .ic{width:14px;height:14px}
+.acc .q:hover{color:var(--d2)}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surf);min-height:48px}
+.tokens input{border:0;flex:1;min-width:80px;padding:2px 0;font-size:14px;background:transparent;color:var(--ink);font-family:inherit}
+.tokens input::placeholder{color:var(--grey)}
+.tokens input:focus{box-shadow:none}
+.tok{display:inline-flex;align-items:center;gap:7px;background:var(--m1);border-radius:7px;padding:5px 9px;font-size:12.5px}
+.tok svg{width:12px;height:12px;stroke:var(--d3);fill:none;stroke-width:2.4;stroke-linecap:round;cursor:pointer}
+.pick{display:block;border:1px solid var(--line);border-radius:12px;padding:15px 16px;cursor:pointer;background:var(--surf)}
+.pick.on{border-color:var(--mint);background:var(--m1)}
+.pick .t{font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px}
+.pick .s{display:block;font-size:12px;color:var(--d3);margin-top:6px;line-height:1.5;padding-left:30px}
+.stars{display:flex;gap:5px}.stars svg{width:20px;height:20px;fill:var(--m2);stroke:none}
+.stars svg.on{fill:var(--mint)}
+.swrow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.swrow:last-child{border-bottom:0}
+.swrow .t{font-size:13.5px;font-weight:500}.swrow .s{font-size:12px;color:var(--d3);margin-top:4px;line-height:1.5}
+.drop{border:1px dashed rgb(var(--mf-ink-rgb) / 0.25);border-radius:12px;background:var(--m1);padding:28px;text-align:center}
+.drop.hot{border-color:var(--mint);background:rgb(var(--mf-mint-rgb) / 0.10)}
+.drop svg{width:26px;height:26px;stroke:var(--d2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Centred explicitly rather than by inline flow: a consuming app whose reset sets
+   `svg{display:block}` (Tailwind preflight does) otherwise gets the glyph at the left edge. */
+.drop>svg{display:block;margin-inline:auto}
+.drop .t{font-size:13.5px;font-weight:500;margin-top:10px}.drop .s{font-size:12px;color:var(--d3);margin-top:5px}
+.frow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.frow:last-child{border-bottom:0}
+.frow .ic{width:36px;height:36px;border-radius:9px;background:var(--m1);display:grid;place-items:center;font-size:9.5px;font-weight:600;letter-spacing:0.06em;color:var(--d3);flex:none}
+.frow .nm{font-size:13px;flex:1;min-width:0}.frow .nm small{display:block;color:var(--d3);font-size:11.5px;margin-top:3px}
+.frow .x{width:15px;height:15px;stroke:var(--grey);fill:none;stroke-width:2;cursor:pointer;flex:none}
+.summary{border:1px solid rgb(var(--mf-mint-700-rgb) / 0.35);background:var(--m1);border-radius:12px;padding:14px 16px}
+.summary b{font-size:13px}.summary ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--d3);line-height:1.7}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
+/* overlays */
+.stagepane{position:relative;height:340px;border-radius:12px;background:var(--m1);overflow:hidden;border:1px solid var(--line)}
+/* Overlays are authored for a PORTAL — position:fixed, so a dialog appended to
+   <body> centres on the viewport instead of on whatever ancestor happens to be
+   positioned. Widths are clamped: a bare percentage tracks the screen, so at
+   1920 a 76% dialog is ~1460px, wider than the table behind it. The demo box
+   below re-scopes them to absolute; nothing else should. */
+.scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:rgb(var(--mf-ink-rgb) / 0.45)}
+.modal{position:fixed;z-index:var(--z-modal);left:50%;top:50%;transform:translate(-50%,-50%);width:min(76%,var(--modal-max,560px));max-height:calc(100dvh - 64px);overflow:auto;background:var(--surf);border-radius:16px;padding:24px}
+.modal.lg{--modal-max:760px}
+.modal.sm{--modal-max:420px}
+/* the footer is part of the contract, so consumers do not inline it */
+.modal .macts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.modal .macts.end{justify-content:flex-end}
+.modal .macts .sp{margin-left:auto}
+/* demo box: re-scope both to the pane so the card can show them in place */
+.stagepane .scrim,.stagepane .modal,.stagepane .drawer{position:absolute}
+.stagepane .modal{width:76%;max-height:none}
+.modal h4{font-family:var(--font-display);font-weight:400;font-size:22px;margin:0 0 8px;letter-spacing:-0.02em;padding-right:34px}
+/* close — same contract as .more: no border, no focus ring, colour carries state */
+.modal .mx{position:absolute;top:16px;right:16px;width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;background:transparent;border-radius:var(--radius-md);color:var(--icon);cursor:pointer;-webkit-appearance:none;appearance:none}
+.modal .mx svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.modal .mx:hover,.modal .mx:focus-visible{background:var(--m1);color:var(--fg)}
+.modal .mx:focus,.modal .mx:active{outline:none;box-shadow:none}
+:is(.mf-dark,html:where([data-theme="dark"])) .modal .mx:hover,:is(.mf-dark,html:where([data-theme="dark"])) .modal .mx:focus-visible{background:rgb(var(--mf-cream-rgb) / 0.07);color:var(--fg)}
+.modal p{margin:0;font-size:13px;color:var(--d3);line-height:1.6}
+.drawer{position:fixed;z-index:var(--z-modal);right:0;top:0;bottom:0;width:min(64%,var(--drawer-max,480px));overflow:auto;background:var(--surf);padding:22px;border-left:1px solid var(--line)}
+.drawer.lg{--drawer-max:640px}
+.stagepane .drawer{width:64%}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dh .t{font-family:var(--font-display);font-size:20px}
+.toast{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:12px;padding:13px 16px;font-size:13px}
+.toast .ok{width:22px;height:22px;border-radius:999px;background:var(--mint);display:grid;place-items:center;flex:none}
+.toast .ok svg{width:12px;height:12px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.toast .act{margin-left:auto;color:var(--mint);font-weight:500;cursor:pointer;font-size:12.5px}
+.toast.light{background:var(--m2);color:var(--ink)}.toast.light .ok{background:var(--ink)}.toast.light .ok svg{stroke:var(--mint)}.toast.light .act{color:var(--d3)}
+/* shells + states */
+.crumbs{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--d3)}
+.crumbs a{color:var(--d3);text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+.crumbs b{color:var(--ink);font-weight:500}.crumbs svg{width:12px;height:12px;stroke:var(--mf-grey-300);fill:none;stroke-width:2}
+.side{background:var(--surf);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden;align-self:start}
+.side .sq{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--hair)}
+.side .sq svg{width:16px;height:16px;stroke:var(--icon);fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.side .sq input{flex:1;min-width:0;border:0;padding:2px 4px;font-size:15px;background:transparent;color:var(--ink)}
+.side .sq input:focus{outline:none}
+.side .grp2{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey);padding:12px 16px 6px}
+.side a,.side button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 16px;font:inherit;font-size:13.5px;text-align:left;color:var(--ink);background:transparent;border:0;text-decoration:none;cursor:pointer}
+.side a>svg,.side button>svg{width:15px;height:15px;stroke:var(--icon);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side a:hover,.side button:hover{color:var(--d2)}
+/* Active is colour + weight at BOTH levels, never a fill. A fill would make the rail
+   unable to take a tinted ground (on a --m1 panel the active row and the panel are the
+   same colour and the state disappears), and .side a:hover is already colour-only, so
+   a filled active state was the only fill in the component. */
+.side a.on,.side button.on{color:var(--d2);font-weight:500}
+.side a.on>svg,.side button.on>svg{stroke:var(--d2)}
+.side a .n,.side button .n{margin-left:auto}
+/* sidebar child level — opened on click, same rail as .menu .subm */
+.side .sub>a .cv,.side .sub>button .cv{width:13px;height:13px;flex:none;margin-left:auto;stroke:var(--grey);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.side .sub>a .n,.side .sub>button .n{margin-left:auto}
+.side .sub>a .n+.cv,.side .sub>button .n+.cv{margin-left:0}
+.side .sub.open>a,.side .sub.open>button{color:var(--d2);font-weight:500}
+.side .sub.open>a .cv,.side .sub.open>button .cv{transform:rotate(180deg)}
+.side .subm{display:none;margin:0 0 4px 31px;padding:2px 0;border-left:1px solid var(--hair)}
+.side .sub.open>.subm{display:block}
+.side .subm a,.side .subm button{padding:7px 16px;font-size:13px}
+.side .subm a>svg,.side .subm button>svg{width:13px;height:13px}
+.side a:focus:not(:focus-visible),.side button:focus:not(:focus-visible){outline:none;border-color:transparent}
+.side .subm a:hover,.side .subm button:hover{color:var(--d2)}
+.side .subm a.on,.side .subm button.on{color:var(--d2);font-weight:500}
+/* Collapsible group — the group label as a disclosure button, chevron first (a group is
+   opened and shut from its label, so the caret sits where the label starts, not at the far
+   edge where a row's own .cv lives). Type stays the kit's eyebrow: this is the same label,
+   now operable. Wrap the group's rows in .sgm and put .shut on .sgrp to close it. */
+.side .sgrp>button.grp2{display:flex;align-items:center;gap:7px;width:100%;padding:12px 16px 6px;font:inherit;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey);background:transparent;border:0;text-align:left;cursor:pointer}
+.side .sgrp>button.grp2>.cv{width:11px;height:11px;flex:none;stroke:var(--mf-grey-300);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-ui)}
+.side .sgrp>button.grp2:hover{color:var(--d3)}
+.side .sgrp>button.grp2:hover>.cv{stroke:var(--icon)}
+.side .sgrp.shut>button.grp2>.cv{transform:rotate(-90deg)}
+.side .sgrp.shut>.sgm{display:none}
+/* A shut group's label keeps its 12px top gap but gives back the 6px that separated it from
+   the rows it no longer shows, so consecutive shut groups read as one list of labels. */
+.side .sgrp.shut>button.grp2{padding-bottom:12px}
+.side .sf{display:flex;align-items:center;gap:14px;padding:9px 16px;border-top:1px solid var(--hair);font-size:11px;color:var(--grey)}
+/* .flush — the rail form. .side is a raised panel: bordered, --radius-xl, sized to its
+   content. A rail is a different object — it fills its column, drops the radius and the
+   box border, and divides itself from the content with one hairline. The footer pins to
+   the bottom, which a content-height panel cannot express. */
+.side.flush{border:0;border-right:1px solid var(--line);border-radius:0;align-self:stretch;display:flex;flex-direction:column;min-height:0;width:var(--rail-w)}
+.side.flush .snav{flex:1;overflow:auto;min-height:0;padding-bottom:8px}
+.side.flush .sf{margin-top:auto}
+:is(.mf-dark,html:where([data-theme="dark"])) .side.flush{border-right-color:var(--line)}
+.acc .item{border-bottom:1px solid var(--hair);padding:0 12px;margin:0 -12px;border-radius:9px}
+.acc .q{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;font-size:13.5px;font-weight:500;cursor:pointer}
+.acc .q svg{width:14px;height:14px;stroke:var(--d2);fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.acc .a{font-size:12.5px;color:var(--d3);line-height:1.65;padding:0 0 16px}
+.empty{text-align:center;padding:26px 18px}
+.empty .ico{width:52px;height:52px;border-radius:12px;background:var(--m1);display:grid;place-items:center;margin:0 auto 14px}
+.empty .ico svg{width:22px;height:22px;stroke:var(--d2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.empty .t{font-family:var(--font-display);font-size:19px;margin-bottom:6px}
+.empty .s{font-size:12.5px;color:var(--d3);line-height:1.6;max-width:280px;margin:0 auto 16px}
+.skel{background:linear-gradient(90deg,var(--m1) 0%,var(--mf-mint-50) 50%,var(--m1) 100%);border-radius:7px;height:12px}
+.skel.tall{height:96px;border-radius:12px}.skel.w60{width:60%}.skel.w40{width:40%}.skel.w80{width:80%}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl .e{position:relative;padding-bottom:18px}
+.tl .e:last-child{padding-bottom:0}
+.tl .e::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:999px;background:var(--surf);border:2px solid var(--m3)}
+.tl .e.now::before{background:var(--mint);border-color:var(--mint)}
+.tl .d{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey)}
+.tl .t{font-size:13.5px;font-weight:500;margin-top:4px}
+.tl .s{font-size:12.5px;color:var(--d3);margin-top:4px;line-height:1.55}
+.bubble{max-width:78%;font-size:13px;line-height:1.55;padding:12px 14px;border-radius:12px;background:var(--m1)}
+.bubble.me{background:var(--ink);color:var(--cream);margin-left:auto}
+.bubble .who{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.bubble.me .who{color:var(--m3)}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--m1);border-radius:12px;padding:11px 14px;font-size:13px;margin-bottom:14px}
+.tbar .sel{font-weight:500}
+.link{color:var(--d2);font-size:12.5px;font-weight:500;cursor:pointer;text-decoration:none}
+/* Hover changes COLOUR only — no underline anywhere on hover (operator, 13 September 2026).
+   A link that is underlined at rest keeps its underline: that is `.link.ul` below. */
+.link:hover{color:var(--ink)}
+/* `.link.ul` — the small secondary action that reads as a link at rest: bold, 12px,
+   underlined, and usable on a <button> (a template download beside an upload area). */
+button.link{background:none;border:0;padding:0;font-family:inherit;line-height:1.4}
+.link.ul{font-size:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.link.ul:hover{color:var(--d2)}
+.link:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:3px}
+
+a{color:var(--d2);text-decoration:none}a:hover{color:var(--ink)}
+
+/* ---- Dropdown sizes ----
+   Two steps, because there are two densities in the product: a form control and a
+   dense control (filter bar, toolbar, table footer). A middle step earned nothing
+   and only gave a context something extra to disagree with.
+   default 48px trigger · .sel.xs 30px
+   The PANEL scales with the trigger — a compact trigger with a default-size menu
+   is the bug this replaces. Size lives on the component, never on the context:
+   context rules pick a step, they never restate one. */
+.sel.xs>.selv{height:30px;padding:0 10px;font-size:12px;border-radius:7px;gap:7px}
+.sel.xs>.selv .cv{width:13px;height:13px}
+.menu.xs,.sel.xs>.menu{border-radius:7px;padding:3px;margin-top:4px}
+.menu.xs .it,.sel.xs .it{padding:5px 8px;font-size:12px;border-radius:5px;gap:7px}
+.menu.xs .it small,.sel.xs .it small{font-size:10.5px}
+.menu.xs .it .ck,.sel.xs .it .ck{width:12px;height:12px}
+.menu.xs .it .ic,.sel.xs .it .ic{width:13px;height:13px}
+.menu.xs .sep,.sel.xs .sep{margin:3px 2px}
+.menu.xs .subm,.sel.xs .subm{margin-left:16px;padding-left:8px}
+.menu.xs .subm .it,.sel.xs .subm .it{padding:5px 8px;font-size:11.5px}
+.sel.xs .selq input{height:28px;font-size:12px;padding-left:30px}
+.sel.xs .selq svg{left:10px;width:13px;height:13px}
+.pop.xs>.menu{border-radius:7px;padding:3px}
+.tfoot{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--d3)}
+.tfoot .tfc b{color:var(--ink);font-weight:500}
+.tfoot .tfc{white-space:nowrap}
+.tfoot .tfr{display:flex;align-items:center;gap:10px}
+.tfoot .tfc{order:1}
+.tfoot .pager{order:2;margin:0 auto}
+.tfoot .tfr{order:3}
+.tfoot .tfl{white-space:nowrap}
+.tfoot .pager .pg svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tfoot .pgx{color:var(--grey);padding:0 2px}
+
+/* ---- hover states ---- */
+a,button,input,select,textarea,label,summary,
+.btn,.chip,.seg,.pg,.pgx,.nav button,.grp button,.step2 button,.pick,.av,.check,.radio,.switch,.switch::after,.tab,.it,.d,.cr,.side a,.crumbs a,.link,.acc .q,.acc .item,.tl .e,.tok svg,.stars svg,.banner .bx,.tree .node>.nd,.tree .node>.nd>.tw,.menu .sub>.it .cv,.side .sub>a .cv,.side .sub>button .cv,.tc .rz::after,.tc th .pn,.mrq img,.mrq .lg,.cho .region,.tc tbody tr td,.tcdate .pre a,.tcpg a,.sel>.selv,.card,.tokens,.drop,.vsum a,.cmd .cr
+{transition:background-color var(--t-ui),color var(--t-ui),border-color var(--t-ui),box-shadow var(--t-ui),opacity var(--t-ui),fill var(--t-ui),stroke var(--t-ui),filter var(--t-ui),transform var(--t-ui),left var(--t-ui)}
+.btn:not(:disabled):not(.out):hover{background-image:linear-gradient(rgb(var(--mf-cream-rgb) / 0.08),rgb(var(--mf-cream-rgb) / 0.08))}
+.btn.out:not(:disabled):hover,.btn.out.is-hover,.btn.ghost:not(:disabled):hover,.btn.ghost.is-hover{background:rgb(var(--mf-mint-300-rgb) / 0.16)}
+/* .surf keeps a body on every state — the wash is mixed into cream, not laid over it */
+.btn.out.surf:not(:disabled):hover,.btn.out.surf.is-hover{background:color-mix(in srgb,var(--mf-mint-300) 7%,var(--mf-cream))}
+.btn.out.surf:not(:disabled):active,.btn.out.surf.is-active{background:color-mix(in srgb,var(--mf-mint-300) 14%,var(--mf-cream))}
+.btn.out.surf:disabled{background:var(--m2)}
+.btn:not(:disabled):not(.out):not(.ghost):not(.ink).is-hover{background-image:linear-gradient(rgb(var(--mf-cream-rgb) / 0.08),rgb(var(--mf-cream-rgb) / 0.08))}
+.btn:not(:disabled):active,.btn:not(:disabled).is-active{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.12),rgb(var(--mf-ink-rgb) / 0.12))}
+/* Hover/active washes ride on background-image, leaving box-shadow free for the focus
+   ring so it stays visible in every variant, including while the button is pressed. */
+.btn.is-focus,.btn:focus-visible,.btn:focus{outline:none;box-shadow:0 0 0 3px rgb(var(--mf-mint-rgb) / 0.30)}
+.btn.ink:not(:disabled):hover,.btn.ink.is-hover{background-image:linear-gradient(rgb(var(--mf-mint-300-rgb) / 0.18),rgb(var(--mf-mint-300-rgb) / 0.18))}
+.btn.ink:not(:disabled):active,.btn.ink.is-active{background-image:linear-gradient(rgb(var(--mf-mint-300-rgb) / 0.30),rgb(var(--mf-mint-300-rgb) / 0.30))}
+.chip:hover,.pg:not(.on):hover,.nav button:hover,.av:hover,.pick:hover{background-image:linear-gradient(rgb(var(--mf-mint-rgb) / 0.05),rgb(var(--mf-mint-rgb) / 0.05))}
+.pick:not(.on):hover,.pg:not(.on):hover,.nav button:hover{border-color:var(--m3)}
+.pick.on:hover{border-color:var(--mint)}
+:is(.mf-dark,html:where([data-theme="dark"])) .pick.on,:is(.mf-dark,html:where([data-theme="dark"])) .pick.on:hover{border-color:var(--mint)}
+.seg:not(.on):hover{background:rgb(var(--mf-mint-rgb) / 0.06)}
+.seg.on:hover,.grp button:hover{background-image:linear-gradient(rgb(var(--mf-cream-rgb) / 0.08),rgb(var(--mf-cream-rgb) / 0.08))}
+.choice:hover .check:not(.on),.choice:hover .radio:not(.on){border-color:var(--m3)}
+.choice:hover .check.on,.choice:hover .radio.on,.switch:hover{background-image:linear-gradient(rgb(var(--mf-mint-rgb) / 0.08),rgb(var(--mf-mint-rgb) / 0.08))}
+.acc .item:hover{background:var(--hair)}
+.tl .e:hover{color:var(--d2)}
+.toast .act:hover{color:var(--cream)}
+.toast.light .act:hover{color:var(--ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn:not(:disabled):not(.out):not(.ghost):not(.ink).is-hover,:is(.mf-dark,html:where([data-theme="dark"])) .btn:not(:disabled):not(.out):hover,:is(.mf-dark,html:where([data-theme="dark"])) .seg.on:hover,:is(.mf-dark,html:where([data-theme="dark"])) .grp button:hover{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.07),rgb(var(--mf-ink-rgb) / 0.07))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:not(.surf):not(:disabled):hover,:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:not(.surf).is-hover,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:not(:disabled):hover,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost.is-hover{background:rgb(var(--mf-mint-rgb) / 0.06)}
+:is(.mf-dark,html:where([data-theme="dark"])) .chip.dark:hover,:is(.mf-dark,html:where([data-theme="dark"])) .av.dark:hover{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.06),rgb(var(--mf-ink-rgb) / 0.06))}
+
+/* ---- dark theme ---- */
+/* On a dark surface the Clean Mint ramp mirrors: tints become fills,
+   mid-ramp greens become text. --ink/--cream follow --fg/--bg automatically. */
+:is(.mf-dark,html:where([data-theme="dark"])){color-scheme:dark;--ink:var(--fg);--cream:var(--bg);--line:var(--border);--hair:var(--border-soft);--grey:var(--fg-muted);--surf:var(--mf-dark-surface);--knob:var(--mf-cream);--m1:var(--mf-mint-800);--m2:var(--mf-mint-700);--m3:var(--mf-mint-600);--d2:var(--mf-mint-200);--d3:var(--mf-mint-100);--d4:var(--mf-mint-50)}
+:is(.mf-dark,html:where([data-theme="dark"])) .err{color:var(--mf-mint-100)}
+:is(.mf-dark,html:where([data-theme="dark"])) input::placeholder,:is(.mf-dark,html:where([data-theme="dark"])) textarea::placeholder{color:var(--mf-dark-grey-3)}
+:is(.mf-dark,html:where([data-theme="dark"])) select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23FFFAF6' stroke-width='2' stroke-linecap='round'><path d='M4 6l4 4 4-4'/></svg>")}
+:is(.mf-dark,html:where([data-theme="dark"])) .chip.out{border-color:rgb(var(--mf-cream-rgb) / 0.28)}
+/* solid fills on dark are light, so their type goes ink — but the tinted semantic
+   variants keep their own banner text colour, or they vanish into the ground */
+:is(.mf-dark,html:where([data-theme="dark"])) .btn:not(.out):not(.ghost):not(.ink):not(.ink):not(.warning):not(.danger){color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:not(:disabled){color:var(--mf-mint)}:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:not(:disabled) .tile svg{stroke:var(--mf-mint)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn:not(:disabled):active,:is(.mf-dark,html:where([data-theme="dark"])) .btn:not(:disabled).is-active{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.18),rgb(var(--mf-ink-rgb) / 0.18))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:not(:disabled):hover,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink.is-hover{background-image:linear-gradient(rgb(var(--mf-mint-rgb) / 0.05),rgb(var(--mf-mint-rgb) / 0.05))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:not(:disabled):active,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink.is-active{background-image:linear-gradient(rgb(var(--mf-mint-rgb) / 0.09),rgb(var(--mf-mint-rgb) / 0.09))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn:not(:disabled) .tile{background:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn:not(:disabled) .tile svg{stroke:var(--pri)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:not(:disabled){color:var(--mf-mint)}:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:not(:disabled) .tile{background:var(--mf-mint)}:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:not(:disabled) .tile svg{stroke:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.io .tile,:is(.mf-dark,html:where([data-theme="dark"])) .btn.io.out .tile{background:transparent}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.io .tile svg{stroke:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.io.out .tile svg,:is(.mf-dark,html:where([data-theme="dark"])) .btn.io.ghost .tile svg{stroke:var(--mf-mint)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.io:not(:disabled):hover{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.12),rgb(var(--mf-ink-rgb) / 0.12))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:not(.surf):not(:disabled){color:var(--mf-mint);border-color:var(--mf-mint)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:not(.surf):not(:disabled) .tile{background:var(--mf-mint)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:not(.surf):not(:disabled) .tile svg{stroke:var(--mf-ink)}
+/* .surf does NOT invert: it is a cream chip standing on a tinted ground, so it is the
+   same object in both themes. --cream is an alias for --bg and flips under .mf-dark, so
+   these pin the literal --mf-cream. Border and plate go Dark Mint; the icon stays cream. */
+/* Semantic .surf — same job as .btn.out.surf, one theme over. On light, danger already
+   inverts to a fill because a 10% clay wash is too weak a ground for an action. In dark
+   the wash is the DEFAULT, and on a mid-tone ground (--m2 inside .tc .tcsel is mint-700)
+   it all but vanishes — the irreversible action becomes the faintest control on the bar.
+   .surf gives it the fill for the same reason light already has one. Ink on clay-200 is
+   9.1:1; on Acid Green 12.6:1. Light needs no rule. */
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf{background:var(--mf-clay-200);color:var(--mf-ink);border-color:transparent}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf .tile{background:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf .tile svg{stroke:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning.surf{background:var(--mf-acid);color:var(--mf-ink);border-color:transparent}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning.surf .tile{background:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning.surf .tile svg{stroke:var(--mf-acid)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf{background:var(--mf-cream);border-color:var(--mf-ink);color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf .tile{background:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf .tile svg{stroke:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf:not(:disabled):hover,:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf.is-hover{background:color-mix(in srgb,var(--mf-mint) 7%,var(--mf-cream))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf:not(:disabled):active,:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf.is-active{background:color-mix(in srgb,var(--mf-mint) 14%,var(--mf-cream))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.surf:disabled{background:var(--mf-cream);opacity:.45}
+:is(.mf-dark,html:where([data-theme="dark"])) .check.on svg{stroke:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .step.done .n{color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .badge.acid,:is(.mf-dark,html:where([data-theme="dark"])) .tc .eng.ppx,:is(.mf-dark,html:where([data-theme="dark"])) .tc .eng.gem,:is(.mf-dark,html:where([data-theme="dark"])) .step.now .n{color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out.io:not(.surf) .nb,:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost.io .nb{background:var(--mf-mint);color:var(--mf-ink);box-shadow:0 0 0 2px var(--bg)}
+:is(.mf-dark,html:where([data-theme="dark"])) .cal .d.range.mute{color:var(--mf-dark-grey-2)}
+:is(.mf-dark,html:where([data-theme="dark"])) .cal .d.mute{color:var(--mf-dark-grey-3)}
+:is(.mf-dark,html:where([data-theme="dark"])) .cal .d.off,:is(.mf-dark,html:where([data-theme="dark"])) .cal .d[aria-disabled="true"]{color:var(--mf-dark-grey-4)}
+:is(.mf-dark,html:where([data-theme="dark"])) .cal .d.no{color:var(--mf-dark-grey-3)}
+:is(.mf-dark,html:where([data-theme="dark"])) .crumbs svg{stroke:var(--mf-dark-grey-4)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tc .status.fail .pip{background:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tc .dn{color:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .skel{background:linear-gradient(90deg,var(--m1) 0%,var(--mf-dark-shimmer) 50%,var(--m1) 100%)}
+:is(.mf-dark,html:where([data-theme="dark"])) .ch-m{color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tc .tcbar input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393A29E' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E")}
+/* theme switch */
+
+/* ---- spinner + busy state ---- */
+@keyframes mf-spin{to{transform:rotate(360deg)}}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--m2);border-top-color:var(--mint);border-radius:var(--radius-pill);animation:mf-spin 700ms linear infinite;flex:none}
+.spin.lg{width:28px;height:28px;border-width:3px}
+.spin.on-dark{border-color:rgb(var(--mf-cream-rgb) / 0.25);border-top-color:var(--mint)}
+.btn[aria-busy="true"]{pointer-events:none;opacity:0.75}
+/* busy: the spinner takes the icon's slot, so the label does not shift — the
+   tile keeps its box but drops its plate, exactly like an icon-only button. */
+.btn[aria-busy="true"] .tile{background:transparent;box-shadow:none}
+.btn[aria-busy="true"] .tile .spin{width:20px;height:20px}
+.btn.sm[aria-busy="true"] .tile .spin{width:18px;height:18px}
+.btn.xs[aria-busy="true"] .tile .spin{width:13px;height:13px;border-width:1.5px}
+.btn.xxs[aria-busy="true"] .tile .spin{width:11px;height:11px;border-width:1.5px}
+.btn.ink[aria-busy="true"] .tile .spin,.btn.out[aria-busy="true"] .tile .spin{border-color:rgb(var(--mf-cream-rgb) / 0.25);border-top-color:var(--mf-white)}
+.btn.out[aria-busy="true"] .tile .spin,.btn.ghost[aria-busy="true"] .tile .spin{border-color:rgb(var(--mf-mint-300-rgb) / 0.25);border-top-color:var(--mf-mint-600)}
+.loadrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--d3)}
+
+/* ---- banner / alert bar ---- */
+.banner{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--m1);font-size:13px;line-height:1.5}
+.banner .bi{width:20px;height:20px;flex:none;display:grid;place-items:center;margin-top:1px}
+.banner .bi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* .bk — the severity kind, above the headline. A banner's colour and icon both encode
+   severity, and both fail for someone who cannot use them: colour alone is not an
+   accessible signal, and the icon is decorative to a screen reader. The word is the
+   only unambiguous carrier, so it is part of the component rather than a copy choice.
+   It inherits the banner's own text colour at FULL opacity. It carried opacity:.72 at
+   first, which measured 2.79-3.02:1 — below AA at this size, so the word backing up the
+   colour was less legible than the colour. Hierarchy comes from size, tracking and
+   weight instead; never from opacity on text this small. Shared with .vsum, whose
+   entire purpose is validation. */
+.banner .bk,.vsum .bk{display:block;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;margin-bottom:3px}
+.banner .bt{display:block;font-weight:500;margin-bottom:3px}
+.banner .bx{margin-left:auto;flex:none;background:none;border:0;padding:4px;cursor:pointer;color:inherit;opacity:0.6;font:inherit}
+.banner .bx:hover{opacity:1}
+.banner .bx svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.banner.info{background:var(--mf-info-bg);border-color:transparent;color:var(--mf-info)}
+.banner.success{background:var(--mf-success-bg);border-color:transparent;color:var(--mf-success)}
+.banner.warning{background:var(--mf-warning-bg);border-color:transparent;color:var(--mf-warning)}
+.banner.danger{background:var(--mf-danger-bg);border-color:transparent;color:var(--mf-clay)}
+.banner .bt,.banner a{color:inherit}
+/* ---- semantic buttons — the banner palette, as an action ----
+   Solid for the one committing action (confirm a delete, retry a failed job).
+   .soft is the banner itself as a button: same tint and text colour, for a
+   secondary action sitting inside or beside the banner it belongs to. */
+/* ---- semantic buttons ----
+   Two, each carrying the ground and text colour of its own validation banner —
+   .banner.warning and .banner.danger — so a button placed in or beside a banner
+   belongs to it. No plate on the icon: the banners have none either.
+   No info or success button: --mf-info and --mf-success are mint-family greens,
+   so either would be indistinguishable from the default Clean Mint action, and a
+   confirmation IS the primary button. */
+/* Acid Green is a strong ground, so warning takes Dark Mint type on it (13.4:1)
+   rather than the darkened olive the banner needs for its own smaller text. */
+.btn.warning{background:var(--mf-warning-bg);color:var(--mf-ink)}
+.btn.warning .tile{background:var(--mf-ink)}
+.btn.warning .tile svg{stroke:var(--mf-acid)}
+/* on dark the ground is a 16% wash of the same hue, so the type goes back to acid */
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning{color:var(--mf-warning)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning .tile{background:var(--mf-warning)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning .tile svg{stroke:var(--mf-ink)}
+/* danger inverts on light: the 10% clay wash is too weak a ground for an action,
+   so the fill carries the state and the type goes cream (5.8:1). */
+.btn.danger{background:var(--mf-clay);color:var(--mf-cream)}
+.btn.danger .tile{background:var(--mf-ink)}
+.btn.danger .tile svg{stroke:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger{background:var(--mf-danger-bg);color:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger .tile{background:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger .tile svg{stroke:var(--mf-ink)}
+/* both are tints, so the light wash the solid buttons use disappears */
+.btn.warning:not(:disabled):hover,.btn.warning.is-hover,
+.btn.danger:not(:disabled):hover,.btn.danger.is-hover{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.055),rgb(var(--mf-ink-rgb) / 0.055))}
+.btn.warning:not(:disabled):active,.btn.warning.is-active,
+.btn.danger:not(:disabled):active,.btn.danger.is-active{background-image:linear-gradient(rgb(var(--mf-ink-rgb) / 0.11),rgb(var(--mf-ink-rgb) / 0.11))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning:not(:disabled):hover,:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger:not(:disabled):hover{background-image:linear-gradient(rgb(var(--mf-cream-rgb) / 0.07),rgb(var(--mf-cream-rgb) / 0.07))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.warning:not(:disabled):active,:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger:not(:disabled):active{background-image:linear-gradient(rgb(var(--mf-cream-rgb) / 0.13),rgb(var(--mf-cream-rgb) / 0.13))}
+
+/* ---- form-level validation summary ---- */
+.vsum{border:1px solid var(--mf-clay);border-radius:var(--radius-lg);padding:14px 16px;font-size:13px;color:var(--mf-clay);background:var(--mf-danger-bg)}
+.vsum .vt{font-weight:500;margin-bottom:8px}
+.vsum .bk+.vt{margin-top:0}
+.vsum ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;line-height:1.5}
+.vsum a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- command palette ---- */
+.cmd{border:1px solid var(--line);border-radius:var(--radius-xl);background:var(--surf);overflow:hidden;max-width:560px}
+.cmd .cq{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--hair)}
+.cmd .cq svg{width:16px;height:16px;stroke:var(--grey);fill:none;stroke-width:2;stroke-linecap:round}
+.cmd .cq input{flex:1;min-width:0;border:0;padding:2px 4px;font-size:15px;background:transparent;color:var(--ink)}
+.cmd .cq input:focus{outline:none}
+.cmd .cg{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey);padding:12px 16px 6px}
+.cmd .cr{display:flex;align-items:center;gap:11px;padding:9px 16px;font-size:13.5px;cursor:pointer}
+.cmd .cr svg{width:15px;height:15px;stroke:var(--d2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cmd .cr:hover,.cmd .cr.on{background:var(--m1)}
+.cmd .cr .kb{margin-left:auto}
+.cmd .cf{display:flex;align-items:center;gap:14px;padding:9px 16px;border-top:1px solid var(--hair);font-size:11px;color:var(--grey)}
+.kb{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-mono);font-size:10.5px;color:var(--d3);background:var(--m1);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+
+/* ---- table: sort, indeterminate, sticky, zebra ---- */
+th.sort{cursor:pointer;user-select:none}
+th.sort .sar{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;margin-left:5px;vertical-align:middle;position:relative;top:-1px}
+th.sort .sar i{width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;opacity:0.28}
+th.sort .sar i:first-child{border-bottom:4px solid currentColor}
+th.sort .sar i:last-child{border-top:4px solid currentColor}
+th.sort:hover .sar i{opacity:0.5}
+th[aria-sort="ascending"] .sar i:first-child,th[aria-sort="descending"] .sar i:last-child{opacity:1}
+th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--ink)}
+.check.mixed{background:var(--ink);border-color:var(--ink)}
+.check.mixed svg{display:none}
+.check.mixed::after{content:"";width:9px;height:2px;border-radius:1px;background:var(--mint)}
+.tc .tcscroll{overflow-x:auto;overflow-y:visible}
+.tc.pinned .tcscroll thead th{position:sticky;top:0}
+.tc thead.floating th{border-bottom:1px solid var(--line)}
+.tc .tcscroll table{min-width:1180px}
+
+.tc.zebra tbody tr:nth-child(even) td:not(.pin){background:var(--mf-row-zebra)}
+.tc.zebra tbody tr.on td:not(.pin){background:var(--mf-row-selected)}
+.tc.zebra tbody tr:hover td:not(.pin){background:var(--mf-row-hover)}
+
+/* ---- responsive ---- */
+@media (max-width:1200px){
+  .c4{grid-template-columns:repeat(2,1fr)}
+  .c3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .c2,.c3,.c4{grid-template-columns:1fr}
+  .side{border-radius:0;margin:0 -12px}
+  .tbar{flex-direction:column;align-items:stretch}
+  .tbar .row{justify-content:flex-start}
+  .tc{overflow-x:auto}
+  .tc table{min-width:760px}
+  .tcbar{flex-wrap:wrap}
+  .tcdate{grid-template-columns:1fr;width:min(92vw,340px)}
+  .tcdate .cals{grid-template-columns:1fr}
+  .modal{width:92%}
+  .drawer{width:88%}
+  .tfoot{gap:12px}
+  .tfoot .tfr{margin-left:0}
+}
+@media (max-width:640px){
+  .tabs{overflow-x:auto;white-space:nowrap}
+  .steps{flex-wrap:wrap;gap:8px}
+  .banner{flex-wrap:wrap}
+  .cmd{max-width:none}
+}
+
+/* ---- data table: column resize + column pin ---- */
+/* z-index ladder — body cell 0 · pinned body cell 2 · header cell 3 · pinned header cell 4 */
+.tc{position:relative}
+.tc th,.tc td{position:relative;z-index:0}
+.tc.freeze thead th{position:sticky;top:0;z-index:3}
+.tc th .thl{display:inline-flex;align-items:center;gap:5px;max-width:100%}
+.tc th.num .thl{justify-content:flex-end}
+
+/* resize strip — sits over the column boundary, above the th's own click target */
+.tc .rz{position:absolute;top:0;right:-3px;width:6px;height:100%;z-index:5;cursor:col-resize;touch-action:none;background:none;border:0;padding:0;-webkit-appearance:none;appearance:none}
+.tc .rz::after{content:"";position:absolute;top:4px;bottom:4px;left:2px;width:2px;border-radius:1px;background:var(--mint);opacity:0}
+.tc .rz:hover::after,.tc .rz:focus-visible::after,.tc .rz:focus::after,.tc .rz.dragging::after{opacity:1}
+.tc .rz:focus-visible,.tc .rz:focus{outline:none}
+.tc .rz:focus-visible::after,.tc .rz:focus::after{top:0;bottom:0}
+.tc .rz.dragging::after{top:0;bottom:0}
+.tc .rz[aria-disabled="true"]{cursor:default;pointer-events:none}
+.tc .rz[aria-disabled="true"]::after{display:none}
+.tc.resizing{cursor:col-resize;user-select:none}
+/* full-height guide down the body while dragging */
+.tc .rzguide{position:absolute;width:1px;background:var(--mint);z-index:6;pointer-events:none;display:none}
+.tc.resizing .rzguide{display:block}
+
+/* pin affordance */
+.tc th .pn{flex:0 0 auto;display:inline-grid;place-items:center;width:16px;height:16px;border:0;border-radius:5px;background:none;color:var(--grey);cursor:pointer;opacity:0}
+.tc th:hover .pn,.tc th .pn:focus-visible,.tc th .pn:focus,.tc th .pn[aria-pressed="true"]{opacity:1}
+.tc th .pn[aria-pressed="true"]{color:var(--mint)}
+.tc th .pn:hover{color:var(--ink)}
+.tc th .pn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* pinned columns — sticky, opaque, still wearing their row's state */
+.tc .pin{position:sticky;z-index:2}
+.tc.freeze thead th.pin,.tc.freeze thead th.pin1,.tc.freeze thead th.pin2{position:sticky;top:0}
+.tc.freeze thead th.pin,.tc thead th.pin{z-index:4}
+.tc .pin1{left:0}
+.tc .pin2{left:var(--tc-pin2,30px)}
+.tc th.pin{background-color:var(--surf)}
+/* pinned cells repaint the row state over an opaque base, rather than letting the row show through */
+.tc tbody tr td.pin,.tc.zebra tbody tr td.pin{background-color:var(--surf);background-image:none}
+.tc.zebra tbody tr:nth-child(even) td.pin{background-color:var(--surf);background-image:linear-gradient(var(--mf-row-zebra),var(--mf-row-zebra))}
+.tc tbody tr.on td.pin,.tc.zebra tbody tr.on td.pin{background-color:var(--surf);background-image:linear-gradient(var(--mf-row-selected),var(--mf-row-selected))}
+.tc tbody tr:hover td.pin,.tc.zebra tbody tr:hover td.pin{background-color:var(--surf);background-image:linear-gradient(var(--mf-row-hover),var(--mf-row-hover))}
+/* seam — a border, only once the body is scrolled sideways */
+.tc .pin.pin-edge{border-right:1px solid transparent}
+.tc.scrolled .pin.pin-edge{border-right-color:var(--line)}
+
+
+/* ============================================================
+   PAGE SHELL — the container every page sits in (§7)
+   .shell is the PAGE container: max-width + gutter. .grid is a CARD grid that
+   lives INSIDE a shell and never sets page width itself. Nest, don't substitute.
+   ============================================================ */
+.shell{width:100%;max-width:var(--shell-max);margin-inline:auto;padding-inline:var(--shell-gutter)}
+.shell.wide{max-width:var(--shell-max-wide)}
+.shell.text{max-width:var(--shell-max-text)}
+.shell.flush{padding-inline:0}
+.shell-sec{padding-block:56px}
+.shell-sec.tight{padding-block:32px}
+.shell-sec+.shell-sec{padding-top:0}
+@media (min-width:1441px){.shell{padding-inline:var(--shell-gutter)}}
+@media (max-width:900px){.shell{padding-inline:var(--shell-gutter-sm)}.shell-sec{padding-block:40px}}
+
+/* ============================================================
+   DATA VISUALISATION (§5)
+   The kit owns colour, mark, label, empty state and dark rule. Geometry —
+   projection, tiling, packing, arc maths — belongs to the renderer; the kit
+   deliberately does not encode it.
+   ============================================================ */
+/* shared shell for any viz block */
+.viz{position:relative;width:100%}
+.viz svg{display:block;width:100%;height:auto}
+.viz .vlbl{font-family:var(--font-sans);font-size:var(--fs-3xs);letter-spacing:0.06em;text-transform:uppercase;fill:var(--mf-chart-axis)}
+.viz .vval{font-family:var(--font-sans);font-size:11.5px;font-weight:500;fill:var(--fg)}
+.viz .vempty{display:grid;place-items:center;min-height:180px;border:1px dashed var(--line);border-radius:var(--radius-lg);background:var(--m1);font-size:12.5px;color:var(--grey);text-align:center;padding:20px}
+
+/* choropleth — a SEQUENTIAL ramp, never the categorical series colours */
+.cho .region{fill:var(--mf-seq-none);stroke:var(--mf-seq-stroke);stroke-width:1}
+.cho .region.s1{fill:var(--mf-seq-1)}.cho .region.s2{fill:var(--mf-seq-2)}.cho .region.s3{fill:var(--mf-seq-3)}
+.cho .region.s4{fill:var(--mf-seq-4)}.cho .region.s5{fill:var(--mf-seq-5)}.cho .region.s6{fill:var(--mf-seq-6)}
+.cho .region.nd{fill:var(--mf-seq-none)}
+.cho .region:hover{stroke:var(--fg);stroke-width:1.5}
+.cho .region.on{stroke:var(--fg);stroke-width:2}
+/* labels invert from step 5 up — cream on step 4 (Clean Mint) is only 2.4:1 */
+.cho .rlbl{font-family:var(--font-sans);font-size:10px;font-weight:500;fill:var(--mf-seq-on-light);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cho .rlbl.inv{fill:var(--mf-seq-on-dark)}
+/* .nd — the label on a region that has no data, so it reads as absent rather than low. */
+.cho .rlbl.nd{fill:var(--grey)}
+/* A TILE map draws each state as an equal square rect.region, so small states read; the
+   same .rlbl sits on the tile. */
+.viz.cho>svg{max-height:272px}
+.cho .region{outline:none}
+.cho .region:focus-visible{stroke:var(--fg);stroke-width:2}
+/* legend — steps plus an explicit no-data swatch, which is the part people forget */
+.vleg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--grey)}
+.vleg .steps2{display:flex}
+.vleg .steps2 i{width:26px;height:10px}
+.vleg .steps2 i:first-child{border-radius:3px 0 0 3px}.vleg .steps2 i:last-child{border-radius:0 3px 3px 0}
+.vleg .nd{display:inline-flex;align-items:center;gap:6px}
+.vleg .nd i{width:10px;height:10px;border-radius:3px;background:var(--mf-seq-none)}
+
+/* heat strip — the same ramp, one dimension */
+.heat{display:flex;gap:2px}
+.heat i{flex:1;height:22px;border-radius:2px;background:var(--mf-seq-none)}
+.heat i.s1{background:var(--mf-seq-1)}.heat i.s2{background:var(--mf-seq-2)}.heat i.s3{background:var(--mf-seq-3)}
+.heat i.s4{background:var(--mf-seq-4)}.heat i.s5{background:var(--mf-seq-5)}.heat i.s6{background:var(--mf-seq-6)}
+
+/* treemap — CSS owns the tile skin; the renderer owns the tiling */
+.tmap{position:relative;width:100%;border-radius:var(--radius-lg);overflow:hidden;background:var(--m1)}
+.tmap .tile2{position:absolute;overflow:hidden;padding:9px 11px;border:1px solid var(--surf);background:var(--mf-chart-4);color:var(--mf-ink)}
+.tmap .tile2 .t{font-size:12.5px;font-weight:500;line-height:1.25}
+.tmap .tile2 .v{font-size:11px;opacity:0.72;margin-top:2px}
+.tmap .tile2.c1{background:var(--mf-chart-1);color:var(--mf-cream)}
+.tmap .tile2.c2{background:var(--mf-chart-2);color:var(--mf-cream)}
+.tmap .tile2.c3{background:var(--mf-chart-3);color:var(--mf-cream)}
+.tmap .tile2.c4{background:var(--mf-chart-4)}
+.tmap .tile2.c5{background:var(--mf-chart-5)}
+.tmap .tile2.c6{background:var(--mf-chart-6)}
+.tmap .tile2.sm .v{display:none}
+.tmap .tile2:hover{filter:brightness(1.06)}
+
+/* bubble pack */
+.pack .bub{fill:var(--mf-chart-4);stroke:var(--surf);stroke-width:1.5}
+.pack .bub.c1{fill:var(--mf-chart-1)}.pack .bub.c2{fill:var(--mf-chart-2)}.pack .bub.c3{fill:var(--mf-chart-3)}
+.pack .bub.c5{fill:var(--mf-chart-5)}.pack .bub.c6{fill:var(--mf-chart-6)}
+.pack .bub:hover{stroke:var(--fg)}
+.pack .blbl{font-size:10.5px;font-weight:500;fill:var(--mf-ink);pointer-events:none;text-anchor:middle}
+.pack .blbl.inv{fill:var(--mf-cream)}
+
+/* donut — the ring's sibling for parts of a whole */
+.donut{transform:rotate(-90deg)}
+.donut .track{stroke:var(--mf-chart-track);fill:none}
+.donut .seg2{fill:none;stroke:var(--mf-chart-4);stroke-linecap:butt}
+.donut .seg2.c1{stroke:var(--mf-chart-1)}.donut .seg2.c2{stroke:var(--mf-chart-2)}.donut .seg2.c3{stroke:var(--mf-chart-3)}
+.donut .seg2.c5{stroke:var(--mf-chart-5)}.donut .seg2.c6{stroke:var(--mf-chart-6)}
+.donutwrap{position:relative;display:grid;place-items:center}
+.donutwrap .donut{width:100%;max-width:230px;height:auto;display:block}
+
+/* line sparkline — the kit previously had only the bar form */
+.sparkl{display:block;width:100%;height:34px;overflow:visible}
+.sparkl .ln{fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sparkl .ar{fill:var(--mf-mint-50);stroke:none}
+.sparkl .pt{fill:var(--mint);stroke:var(--surf);stroke-width:1.5}
+.sparkl.down .ln{stroke:var(--mf-clay)}.sparkl.down .ar{fill:var(--mf-danger-bg)}.sparkl.down .pt{fill:var(--mf-clay)}
+.sparkl.flat .ln{stroke:var(--grey)}.sparkl.flat .ar{fill:transparent}.sparkl.flat .pt{fill:var(--grey)}
+
+/* logo marquee / mosaic */
+.mrq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mrq .track2{display:flex;align-items:center;gap:56px;width:max-content;animation:mf-marquee 38s linear infinite}
+.mrq:hover .track2{animation-play-state:paused}
+.mrq img,.mrq .lg{height:34px;width:auto;opacity:0.62;filter:grayscale(1)}
+.mrq img:hover,.mrq .lg:hover{opacity:1;filter:none}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.mosaic .cellx{display:grid;place-items:center;min-height:88px;padding:16px;background:var(--surf)}
+.mosaic .cellx img{max-width:100%;max-height:38px;opacity:0.72}
+@keyframes mf-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* reduced-motion kills .mrq at the token layer; decorative, so no exemption */
+
+/* ============================================================
+   POPOVER PLACEMENT (§8)
+   The kit specifies the CONTRACT — side, align, offset, arrow, flip classes.
+   Collision detection is the consumer's positioner (Radix/Floating UI); it must
+   write the resolved side back as data-side so these rules apply.
+   Defaults: tooltip top/center, menu bottom/start, offset 6px, arrow 6px.
+   ============================================================ */
+.tip{position:relative}
+.tip[data-side]::after{content:"";position:absolute;width:0;height:0;border:6px solid transparent}
+.tip[data-side="top"]::after{top:100%;left:50%;transform:translateX(-50%);border-top-color:var(--ink);border-bottom-width:0}
+.tip[data-side="bottom"]::after{bottom:100%;left:50%;transform:translateX(-50%);border-bottom-color:var(--ink);border-top-width:0}
+.tip[data-side="left"]::after{left:100%;top:50%;transform:translateY(-50%);border-left-color:var(--ink);border-right-width:0}
+.tip[data-side="right"]::after{right:100%;top:50%;transform:translateY(-50%);border-right-color:var(--ink);border-left-width:0}
+.tip[data-align="start"]::after{left:14px;transform:none}
+.tip[data-align="end"]::after{left:auto;right:14px;transform:none}
+/* menus: bottom-start is the DEFAULT, not the only option */
+.sel>.menu,.pop>.menu{position:absolute;top:calc(100% + 6px);left:0;right:auto;bottom:auto}
+.sel.up>.menu,.pop.up>.menu,.sel>.menu[data-side="top"],.pop>.menu[data-side="top"]{top:auto;bottom:calc(100% + 6px)}
+.sel.end>.menu,.pop.end>.menu,.sel>.menu[data-align="end"],.pop>.menu[data-align="end"]{left:auto;right:0}
+.pop{position:relative}
+.pop>.menu{min-width:200px;z-index:var(--z-dropdown);display:none}
+/* `.menu.over` — the panel is PORTALLED (rendered outside its trigger, at the end of
+   <body>) and opened while a dialog is up, so it has to clear the dialog's layer. An
+   in-flow panel never needs it. */
+.menu.over{z-index:var(--z-popover)}
+.pop.open>.menu{display:block}
+/* overflow ("three dots") trigger — colour carries the state, never a border */
+.more{width:34px;height:34px;padding:0;display:grid;place-items:center;border:0;background:transparent;border-radius:var(--radius-md);color:var(--icon);cursor:pointer;-webkit-appearance:none;appearance:none}
+.more svg{width:16px;height:16px;fill:currentColor;stroke:none;pointer-events:none}
+.more:hover{background:var(--m1);color:var(--fg)}
+.more:focus,.more:focus-visible,.more:active{outline:none;box-shadow:none;border:0}
+.more:focus-visible{background:var(--m1);color:var(--fg)}
+.more.on,.pop.open>.more,.more[aria-expanded="true"]{background:var(--m1);color:var(--mint)}
+.more.sm{width:26px;height:26px}.more.sm svg{width:14px;height:14px}
+.more.vert svg{transform:rotate(90deg)}
+:is(.mf-dark,html:where([data-theme="dark"])) .more:hover,:is(.mf-dark,html:where([data-theme="dark"])) .more:focus-visible{background:rgb(var(--mf-cream-rgb) / 0.07);color:var(--fg)}
+:is(.mf-dark,html:where([data-theme="dark"])) .more.on,:is(.mf-dark,html:where([data-theme="dark"])) .pop.open>.more,:is(.mf-dark,html:where([data-theme="dark"])) .more[aria-expanded="true"]{background:rgb(var(--mf-cream-rgb) / 0.07);color:var(--mint)}
+
+/* ============================================================
+   ROUTE PROGRESS (§9) — a navigation indicator, not the in-flow .bar
+   ============================================================ */
+.rbar{position:fixed;top:0;left:0;right:0;height:2px;z-index:var(--z-progress);background:transparent;pointer-events:none;opacity:1;transition:opacity 260ms ease 120ms}
+.rbar>i{display:block;height:100%;width:40%;background:var(--mint);border-radius:0 2px 2px 0;animation:mf-indeterminate 1.15s cubic-bezier(0.4,0,0.2,1) infinite}
+.rbar.done{opacity:0}
+.rbar.done>i{width:100%;animation:none}
+.rbar.det>i{width:var(--rbar-progress,0%);animation:none;transition:width 200ms ease}
+.rbar.under-header{top:var(--header-h,64px)}
+@keyframes mf-indeterminate{0%{transform:translateX(-100%)}60%{transform:translateX(160%)}100%{transform:translateX(260%)}}
+/* Loading feedback is essential motion, not decoration, so it is exempted from the
+   token layer's blanket animation kill. A frozen .spin is a static broken ring, and a
+   frozen indeterminate bar reads as determinate progress stalled at its window width —
+   both worse than showing nothing. The spinner keeps turning, slower so it does not
+   read as a pulse; the bar drops to a full-width steady state that cannot be misread as
+   a measurement. Decorative motion (.mrq) has no exemption and stays killed. */
+@media (prefers-reduced-motion:reduce){
+  .spin{animation:mf-spin 1.4s linear infinite!important}
+  .rbar>i{width:100%!important;opacity:0.5}
+}
+
+/* ============================================================
+   FILE ROW STATES (§10) — queued · uploading · complete · failed
+   ============================================================ */
+.frow .fmeta{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:11.5px;color:var(--d3)}
+.frow .fbar{height:3px;border-radius:2px;background:var(--m1);overflow:hidden;margin-top:7px}
+.frow .fbar>i{display:block;height:100%;width:var(--f-progress,0%);background:var(--mint);transition:width 220ms ease}
+.frow.queued .ic{opacity:0.6}
+.frow.queued .fmeta{color:var(--grey)}
+.frow.uploading .fbar{display:block}
+.frow.done .ic{background:var(--mf-success-bg);color:var(--mf-success)}
+.frow.done .fbar{display:none}
+.frow.err .ic{background:var(--mf-danger-bg);color:var(--mf-clay)}
+.frow.err .nm{color:var(--mf-clay)}
+.frow.err .fmeta{color:var(--mf-clay)}
+.frow.err .fbar>i{background:var(--mf-clay)}
+.frow .retry{margin-left:auto;font:inherit;font-size:12px;color:var(--d2);background:none;border:0;padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.frow .retry:hover{color:var(--ink)}
+.frow .fspin{width:14px;height:14px;flex:none}
+
+/* ============================================================
+   RENDERED CONTENT (§11) — prose, code, tree
+   ============================================================ */
+.prose{font-size:var(--fs-sm);line-height:1.7;color:var(--fg);max-width:var(--shell-max-text)}
+.prose>*+*{margin-top:1em}
+.prose h1{font-family:var(--font-display);font-size:32px;line-height:1.15;letter-spacing:-0.02em;margin-top:1.4em}
+.prose h2{font-family:var(--font-display);font-size:24px;line-height:1.2;letter-spacing:-0.015em;margin-top:1.5em}
+.prose h3{font-size:17px;font-weight:500;line-height:1.35;margin-top:1.5em}
+.prose h4{font-size:15px;font-weight:500;margin-top:1.4em}
+.prose p{text-wrap:pretty}
+.prose ul,.prose ol{padding-left:1.25em}
+.prose li+li{margin-top:0.4em}
+.prose ul{list-style:disc}.prose ol{list-style:decimal}
+.prose li::marker{color:var(--d2)}
+.prose blockquote{border-left:3px solid var(--mint);padding-left:16px;color:var(--d3);font-style:normal}
+.prose hr{border:0;border-top:1px solid var(--hair);margin-block:2em}
+.prose a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.prose a:hover{color:var(--link-hover)}
+.prose table{width:100%;border-collapse:collapse;font-size:13.5px}
+.prose th,.prose td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--hair)}
+.prose th{font-weight:500;color:var(--d3)}
+.prose img{max-width:100%;height:auto;border-radius:var(--radius-lg)}
+.prose>:first-child{margin-top:0}
+code,.code{font-family:var(--font-mono);font-size:0.875em;background:var(--mf-code-inline-bg);color:var(--mf-code-inline-fg);padding:0.12em 0.4em;border-radius:5px}
+pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.6;background:var(--mf-code-bg);color:var(--mf-code-fg);padding:16px 18px;border-radius:var(--radius-lg);overflow-x:auto;margin:0}
+pre code,pre .code{background:none;color:inherit;padding:0;border-radius:0;font-size:inherit}
+.codeblock{position:relative}
+.codeblock .cbbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 16px;background:var(--mf-code-bg);border-radius:var(--radius-lg) var(--radius-lg) 0 0;border-bottom:1px solid rgb(var(--mf-cream-rgb) / 0.10);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mf-dark-grey)}
+.codeblock .cbbar+pre{border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+/* collapsible tree for structured data */
+.tree{font-family:var(--font-mono);font-size:12.5px;line-height:1.75;color:var(--fg)}
+.tree .node{position:relative}
+.tree .node>.nd{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:5px;padding:0 4px;margin-left:-4px}
+.tree .node>.nd:hover{background:var(--m1)}
+.tree .node>.nd>.tw{width:12px;height:12px;flex:none;stroke:var(--icon);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tree .node.open>.nd>.tw{transform:rotate(90deg)}
+.tree .kids{display:none;margin-left:5px;padding-left:12px;border-left:1px solid var(--hair)}
+.tree .node.open>.kids{display:block}
+.tree .k{color:var(--d3)}
+.tree .v{color:var(--fg)}
+.tree .v.num{color:var(--mf-success)}
+.tree .v.str{color:var(--d2)}
+.tree .v.nul{color:var(--grey)}
+.tree .cnt{font-family:var(--font-sans);font-size:11px;color:var(--grey)}
+.tree .leaf{padding-left:18px}
+
+/* ---- dark counterparts for everything above ---- */
+:is(.mf-dark,html:where([data-theme="dark"])) .viz .vempty{background:rgb(var(--mf-cream-rgb) / 0.03)}
+:is(.mf-dark,html:where([data-theme="dark"])) .cho .region:hover,:is(.mf-dark,html:where([data-theme="dark"])) .cho .region.on{stroke:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tmap{background:rgb(var(--mf-cream-rgb) / 0.04)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tmap .tile2{border-color:var(--bg);color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tmap .tile2.c1,:is(.mf-dark,html:where([data-theme="dark"])) .tmap .tile2.c2,:is(.mf-dark,html:where([data-theme="dark"])) .tmap .tile2.c3{color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tmap .tile2.c5,:is(.mf-dark,html:where([data-theme="dark"])) .tmap .tile2.c6{color:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .pack .bub{stroke:var(--bg)}
+:is(.mf-dark,html:where([data-theme="dark"])) .pack .blbl{fill:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .pack .blbl.inv{fill:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .sparkl .ar{fill:rgb(var(--mf-mint-rgb) / 0.14)}
+:is(.mf-dark,html:where([data-theme="dark"])) .sparkl .pt{stroke:var(--bg)}
+:is(.mf-dark,html:where([data-theme="dark"])) .mrq img,:is(.mf-dark,html:where([data-theme="dark"])) .mrq .lg{opacity:0.72;filter:grayscale(1) invert(1)}
+:is(.mf-dark,html:where([data-theme="dark"])) .mosaic{background:var(--border-on-dark);border-color:var(--border-on-dark)}
+:is(.mf-dark,html:where([data-theme="dark"])) .mosaic .cellx{background:var(--bg-raised)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tip{background:var(--mf-cream);color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tip[data-side="top"]::after{border-top-color:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tip[data-side="bottom"]::after{border-bottom-color:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tip[data-side="left"]::after{border-left-color:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tip[data-side="right"]::after{border-right-color:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .frow .fbar{background:rgb(var(--mf-cream-rgb) / 0.10)}
+:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .nm,:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .fmeta,:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .ic{color:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .fbar>i{background:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .prose blockquote{color:var(--fg-muted-on-dark)}
+:is(.mf-dark,html:where([data-theme="dark"])) .av.sq img{background:var(--mf-white)}
+
+/* dark theme: muted disabled type mixes toward the dark ground, not cream */
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:disabled{color:color-mix(in srgb,var(--mf-cream) 45%,var(--mf-ink))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ghost:disabled .tile svg{stroke:color-mix(in srgb,var(--mf-cream) 45%,var(--mf-ink))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:disabled{background:var(--mf-cream);color:color-mix(in srgb,var(--mf-ink) 55%,var(--mf-cream));border-color:color-mix(in srgb,var(--mf-ink) 35%,var(--mf-cream))}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:disabled .tile{background:color-mix(in srgb,var(--mf-ink) 35%,transparent)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.out:disabled .tile svg{stroke:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:disabled .tile{background:color-mix(in srgb,var(--mf-ink) 35%,transparent)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.ink:disabled .tile svg{stroke:var(--mf-cream)}
+/* ============================================================
+   DASHBOARD LAYER (§12)
+   The parts a data dashboard needs that the marketing-scale kit did not carry:
+   a compact rung for cards and dialogs, the headline metrics band, the option
+   list every picker uses, record lists inside a wide drawer, and the ranked-list
+   and hover machinery a chart needs to be read rather than looked at.
+   Every rule here is a MODIFIER or a child of an existing object, on kit tokens.
+   ============================================================ */
+
+/* ---- .card.sm — the compact card ----
+   Kit .card is 22px / 16px radius, sized for a marketing panel. A dashboard row of
+   four KPI cards or three charts needs the dense rung the table already uses. The
+   chart title and subtitle stay at .ch-t 23px / .ch-s 12.5px: a chart card reads the
+   same at every size (operator, 13 September 2026). */
+.card.sm{padding:12px 14px;border-radius:12px}
+.card.sm .kpi-lbl{font-size:10px;letter-spacing:0.14em;margin-bottom:8px}
+.card.sm .stat{font-size:24px;line-height:1.15;letter-spacing:-0.01em}
+.card.sm .stat small{font-family:var(--font-sans);font-size:12px;color:var(--grey);margin-left:6px;letter-spacing:0}
+.card.sm .ch-f{padding-top:8px;margin-top:auto;font-size:11px}
+.card.sm .ch-m{width:16px;height:16px}
+.card.sm .ch-m svg{width:9px}
+.card.sm .viz{margin-top:4px;margin-bottom:10px}
+.card.chart.sm{padding:18px 20px 16px}
+
+/* ---- .chhd — a card's title row with actions ----
+   Every dashboard chart carries a ⋯ export menu at its top right (operator, 13
+   September 2026). The row pulls the 26px .more.sm trigger into the card's padding so
+   the title keeps its position. Under a .ch-t + .ch-s heading the trigger sits on the
+   title's line, not centred on the two-line block. */
+.chhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-5px -6px 6px 0;min-height:26px}
+.chhd:has(.ch-t){align-items:flex-start;margin:0 -6px 16px 0}
+.chhd:has(.ch-t)>:last-child{margin-top:-1px}
+.chhd .kpi-lbl,.chhd .ch-t{margin:0;min-width:0}
+.chhd>:last-child{flex:none}
+
+/* ---- .kstrip — the headline metrics strip ----
+   One bordered band split into equal cells by hairlines: label with an info glyph, then
+   the value with its change beside it (.dl up, .dl.dn down, .dl.flat a neutral figure).
+   It sits on --m1 so the headline row reads apart from the white chart cards under it.
+   .kstrip.sm is the same band holding FACTS rather than figures (a date, a status). */
+.kstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--m1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kstrip .kc{min-width:0;padding:10px 14px 11px;box-shadow:-1px 0 0 var(--line),0 -1px 0 var(--line)}
+.kstrip .kl{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--grey);white-space:nowrap}
+.kstrip .ki{width:12px;height:12px;flex:none;stroke:var(--icon);fill:none;stroke-width:2;cursor:help}
+.kstrip .kv{display:flex;align-items:baseline;gap:6px;margin-top:4px;font-size:18px;line-height:1.2;letter-spacing:-0.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kstrip .kv .pip{width:7px;height:7px;border-radius:999px;background:var(--mf-success);align-self:center;flex:none}
+.kstrip .kv .pip.off{background:var(--grey)}
+.kstrip .dl{font-size:12.5px;color:var(--mf-success)}
+.kstrip .dl.dn{color:var(--mf-clay)}
+.kstrip .dl.flat{color:var(--grey)}
+/* Smaller values need less room, so up to eight facts fit on one row; and a fact that
+   does not fit its cell wraps rather than being cut ("Mar 24, 2026, 8:36am"). */
+.kstrip.sm{grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}
+.kstrip.sm .kv{font-size:14px;letter-spacing:0;white-space:normal;flex-wrap:wrap;column-gap:6px;row-gap:0}
+
+/* ---- compact dialog, form grid, field ----
+   .modal.ml is a width between the kit's default 560px and .lg 760px: 608px, .lg less 20%. */
+.modal.ml{--modal-max:608px}
+.modal.compact{padding:18px 18px 16px}
+.modal.compact h4{margin-bottom:4px}
+.modal.compact p{font-size:12px}
+.modal.compact .macts{margin-top:16px;gap:8px}
+/* A quiet status line ("3 of 5 mapped") on the left of a dialog's buttons. It is .snote,
+   NOT .note: .note is already the padded callout block above (--m1 ground, 12px radius,
+   14/16 padding), and a status line wearing that box would be a mint banner competing
+   with the buttons and setting the row's height. Two objects, two names. */
+.modal .macts .snote{display:inline-flex;align-items:center;gap:6px;margin-right:auto;align-self:center;font-size:11.5px;color:var(--d3)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.fgrid .full{grid-column:1 / -1}
+@media (max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+/* .fld — the field wrapper, so a form label has a class form. The bare `label` rule
+   cannot be sliced: a slice that restyled every label in a consuming app is unusable. */
+.fld{min-width:0}
+.fld>label{display:block;font-size:12px;font-weight:500;margin-bottom:5px;color:var(--ink)}
+.fld>label.req::after{content:" *";color:var(--d2)}
+.fld>label+.hint{margin:-1px 0 8px;color:var(--grey)}
+
+/* ---- .steps.sm + the .ln connector — a stepper under a dialog title ---- */
+.steps.sm{list-style:none;margin:0;padding:0;flex-wrap:nowrap;gap:8px}
+.steps.sm .step{font-size:12px;gap:7px;white-space:nowrap}
+.steps.sm .step .n{width:20px;height:20px;font-size:10.5px}
+.steps .ln{flex:0 0 32px;height:1px;background:var(--line)}
+/* In a dialog the stepper is its own row under the title, sized to its content rather
+   than stretched, with the form starting a clear gap below it. */
+.modal .steps.sm{width:fit-content;margin:20px 0 24px}
+.modal .steps.sm+.fgrid{margin-top:0}
+
+/* ---- .drop.sm + the × that removes a loaded file ---- */
+.drop.sm{padding:16px;border-radius:9px;cursor:pointer}
+.drop.sm svg{width:20px;height:20px}
+.drop.sm .t{font-size:12.5px;margin-top:6px}
+.drop.sm .s{font-size:11.5px;margin-top:3px}
+.drop .t .dx{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;vertical-align:-4px;padding:0;border:0;border-radius:4px;background:none;color:var(--grey);cursor:pointer}
+.drop .t .dx:hover{background:var(--m2);color:var(--ink)}
+.drop .t .dx:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.drop .t .dx svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.2}
+
+/* ---- .tokens.xs — the token field on the 30px rung ---- */
+.tokens.xs{min-height:30px;padding:3px 6px;gap:4px;border-radius:7px}
+.tokens.xs .tok{padding:2px 6px;gap:5px;font-size:11.5px;border-radius:5px}
+.tokens.xs .tok svg{width:10px;height:10px}
+.tokens.xs input{font-size:12px;min-width:60px}
+
+/* ---- .spin.xs — the 12px ring that sits beside text in a 31px table row ---- */
+.spin.xs{width:12px;height:12px;border-width:2px;vertical-align:-2px}
+
+/* ---- .menu>.selq — a search field on a PORTALLED panel ----
+   The kit's search row is .sel .selq, scoped to the kit select, so a panel rendered
+   outside its trigger (never inside .sel) cannot reach it. Same values, stated on the
+   panel; .menu.xs takes the .sel.xs rung. */
+.menu>.selq{position:relative;padding:2px 2px 6px;margin:-2px -2px 4px;border-bottom:1px solid var(--hair)}
+.menu>.selq svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);margin-top:-3px;width:14px;height:14px;stroke:var(--icon);fill:none;stroke-width:2;stroke-linecap:round}
+.menu>.selq input{width:100%;height:36px;padding:0 12px 0 34px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--m1);border:1px solid transparent;border-radius:9px;outline:none}
+.menu>.selq input:focus{background:var(--surf);border-color:var(--mint);box-shadow:0 0 0 2px rgb(var(--mf-mint-rgb) / 0.18)}
+.menu.xs>.selq{padding:1px 1px 4px;margin:-1px -1px 3px}
+.menu.xs>.selq input{height:28px;font-size:12px;padding-left:28px;border-radius:5px}
+.menu.xs>.selq svg{left:9px;width:12px;height:12px;margin-top:-2px}
+.menu .empty-note{padding:6px 8px;font-size:12px;color:var(--d3)}
+.menu .its{max-height:240px;overflow:auto}
+
+/* ---- .tcdate as a CONTROLLED panel ----
+   The kit opens the date-range panel on hover of .tcdw and anchors it right. Opened by
+   state instead, it can be anchored left (.start), operated by keyboard, and hold month
+   and year pickers in its header — so any month is one pick away instead of N clicks. */
+.tcdate.open{display:grid;overflow:visible}
+.tcdate.start{left:0;right:auto}
+.tcdate.open .pre{border-radius:9px 0 0 9px}
+/* A preset changes state; it is not a link. Same values as the kit's .pre a, on a button. */
+.tcdate .pre button{display:block;width:100%;text-align:left;padding:4px 8px;border:0;border-radius:7px;background:none;font:inherit;font-size:11px;color:var(--d3);white-space:nowrap;cursor:pointer}
+.tcdate .pre button:hover{background:var(--surf);color:var(--ink)}
+.tcdate .pre button.on{background:var(--surf);color:var(--ink);font-weight:500}
+.tcdate .pre button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.tcdate .inputs label{display:block;font-size:10px;color:var(--grey);margin-bottom:3px}
+.tcdate .inputs input{background:var(--surf);color:var(--ink);outline:none}
+.tcdate .inputs input:focus,.tcdate .inputs .on input{border-color:var(--mint)}
+.tcdate .inputs .to{align-self:flex-end;line-height:26px}
+.tcdate .mhead .m{display:flex;align-items:center;gap:3px}
+.tcdate .mhead .sel.xs>.selv{display:inline-flex;align-items:center;width:auto;height:20px;padding:0 5px 0 6px;gap:3px;font-size:11px;font-weight:500;border-radius:5px;border-color:transparent;background:transparent}
+.tcdate .mhead .sel.xs>.selv:hover{border-color:var(--line)}
+.tcdate .mhead .sel.xs>.selv .cv{width:10px;height:10px}
+.tcdate .mhead .sel.xs>.menu{max-height:200px;z-index:var(--z-dropdown)}
+.tcdate .mhead .sel .it{width:100%;height:auto;padding:5px 8px;border:0;border-radius:5px;display:flex;background:none}
+.tcdate .mhead .sel .it:hover,.tcdate .mhead .sel .it.on{background:var(--m1)}
+.tcdate .foot .btn.xs:disabled{opacity:0.5;cursor:not-allowed}
+
+/* ---- .olist — the one option list every picker uses ----
+   Search, select all, sections, checkbox (several) or tick (one), an icon or a coloured
+   pill, a count, and two-line options (a page title with its URL under it). The kit's
+   .menu .it row carries a tick only. .menu.olp is the panel wearing it: no padding, the
+   LIST scrolls rather than the panel. */
+.menu.olp{padding:0;margin-top:0;overflow:hidden;display:flex;flex-direction:column;max-height:min(420px,var(--available-height,420px))}
+.olist{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.olist .oq{position:relative;display:flex;align-items:center;border-bottom:1px solid var(--hair);flex:none}
+.olist .oq>svg{position:absolute;left:12px;width:14px;height:14px;stroke:var(--icon);fill:none;stroke-width:2}
+.olist .oq input{width:100%;height:40px;padding:0 34px;border:0;background:transparent;outline:none;font:inherit;font-size:13px;color:var(--ink)}
+.olist .oq button{position:absolute;right:8px;width:22px;height:22px;display:grid;place-items:center;border:0;background:none;cursor:pointer;color:var(--grey)}
+.olist .oq button svg{width:13px;height:13px}
+.olist .oall{display:flex;align-items:center;gap:8px;margin:6px 6px 0;padding:8px;border:0;border-radius:7px;background:var(--m1);color:var(--ink);font:inherit;font-size:12.5px;font-weight:500;text-align:left;cursor:pointer;flex:none}
+.olist .oall:hover{background:var(--m2)}
+.olist .oslot{display:flex;align-items:center;gap:8px;padding:8px 8px 2px;flex:none}
+.olist .ols{overflow:auto;padding:4px 6px 6px;min-height:0}
+.olist .osec+.osec{border-top:1px solid var(--hair);margin-top:4px}
+.olist .ogrp{font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);padding:8px 8px 4px}
+.olist .ogrp.plain{text-transform:none;letter-spacing:0;font-size:12px;padding:6px 8px}
+.olist .oo{width:100%;display:flex;align-items:center;gap:9px;padding:7px 8px;border:0;border-radius:7px;box-sizing:border-box;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;text-align:left;cursor:pointer}
+.olist .oo:hover,.olist .oo:focus-visible{background:var(--m1);outline:none}
+.olist .oo.none .olb{color:var(--grey)}
+/* A picked value reads bold in a one-choice list; in a checkbox list the box says it. */
+.olist.one .oo.on{font-weight:500}
+.olist .olb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.olist .olb.two{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.35}
+.olist .olb.two .ot,.olist .olb.two .osub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.olist .olb.two .osub{font-size:11.5px;color:var(--grey)}
+.olist .oic{width:15px;height:15px;flex:none;display:grid;place-items:center;color:var(--ink)}
+.olist .oic svg{width:15px;height:15px}
+.olist .opill{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:6px;font-size:12px;margin-right:auto}
+.olist .ocount{min-width:20px;height:18px;padding:0 6px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:11px;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums;flex:none;margin-left:auto}
+.olist .otick{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:2.4;margin-left:auto;flex:none}
+.olist .oall .otick{margin-left:0}
+/* A multi-select row carries the kit's own `.check`, at the list's 15px rung — one
+   checkbox look in the system, not a second one scoped to pickers. */
+.olist .check{width:15px;height:15px;border-radius:4px}
+.olist .check svg{width:11px;height:11px;stroke-width:3}
+.olist .oempty{padding:10px 8px;font-size:12px;color:var(--grey)}
+.olist .ofoot{border-top:1px solid var(--hair);padding:4px 6px 6px;flex:none}
+.olist .ofoot .oo,.olist .ofoot .oic{color:var(--grey)}
+
+/* ---- .tc.xs — the compact table ----
+   Kit .tc rows are 31px, its header sits on the surface colour and its table has a 760px
+   minimum width, sized for a page listing. Inside a dialog or a card (a file preview, a
+   column mapping) that minimum forces a sideways scroll and the header needs to read
+   apart from the rows without a toolbar above it. */
+.tc.xs table{min-width:0;font-size:11.5px}
+.tc.xs th{height:28px;line-height:28px;padding:0 8px;background:var(--m1);border-bottom:1px solid var(--line)}
+.tc.xs td{height:28px;line-height:28px;padding:0 8px}
+.tc.xs td.tc-wrap{height:auto;line-height:normal;padding:4px 8px}
+.tc.xs tbody tr:last-child td{border-bottom:0}
+
+/* ---- .tc .tcedge — "more columns to the right" ----
+   .tcscroll scrolls sideways with nothing to say so, and a wide table cut at the card
+   edge reads as complete. While columns are hidden to the right the edge fades and
+   carries a round chevron that scrolls right; both go once the last column is in view
+   (operator, 14 September 2026). The fade lets clicks through; only the chevron takes them. */
+.tc .tcedge{position:absolute;right:0;width:64px;z-index:3;pointer-events:none;background:linear-gradient(to right,transparent,var(--surf) 85%);border-radius:0 11px 0 0}
+.tc .tcedge-go{pointer-events:auto;position:absolute;top:3px;right:6px;width:26px;height:26px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surf);color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgb(var(--mf-ink-rgb) / 0.08);transition:background-color var(--t-ui)}
+.tc .tcedge-go svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.tc .tcedge-go:hover,.tc .tcedge-go:focus-visible{background:var(--m1)}
+.tc .tcedge-go:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+
+/* ---- .pgcell / .ncell — a web page, and a name, in a table cell ----
+   A page reads by its title and is found by its URL, so the cell holds both as one link
+   to the page's own page, with .ext on the right opening the page itself in a new tab
+   (operator, 14 September 2026). Use it in a .tc-wrap cell. */
+.pgcell{display:flex;align-items:center;gap:9px;min-width:0;padding:5px 0}
+.pgcell>:first-child{flex:none}
+.pgtx{flex:1;display:flex;flex-direction:column;min-width:0;line-height:1.35;color:var(--ink);text-decoration:none}
+.pgtx .one,.pgtx .sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgtx .sub{font-size:11.5px;color:var(--grey)}
+.pgtx:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:4px}
+.pgcell .ext{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:6px;color:var(--icon);transition:background-color var(--t-ui),color var(--t-ui)}
+.pgcell .ext svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.pgcell .ext:hover,.pgcell .ext:focus-visible{background:var(--m2);color:var(--ink)}
+.pgcell .ext:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.ncell{display:inline-flex;align-items:center;gap:8px;max-width:100%;vertical-align:middle;color:var(--ink);text-decoration:none}
+.ncell>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- .lgrp — a row of logos in a table cell ----
+   The first logos of a list (schools a response names, sites it read), then "+N".
+   Hovering one fades the others to 85% so the one under the pointer stands out. */
+.lgrp{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.lgrp>a{transition:opacity var(--t-ui)}
+.lgrp:has(>a:hover,>a:focus-visible)>a:not(:hover,:focus-visible){opacity:0.85}
+.lgrp .lmore{font-size:12px;color:var(--grey)}
+
+/* ---- .ehead — the header of a website's or a page's own page ---- */
+.ehead{display:flex;align-items:center;gap:14px;min-width:0}
+.ehead .lg{flex:none;display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line);border-radius:14px;background:var(--surf);overflow:hidden}
+.ehead .et{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ehead h1{margin:0;font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-0.01em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ehead .ev{display:inline-flex;align-items:center;gap:4px;max-width:100%;font-size:13px;color:var(--grey);text-decoration:none;transition:color var(--t-ui)}
+.ehead .ev span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ehead .ev svg{flex:none;width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.ehead .ev:hover,.ehead .ev:focus-visible{color:var(--ink)}
+
+/* ---- .drawer.xl — a wide drawer with a fixed top and two scrolling columns ----
+   The kit drawer is a 480/640px panel that scrolls as one. A record viewer needs the
+   width for two columns, a header (title, facts, toolbar) that stays put, and each
+   column scrolling on its own. */
+.drawer.xl{--drawer-max:1180px;width:min(94%,var(--drawer-max));display:flex;flex-direction:column;padding:0;overflow:hidden}
+.drawer .dtop{flex:none;display:flex;flex-direction:column;gap:12px;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+.drawer .dtop .dh{margin:0;gap:12px}
+.drawer .dh .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer .dh .mx{flex:none;width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;background:transparent;border-radius:var(--radius-md);color:var(--icon);cursor:pointer}
+.drawer .dh .mx svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.drawer .dh .mx:hover,.drawer .dh .mx:focus-visible{background:var(--m1);color:var(--fg)}
+.drawer .dtools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drawer .dtools .cnt{font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+.drawer .dbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.drawer .dcol{min-height:0;overflow:auto;padding:16px 20px 24px}
+/* The narrow column is .aside, not .side: .side is the sidebar object and would bring a
+   border, a radius and align-self:start with it. Both spellings are accepted, and the
+   sidebar's box properties are reset here so a consumer using .side is not punished. */
+.drawer .dcol.aside,.drawer .dcol.side{border:0;border-left:1px solid var(--line);border-radius:0;align-self:stretch;background:var(--surf)}
+.drawer .dcol.chatcol{padding:0}
+.drawer .dcol.aside>.tabs,.drawer .dcol.side>.tabs{position:sticky;top:-16px;z-index:1;margin:-16px -20px 14px;padding:14px 20px 0;background:var(--surf)}
+@media (max-width:860px){.drawer .dbody{grid-template-columns:1fr;overflow:auto}.drawer .dcol{overflow:visible}.drawer .dcol.aside,.drawer .dcol.side{border-left:0;border-top:1px solid var(--line)}}
+/* .tabs.sm — tighter tabs for a narrow column. */
+.tabs.sm{gap:18px}
+.tabs.sm .tab{font-size:13px;padding-bottom:10px}
+
+/* ---- .kvlist — a record's fields: label left, value right, a hairline between rows ----
+   Each row is a .kvr (a div inside the dl) so it can highlight on hover. */
+.kvlist{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);margin:0 -8px}
+.kvlist .kvr{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;border-radius:6px;transition:background-color var(--t-ui)}
+.kvlist .kvr:hover{background:rgb(var(--mf-mint-rgb) / 0.06)}
+.kvlist .kvr dt{padding-left:8px}
+.kvlist .kvr dd{padding-right:8px}
+.kvlist dt,.kvlist dd{margin:0;padding:9px 0;border-bottom:1px solid var(--hair);font-size:12.5px;line-height:1.5}
+.kvlist dt{color:var(--grey);padding-right:14px}
+.kvlist dd{color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+
+/* ---- .dlist — a list of entities or pages inside a drawer column ----
+   .drow makes the whole row one link; .ext is the ↗ that opens the website itself in a
+   new tab, apart from the row's own link; .exp + .snips is the expandable form. */
+.dlist{list-style:none;margin:0 -8px;padding:0}
+.dlist>li{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--hair);border-radius:6px;font-size:12.5px;color:var(--ink);min-width:0;transition:background-color var(--t-ui)}
+.dlist>li:hover{background:rgb(var(--mf-mint-rgb) / 0.06)}
+.dlist>li.open{flex-wrap:wrap}
+.dlist a{color:inherit;text-decoration:none}
+.dlist .drow{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.dlist .drow:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:4px}
+.dlist .ext{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:6px;color:var(--icon);transition:background-color var(--t-ui),color var(--t-ui)}
+.dlist .ext svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.dlist .ext:hover,.dlist .ext:focus-visible{background:var(--m2);color:var(--ink)}
+.dlist .ext:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.dlist .n{flex:none;min-width:18px;font-size:11.5px;color:var(--grey);font-variant-numeric:tabular-nums}
+.dlist .grow{flex:1;min-width:0}
+.dlist .one{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlist .sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--grey)}
+.dlist .end{flex:none;font-size:11.5px;color:var(--grey);font-variant-numeric:tabular-nums}
+.dlist .exp{width:100%;display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.dlist .exp svg.cv{flex:none;width:14px;height:14px;stroke:var(--icon);transition:transform var(--t-ui)}
+.dlist .exp[aria-expanded="true"] svg.cv{transform:rotate(90deg)}
+.dlist .snips{flex-basis:100%;list-style:none;margin:2px 0 0;padding:0 0 0 24px;display:flex;flex-direction:column;gap:4px}
+.dlist .snips li{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--d3);border-radius:4px;padding:2px 4px;margin:0 -4px}
+.dlist .snips li:hover{background:rgb(var(--mf-mint-rgb) / 0.06)}
+.dlist .snips q{flex:1;quotes:"\201C" "\201D"}
+
+/* ---- .badge.ok / .badge.no — a yes/no answer in the semantic tones ----
+   No .mf-dark counterpart is needed: the dark theme remaps --mf-clay to --mf-clay-200
+   and --mf-danger-bg at the token layer. */
+.badge.ok{background:var(--mf-success-bg);color:var(--mf-success)}
+.badge.no{background:var(--mf-danger-bg);color:var(--mf-clay)}
+
+/* ---- .hbars — a labelled horizontal bar list ----
+   The kit's .bar is a 6px progress track with no label or value, so a ranked list
+   (label · bar · count) had no object. One label column shared by every row (subgrid),
+   as wide as the longest label and capped at 45%: the list starts at the card's left
+   edge and the bars take the rest. .dim fades the rows that are not hovered. */
+.hbars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);row-gap:8px;column-gap:10px}
+.hbars .r{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:12px;line-height:16px;color:var(--ink);outline:none;transition:opacity var(--t-ui)}
+.hbars .r.dim{opacity:0.45}
+.hbars .r:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:4px}
+.hbars .r.own .l{font-weight:600}
+.hbars .l{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbars .l.wi{display:flex;align-items:center;gap:7px}
+.hbars .l.wi>span{overflow:hidden;text-overflow:ellipsis}
+.hbars .l.wi>:first-child{flex:none}
+.hbars .t{display:flex;align-items:center;gap:6px;min-width:0;padding-right:24px}
+.hbars .b{display:block;height:14px;min-width:3px;border-radius:3px;background:var(--mf-chart-4)}
+.hbars .v{flex:none;margin-right:-24px;font-size:11px;color:var(--grey);font-variant-numeric:tabular-nums}
+
+/* ---- .rbars — a ranked list with the label INSIDE its bar ----
+   For lists whose labels are long (domains, page URLs). The bar is mint-100 (--m2), not
+   mint-50: mint-50 is too close to the white card to tell apart, and harder still for
+   colour-blind readers (operator, 13 September 2026). Text sits on the bar, so it must
+   stay light enough for contrast — the chart series colour was tried and rejected.
+   Hover deepens it one step. .ch adds the change column. */
+.rbars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px;column-gap:14px}
+.rbars.ch{grid-template-columns:minmax(0,1fr) auto auto}
+.rbars .r{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:12.5px;color:var(--ink)}
+.rbars .ra{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;border-radius:6px;color:inherit;text-decoration:none;transition:background-color var(--t-ui)}
+.rbars .ra:hover,.rbars .ra:focus-visible{background:rgb(var(--mf-mint-rgb) / 0.06)}
+.rbars .ra:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.rbars .ra>:last-child{padding-right:8px}
+.rbars .rb{position:relative;display:block;height:26px;min-width:0}
+.rbars .rb>i{position:absolute;inset:0 auto 0 0;min-width:4px;border-radius:6px;background:var(--m2)}
+.rbars .ra:hover .rb>i,.rbars .ra:focus-visible .rb>i{background:var(--m3)}
+.rbars .lb{position:relative;display:flex;align-items:center;gap:7px;height:100%;padding:0 8px;min-width:0}
+.rbars .lb .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbars .lb>:first-child:not(.tx){flex:none}
+.rbars .dot{width:8px;height:8px;border-radius:999px;background:var(--grey)}
+/* The value keeps its share; the count shows in a .tip.float above it while hovered. */
+.rbars .v{position:relative;text-align:right;font-variant-numeric:tabular-nums;min-width:3ch}
+.rbars .v .tip.float{display:none;left:50%;top:0}
+.rbars .ra:hover .v .tip.float,.rbars .ra:focus-visible .v .tip.float{display:block}
+.rbars .dt{text-align:right;font-size:12px;color:var(--mf-success);font-variant-numeric:tabular-nums}
+.rbars .dt.dn{color:var(--mf-clay)}
+.rbars .dt.flat{color:var(--grey)}
+.rbars .rhd{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;font-size:11px;color:var(--grey);padding:0 0 2px}
+.rbars .rhd>:not(:first-child){text-align:right}
+.rbars .rhd>:first-child{padding-left:8px}
+.rbars .rhd>:last-child{padding-right:8px}
+/* The panel a ranked list sits in: a compact card with a title and the view switch. */
+.card.sm.rpanel{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rpanel .rph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rpanel .rph b{font-size:13px;font-weight:500;color:var(--ink)}
+.rpanel .vempty{min-height:120px}
+
+/* ---- .vleg.col — a stacked legend with counts, and series swatches ----
+   The kit legend is an inline wrap of .nd swatches in --mf-seq-none; a donut needs one
+   row per series, coloured like its segment, with the value on the right. */
+.vleg.col{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:6px;margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--ink)}
+.vleg.col .nd{display:flex;gap:8px;outline:none;transition:opacity var(--t-ui)}
+.vleg.col .nd.dim{opacity:0.45}
+.vleg.col .nd:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:4px}
+.vleg.col .nd b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}
+.vleg .nd i.c1{background:var(--mf-chart-1)}
+.vleg .nd i.c2{background:var(--mf-chart-2)}
+.vleg .nd i.c3{background:var(--mf-chart-3)}
+.vleg .nd i.c4{background:var(--mf-chart-4)}
+.vleg .nd i.c5{background:var(--mf-chart-5)}
+.vleg .nd i.c6{background:var(--mf-chart-6)}
+/* .vleg.col.share — each row also draws its slice's share as a bar in the series colour,
+   then the count and the percentage: swatch · label · share bar · count · %. One set of
+   columns for every row (subgrid), so labels, bars and numbers line up. */
+.vleg.col.share{display:grid;grid-template-columns:auto fit-content(40%) minmax(0,1fr) auto auto;column-gap:10px;row-gap:22px;align-items:center}
+.vleg.col.share .nd{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center}
+.vleg.col.share .nd .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vleg.col.share .nd b{margin-left:0;text-align:right}
+.vleg.col.share .nd small{min-width:3.5ch;text-align:right;font-size:11.5px;color:var(--grey);font-variant-numeric:tabular-nums}
+.vleg.col.share .tr{display:block;height:8px;border-radius:4px;background:var(--m1);overflow:hidden}
+.vleg.col.share .tr i.sb{display:block;height:100%;border-radius:4px}
+
+/* ---- .donutwrap.sm + the .dc centre label + segment hover fade ---- */
+.donutwrap.sm{width:170px;flex:none}
+.donutwrap.sm .donut{max-width:170px}
+/* Beside a donut the legend takes the rest of the card, so its values end at the card's
+   right edge rather than floating in the middle. */
+.viz>.donutwrap+.vleg.col{flex:1 1 auto;min-width:0;gap:10px;font-size:13px}
+.donutwrap .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donutwrap .dc b{font-family:var(--font-display);font-weight:400;font-size:18px;line-height:1;color:var(--ink)}
+.donutwrap .dc span{margin-top:2px;font-size:10px;color:var(--grey)}
+.donut .seg2{transition:opacity var(--t-ui)}
+.donut .seg2.dim{opacity:0.35}
+
+/* ---- .tip.float — a tooltip that follows the pointer inside a chart ----
+   The kit tooltip is an inline ink box with an arrow. .float is absolutely positioned
+   above the point (set left/top inline); .tln is one series row inside it. */
+.tip.float{position:absolute;z-index:5;pointer-events:none;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));padding:4px 8px;border-radius:6px;font-size:11.5px;line-height:16px}
+.tip.float::after{border-width:5px}
+.tip.float b{font-weight:500}
+.tip.float small{margin-left:6px;font-size:11px;opacity:0.75;font-variant-numeric:tabular-nums}
+.tip.float .tln{display:flex;align-items:center;gap:6px;margin-top:2px}
+.tip.float .tln i{width:8px;height:8px;border-radius:2px}
+.tip.float .tln i.c1{background:var(--mf-chart-1)}
+.tip.float .tln i.c3{background:var(--mf-chart-3)}
+.tip.float .tln b{margin-left:auto;padding-left:10px;font-variant-numeric:tabular-nums}
+
+/* ---- .ch-c hover guide and points ----
+   The kit line chart is a static picture; a dashboard trend reads a value per day on
+   hover. .guide is the vertical rule at the hovered day, .pt the point on each line. */
+.ch-c.fill{margin-top:0}
+.ch-c .guide{stroke:var(--line);stroke-width:1}
+.ch-c .pt{fill:var(--surf);stroke-width:2}
+.ch-c .pt.l1{stroke:var(--mf-chart-1)}
+.ch-c .pt.l2{stroke:var(--mf-chart-3)}
+.ch-c .axis.end{text-anchor:end}
+.ch-c .axis.mid{text-anchor:middle}
+
+/* ---- .pstack / .pgrid / .psec — the space between a page's sections ----
+   Cards and rows of cards sit 20px apart (the old 12px read as stitched together). A
+   section that starts with a HEADING instead of a card (a table under its title) gets
+   12px more above it — 32px in all, --sp-7 — so the heading belongs to what is under it.
+   18px was asked for; 20px is the scale step (operator, 14 September 2026). */
+.pstack{display:flex;flex-direction:column;gap:20px}
+.pgrid{display:grid;gap:20px}
+.pstack>.psec{margin-top:12px}
+.psec>.psh{margin-bottom:10px}
+
+/* ---- series tones on a tooltip and a badge: .c1…c6 ----
+   The mint chart ramp on a filled ground, so a measure reads the same in a table and a
+   chart. The ramp REVERSES between themes (light 1 = ink … 6 = mint-100; dark 1 =
+   mint-100 … 6 = mint-700), so the text colour is stated per theme rather than once. */
+.tip.c1,.tip.c2,.tip.c3,.tip.c4,.tip.c5,.tip.c6{background:var(--tip-bg);color:var(--tip-fg)}
+.tip.c1[data-side="top"]::after,.tip.c2[data-side="top"]::after,.tip.c3[data-side="top"]::after,
+.tip.c4[data-side="top"]::after,.tip.c5[data-side="top"]::after,.tip.c6[data-side="top"]::after{border-top-color:var(--tip-bg)}
+.tip.c1{--tip-bg:var(--mf-chart-1);--tip-fg:var(--mf-cream)}
+.tip.c2{--tip-bg:var(--mf-chart-2);--tip-fg:var(--mf-cream)}
+.tip.c3{--tip-bg:var(--mf-chart-3);--tip-fg:var(--mf-cream)}
+.tip.c4{--tip-bg:var(--mf-chart-4);--tip-fg:var(--mf-ink)}
+.tip.c5{--tip-bg:var(--mf-chart-5);--tip-fg:var(--mf-ink)}
+.tip.c6{--tip-bg:var(--mf-chart-6);--tip-fg:var(--mf-ink)}
+.badge.c1{background:var(--mf-chart-1);color:var(--mf-cream)}
+.badge.c2{background:var(--mf-chart-2);color:var(--mf-cream)}
+.badge.c3{background:var(--mf-chart-3);color:var(--mf-cream)}
+.badge.c4{background:var(--mf-chart-4);color:var(--mf-ink)}
+.badge.c5{background:var(--mf-chart-5);color:var(--mf-ink)}
+.badge.c6{background:var(--mf-chart-6);color:var(--mf-ink)}
+/* Dark: steps 1–4 are the pale end of the ramp and take ink; 5–6 are the dark end and
+   take cream. Without this, cream text lands on mint-100.  */
+:is(.mf-dark,html:where([data-theme="dark"])) .tip.c1,:is(.mf-dark,html:where([data-theme="dark"])) .tip.c2,:is(.mf-dark,html:where([data-theme="dark"])) .tip.c3{color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tip.c5,:is(.mf-dark,html:where([data-theme="dark"])) .tip.c6{color:var(--mf-cream)}
+:is(.mf-dark,html:where([data-theme="dark"])) .badge.c1,:is(.mf-dark,html:where([data-theme="dark"])) .badge.c2,:is(.mf-dark,html:where([data-theme="dark"])) .badge.c3{color:var(--mf-ink)}
+:is(.mf-dark,html:where([data-theme="dark"])) .badge.c5,:is(.mf-dark,html:where([data-theme="dark"])) .badge.c6{color:var(--mf-cream)}
+
+/* ---- categorical tones on chart marks and badges: .h1…h10 ----
+   .c1…c6 is the mint ramp: shades of one colour, right for a MEASURE, wrong for named
+   categories that must read apart and look the same wherever they appear. Named
+   categories take the categorical palette, and it has two working shades:
+
+     -fg      an area fill — a donut segment, a tooltip ground, a legend swatch
+     -strong  a LINE — lighter, so ten lines stay apart from each other (the -fg
+              shades are text colours and as lines are too dark and too alike;
+              operator, 14 September 2026)
+     -bg/-fg  a badge, the same pill a tag wears in a picker
+
+   Assign hues in this order so neighbouring marks stay far apart:
+   2, 5, 8, 4, 6, 3, 10, 9, 7, 1 — blue, rust, green, purple, ochre, indigo, plum,
+   cyan, olive, teal. */
+.donut .seg2.h1{stroke:var(--mf-categorical-1-fg)}
+.donut .seg2.h2{stroke:var(--mf-categorical-2-fg)}
+.donut .seg2.h3{stroke:var(--mf-categorical-3-fg)}
+.donut .seg2.h4{stroke:var(--mf-categorical-4-fg)}
+.donut .seg2.h5{stroke:var(--mf-categorical-5-fg)}
+.donut .seg2.h6{stroke:var(--mf-categorical-6-fg)}
+.donut .seg2.h7{stroke:var(--mf-categorical-7-fg)}
+.donut .seg2.h8{stroke:var(--mf-categorical-8-fg)}
+.donut .seg2.h9{stroke:var(--mf-categorical-9-fg)}
+.donut .seg2.h10{stroke:var(--mf-categorical-10-fg)}
+.vleg .nd i.h1,.rbars .dot.h1{background:var(--mf-categorical-1-fg)}
+.vleg .nd i.h2,.rbars .dot.h2{background:var(--mf-categorical-2-fg)}
+.vleg .nd i.h3,.rbars .dot.h3{background:var(--mf-categorical-3-fg)}
+.vleg .nd i.h4,.rbars .dot.h4{background:var(--mf-categorical-4-fg)}
+.vleg .nd i.h5,.rbars .dot.h5{background:var(--mf-categorical-5-fg)}
+.vleg .nd i.h6,.rbars .dot.h6{background:var(--mf-categorical-6-fg)}
+.vleg .nd i.h7,.rbars .dot.h7{background:var(--mf-categorical-7-fg)}
+.vleg .nd i.h8,.rbars .dot.h8{background:var(--mf-categorical-8-fg)}
+.vleg .nd i.h9,.rbars .dot.h9{background:var(--mf-categorical-9-fg)}
+.vleg .nd i.h10,.rbars .dot.h10{background:var(--mf-categorical-10-fg)}
+/* `.vleg.strong` — the legend beside a LINE chart. Its swatches take the -strong shade
+   so the dots match the lines they name; a donut's legend stays on -fg. */
+.vleg.strong .nd i.h1{background:var(--mf-categorical-1-strong)}
+.vleg.strong .nd i.h2{background:var(--mf-categorical-2-strong)}
+.vleg.strong .nd i.h3{background:var(--mf-categorical-3-strong)}
+.vleg.strong .nd i.h4{background:var(--mf-categorical-4-strong)}
+.vleg.strong .nd i.h5{background:var(--mf-categorical-5-strong)}
+.vleg.strong .nd i.h6{background:var(--mf-categorical-6-strong)}
+.vleg.strong .nd i.h7{background:var(--mf-categorical-7-strong)}
+.vleg.strong .nd i.h8{background:var(--mf-categorical-8-strong)}
+.vleg.strong .nd i.h9{background:var(--mf-categorical-9-strong)}
+.vleg.strong .nd i.h10{background:var(--mf-categorical-10-strong)}
+.tip.h1,.tip.h2,.tip.h3,.tip.h4,.tip.h5,.tip.h6,.tip.h7,.tip.h8,.tip.h9,.tip.h10{background:var(--tip-bg);color:var(--tip-fg)}
+.tip.h1[data-side="top"]::after,.tip.h2[data-side="top"]::after,.tip.h3[data-side="top"]::after,.tip.h4[data-side="top"]::after,.tip.h5[data-side="top"]::after,.tip.h6[data-side="top"]::after,.tip.h7[data-side="top"]::after,.tip.h8[data-side="top"]::after,.tip.h9[data-side="top"]::after,.tip.h10[data-side="top"]::after{border-top-color:var(--tip-bg)}
+.tip.h1{--tip-bg:var(--mf-categorical-1-fg);--tip-fg:var(--mf-categorical-1-bg)}
+.tip.h2{--tip-bg:var(--mf-categorical-2-fg);--tip-fg:var(--mf-categorical-2-bg)}
+.tip.h3{--tip-bg:var(--mf-categorical-3-fg);--tip-fg:var(--mf-categorical-3-bg)}
+.tip.h4{--tip-bg:var(--mf-categorical-4-fg);--tip-fg:var(--mf-categorical-4-bg)}
+.tip.h5{--tip-bg:var(--mf-categorical-5-fg);--tip-fg:var(--mf-categorical-5-bg)}
+.tip.h6{--tip-bg:var(--mf-categorical-6-fg);--tip-fg:var(--mf-categorical-6-bg)}
+.tip.h7{--tip-bg:var(--mf-categorical-7-fg);--tip-fg:var(--mf-categorical-7-bg)}
+.tip.h8{--tip-bg:var(--mf-categorical-8-fg);--tip-fg:var(--mf-categorical-8-bg)}
+.tip.h9{--tip-bg:var(--mf-categorical-9-fg);--tip-fg:var(--mf-categorical-9-bg)}
+.tip.h10{--tip-bg:var(--mf-categorical-10-fg);--tip-fg:var(--mf-categorical-10-bg)}
+.badge.h1{background:var(--mf-categorical-1-bg);color:var(--mf-categorical-1-fg)}
+.badge.h2{background:var(--mf-categorical-2-bg);color:var(--mf-categorical-2-fg)}
+.badge.h3{background:var(--mf-categorical-3-bg);color:var(--mf-categorical-3-fg)}
+.badge.h4{background:var(--mf-categorical-4-bg);color:var(--mf-categorical-4-fg)}
+.badge.h5{background:var(--mf-categorical-5-bg);color:var(--mf-categorical-5-fg)}
+.badge.h6{background:var(--mf-categorical-6-bg);color:var(--mf-categorical-6-fg)}
+.badge.h7{background:var(--mf-categorical-7-bg);color:var(--mf-categorical-7-fg)}
+.badge.h8{background:var(--mf-categorical-8-bg);color:var(--mf-categorical-8-fg)}
+.badge.h9{background:var(--mf-categorical-9-bg);color:var(--mf-categorical-9-fg)}
+.badge.h10{background:var(--mf-categorical-10-bg);color:var(--mf-categorical-10-fg)}
+
+/* ---- named lines on .ch-c, and .schips, the chips that pick them ----
+   A trend of NAMED items (domains, pages): up to ten lines in -strong hues, each line's
+   name at its right end (.lnl), the others faded while one is in focus (.dim), and chips
+   under the chart to add or remove lines. */
+.ch-c .ln{fill:none;stroke-width:2;stroke:var(--grey);transition:opacity var(--t-ui),stroke-width var(--t-ui)}
+.ch-c .ln.h1,.ch-c .pt.h1{stroke:var(--mf-categorical-1-strong)}
+.ch-c .ln.h2,.ch-c .pt.h2{stroke:var(--mf-categorical-2-strong)}
+.ch-c .ln.h3,.ch-c .pt.h3{stroke:var(--mf-categorical-3-strong)}
+.ch-c .ln.h4,.ch-c .pt.h4{stroke:var(--mf-categorical-4-strong)}
+.ch-c .ln.h5,.ch-c .pt.h5{stroke:var(--mf-categorical-5-strong)}
+.ch-c .ln.h6,.ch-c .pt.h6{stroke:var(--mf-categorical-6-strong)}
+.ch-c .ln.h7,.ch-c .pt.h7{stroke:var(--mf-categorical-7-strong)}
+.ch-c .ln.h8,.ch-c .pt.h8{stroke:var(--mf-categorical-8-strong)}
+.ch-c .ln.h9,.ch-c .pt.h9{stroke:var(--mf-categorical-9-strong)}
+.ch-c .ln.h10,.ch-c .pt.h10{stroke:var(--mf-categorical-10-strong)}
+.ch-c .lnl.h1{fill:var(--mf-categorical-1-strong)}
+.ch-c .lnl.h2{fill:var(--mf-categorical-2-strong)}
+.ch-c .lnl.h3{fill:var(--mf-categorical-3-strong)}
+.ch-c .lnl.h4{fill:var(--mf-categorical-4-strong)}
+.ch-c .lnl.h5{fill:var(--mf-categorical-5-strong)}
+.ch-c .lnl.h6{fill:var(--mf-categorical-6-strong)}
+.ch-c .lnl.h7{fill:var(--mf-categorical-7-strong)}
+.ch-c .lnl.h8{fill:var(--mf-categorical-8-strong)}
+.ch-c .lnl.h9{fill:var(--mf-categorical-9-strong)}
+.ch-c .lnl.h10{fill:var(--mf-categorical-10-strong)}
+.ch-c .ln.dim{opacity:0.18}
+.ch-c .lnl{font-family:var(--font-sans);font-size:11px;font-weight:500;transition:opacity var(--t-ui)}
+.ch-c .lnl.dim{opacity:0.3}
+/* A tooltip row's swatch and a chip's dot name a LINE, so both take -strong too. */
+.tip.float .tln i.h1,.schips .sw.h1{background:var(--mf-categorical-1-strong)}
+.tip.float .tln i.h2,.schips .sw.h2{background:var(--mf-categorical-2-strong)}
+.tip.float .tln i.h3,.schips .sw.h3{background:var(--mf-categorical-3-strong)}
+.tip.float .tln i.h4,.schips .sw.h4{background:var(--mf-categorical-4-strong)}
+.tip.float .tln i.h5,.schips .sw.h5{background:var(--mf-categorical-5-strong)}
+.tip.float .tln i.h6,.schips .sw.h6{background:var(--mf-categorical-6-strong)}
+.tip.float .tln i.h7,.schips .sw.h7{background:var(--mf-categorical-7-strong)}
+.tip.float .tln i.h8,.schips .sw.h8{background:var(--mf-categorical-8-strong)}
+.tip.float .tln i.h9,.schips .sw.h9{background:var(--mf-categorical-9-strong)}
+.tip.float .tln i.h10,.schips .sw.h10{background:var(--mf-categorical-10-strong)}
+.schips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
+/* `.chip.xs` — the chip on the 26px rung. `.cl` is the label (it opens the picker) and
+   `.cx` the remove BUTTON, shown on hover or focus. The kit's `.chip .x` stays the
+   static glyph, for a chip that only displays. */
+.chip.xs{height:26px;padding:0 4px 0 10px;gap:2px;font-size:12px;font-weight:400;border:1px solid transparent}
+.chip.xs:hover{border-color:var(--line)}
+.chip.xs .cl{display:inline-flex;align-items:center;gap:6px;max-width:260px;height:100%;padding:0 4px 0 0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.xs .sw{flex:none;width:8px;height:8px;border-radius:999px}
+.chip.xs .cx{flex:none;display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:999px;background:none;color:var(--icon);cursor:pointer;opacity:0;transition:opacity var(--t-ui),background-color var(--t-ui)}
+.chip.xs .cx svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2}
+.chip.xs:hover .cx,.chip.xs:focus-within .cx{opacity:1}
+.chip.xs .cx:hover,.chip.xs .cx:focus-visible{background:var(--m2);color:var(--ink)}
+.chip.xs .cl:focus-visible,.chip.xs .cx:focus-visible{outline:2px solid var(--mint);outline-offset:1px;border-radius:999px}
+.chip.xs.add{padding:0 10px;gap:4px;color:var(--grey);cursor:pointer;border-color:var(--line)}
+.chip.xs.add svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2}
+.chip.xs.add:hover{color:var(--ink)}
+
+/* ---- dark counterparts for §12 ---- */
+:is(.mf-dark,html:where([data-theme="dark"])) .kstrip .kc{box-shadow:-1px 0 0 var(--line),0 -1px 0 var(--line)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tc .tcedge{background:linear-gradient(to right,transparent,var(--surf) 85%)}
+:is(.mf-dark,html:where([data-theme="dark"])) .drawer .dh .mx:hover,:is(.mf-dark,html:where([data-theme="dark"])) .drawer .dh .mx:focus-visible{background:rgb(var(--mf-cream-rgb) / 0.07)}
+:is(.mf-dark,html:where([data-theme="dark"])) .kvlist .kvr:hover,:is(.mf-dark,html:where([data-theme="dark"])) .dlist>li:hover,:is(.mf-dark,html:where([data-theme="dark"])) .dlist .snips li:hover,:is(.mf-dark,html:where([data-theme="dark"])) .rbars .ra:hover,:is(.mf-dark,html:where([data-theme="dark"])) .rbars .ra:focus-visible{background:rgb(var(--mf-cream-rgb) / 0.05)}
+
+/* Focus coverage for the interactive controls the shared list missed. */
+.pgx:focus-visible,.nav button:focus-visible,.grp button:focus-visible,.pick:focus-visible,.step2 button:focus-visible,.acc .item:focus-visible,.tl .e:focus-visible,.drop:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+/* Windows High Contrast drops box-shadow and forces border colours, so both focus
+   mechanisms go silent; fall back to a system-coloured outline. */
+@media (forced-colors:active){
+  .btn.is-focus,.btn:focus-visible,.btn:focus,
+  input:focus,select:focus,textarea:focus,
+  .sel>.selv:focus,.sel .selq input:focus,.tcdw>input:focus,.tokens:focus-within
+  {outline:2px solid Highlight;outline-offset:2px}
+}

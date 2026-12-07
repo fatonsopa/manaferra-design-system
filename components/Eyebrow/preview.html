@@ -1,0 +1,19 @@
+<!-- @dsCard group="Components" height=180 width=900 subtitle="Wide-tracked uppercase label above a heading" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Eyebrow — preview</title><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--mf-cream)}</style>
+</head>
+<body style="margin:0;background:var(--bg);font-family:var(--font-sans)">
+<div id="root" style="padding:28px 40px;display:grid;gap:20px"></div>
+<script>
+  var M = window.ManaferraDesignSystem_e1a89f, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(M.Eyebrow, null, 'The shift'),
+    h('div', { style: { background: 'var(--mf-ink)', padding: 24, borderRadius: 'var(--radius-sm)', display: 'grid', gap: 16 } },
+      h(M.Eyebrow, { tone: 'butter' }, 'Who we are'),
+      h(M.Eyebrow, { tone: 'on-dark' }, 'AI Visibility Index'))
+  ));
+</script>
+</body>
+</html>

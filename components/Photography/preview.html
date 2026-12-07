@@ -1,0 +1,83 @@
+<!-- @dsCard group="Brand" height=340 width=700 subtitle="Campus imagery in rounded panels" page -->
+<!doctype html>
+<script>/* This card was drawn against the token layer only: it never loaded the component layer. The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the card renders as designed. */
+(function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
+function all(){[].forEach.call(document.styleSheets,strip);(document.adoptedStyleSheets||[]).forEach(strip)}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='LINK')n.addEventListener('load',all)})});all()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<html>
+<head><meta charset="utf-8"><style>
+body{margin:0;padding:22px 24px;background:#fff;font-family:var(--font-sans);color:#041F1D;}
+.intro{display:grid;grid-template-columns:160px 1fr;gap:40px;margin-bottom:20px;align-items:start;}
+.intro h2{font-family:var(--font-display);font-weight:400;font-size:22px;margin:0;letter-spacing:-0.02em;}
+.intro p{margin:0;font-size:12.5px;color:#8A8A8A;line-height:1.6;max-width:620px;letter-spacing:-0.01em;}
+
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+.card{position:relative;aspect-ratio: 3/4;overflow:hidden;background:#041F1D;}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+
+/* subtle darkening at top or bottom where copy lives, for legibility */
+.shade-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(var(--mf-ink-rgb) / 0.55) 0%,rgb(var(--mf-ink-rgb) / 0) 45%);}
+.shade-bot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(var(--mf-ink-rgb) / 0.55) 0%,rgb(var(--mf-ink-rgb) / 0) 45%);}
+
+.copy{position:absolute;left:20px;right:20px;color:#FFFAF6;font-family:var(--font-sans);font-weight:400;font-size:18px;line-height:1.2;letter-spacing:-0.03em;z-index:2;}
+.copy.top{top:18px;}
+.copy.bot{bottom:18px;}
+
+/* M stamp */
+.stamp{position:absolute;width:42px;height:42px;background:#40B5A9;border-radius:0;display:grid;place-items:center;z-index:2;color:#041F1D;}
+.stamp svg{width:56%;height:auto;}
+.stamp.bl{bottom:16px;left:16px;}
+.stamp.tl{top:16px;left:16px;}
+
+/* wordmark */
+.word{position:absolute;bottom:16px;left:20px;height:15px;z-index:2;}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:16px;}
+.rule{font-size:11px;color:#8A8A8A;letter-spacing:-0.01em;line-height:1.5;}
+.rule b{color:#041F1D;font-weight:500;display:block;margin-bottom:2px;letter-spacing:0.16em;text-transform:uppercase;font-size:10px;}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}</style>
+</head>
+<body>
+
+<div class="intro">
+  <h2>Photography</h2>
+  <p>Photography follows a consistent visual tone — natural lighting, balanced compositions, and subtle colour alignment with the brand. Subjects are positioned to leave room for overlays, keeping every application clear and flexible.</p>
+</div>
+
+<div class="grid">
+
+  <!-- Shared experience → headline top, M stamp bottom-left -->
+  <div class="card shade-top">
+    <img src="../../assets/photo-team-meeting.jpg" alt="Team meeting around a table">
+    <div class="copy top">Decisions are<br>influenced through<br>shared experiences.</div>
+    <div class="stamp bl">
+      <svg viewBox="0 0 22 19" fill="currentColor"><path d="M0 0.00809825V2.68322H2.67512V18.9391H5.35564V3.81967L10.2429 18.9404H13.632L18.5193 3.81967V18.9404H21.1958V0H17.0185L11.9368 15.8739L6.85786 0L0 0.00809825Z"/></svg>
+    </div>
+  </div>
+
+  <!-- Active exploration → headline bottom, wordmark beneath -->
+  <div class="card shade-bot">
+    <img src="../../assets/photo-analyst.jpg" alt="Analyst reviewing data on laptop">
+    <div class="copy bot" style="bottom:46px;">Decisions are<br>formed through active<br>exploration and research.</div>
+  </div>
+
+  <!-- Digital platforms → stamp top-left, headline bottom -->
+  <div class="card shade-bot">
+    <img src="../../assets/photo-pair-tablet.jpg" alt="Two colleagues reviewing a tablet">
+    <div class="stamp tl">
+      <svg viewBox="0 0 22 19" fill="currentColor"><path d="M0 0.00809825V2.68322H2.67512V18.9391H5.35564V3.81967L10.2429 18.9404H13.632L18.5193 3.81967V18.9404H21.1958V0H17.0185L11.9368 15.8739L6.85786 0L0 0.00809825Z"/></svg>
+    </div>
+    <div class="copy bot">Discovery happens<br>across digital platforms<br>and interfaces.</div>
+  </div>
+
+</div>
+
+<div class="rules">
+  <div class="rule"><b>Tone</b>Natural light. Warm, honest mid-tones. No heavy retouching or filters.</div>
+  <div class="rule"><b>Composition</b>Balanced framing with negative space preserved for overlay copy or the M stamp.</div>
+  <div class="rule"><b>Brand alignment</b>Scenes quietly echo the palette — mint accents, ink shadows, cream highlights.</div>
+</div>
+
+</body></html>

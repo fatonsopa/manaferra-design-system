@@ -1,0 +1,88 @@
+<!-- @dsCard group="Colors" height=900 width=1180 subtitle="Ten unordered steps for vendors, tools, owners, tags" page -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><style>
+body{margin:0;padding:28px 30px;background:var(--cream);font-family:var(--font-sans);color:var(--ink);letter-spacing:-0.01em}
+h2{font:500 16px/1.2 var(--font-sans);margin:0 0 5px}
+.x-lede{font-size:12px;color:var(--grey);margin:0 0 22px;max-width:800px;line-height:1.65;text-wrap:pretty}
+.x-sec{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey);margin:0 0 12px}
+.x-ramp{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-bottom:26px}
+.x-step{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surf)}
+.x-tint{height:52px;display:grid;place-items:center;font-size:11.5px;font-weight:500}
+.x-solid{height:16px}
+.x-meta{padding:7px 8px;font:400 9px/1.5 var(--font-mono);color:var(--grey)}
+.x-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.x-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.x-li{display:flex;align-items:center;gap:7px;font-size:12px}
+.x-dot{width:9px;height:9px;border-radius:999px;flex:none}
+.x-note{margin-top:6px;padding-top:16px;border-top:1px solid var(--mf-grey-300);font-size:12px;line-height:1.7;max-width:840px;text-wrap:pretty}
+.x-note b{font-weight:500}
+.x-note ul{margin:9px 0 0;padding-left:18px}.x-note li{margin-bottom:5px}
+.x-dark{background:var(--mf-ink);border-radius:10px;padding:18px 20px;margin-bottom:22px}
+</style>
+<style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--cream)}</style>
+</head>
+<body>
+<h2>Categorical ramp</h2>
+<p class="x-lede">For sets with no order: vendors, tools, owners, tags. Hue carries the identity and lightness carries nothing — every tint sits at the same value, so no step outranks another and contrast is one number for the whole set. Pick any step; 1 is not "first".</p>
+
+<div class="x-sec">The ten steps &middot; tint with its text, and the solid mark beneath</div>
+<div class="x-ramp">
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-1-bg);color:var(--mf-categorical-1-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-1-strong)"></div><div class="x-meta">1 · teal</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-2-bg);color:var(--mf-categorical-2-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-2-strong)"></div><div class="x-meta">2 · blue</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-3-bg);color:var(--mf-categorical-3-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-3-strong)"></div><div class="x-meta">3 · indigo</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-4-bg);color:var(--mf-categorical-4-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-4-strong)"></div><div class="x-meta">4 · violet</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-5-bg);color:var(--mf-categorical-5-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-5-strong)"></div><div class="x-meta">5 · clay</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-6-bg);color:var(--mf-categorical-6-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-6-strong)"></div><div class="x-meta">6 · amber</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-7-bg);color:var(--mf-categorical-7-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-7-strong)"></div><div class="x-meta">7 · olive</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-8-bg);color:var(--mf-categorical-8-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-8-strong)"></div><div class="x-meta">8 · green</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-9-bg);color:var(--mf-categorical-9-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-9-strong)"></div><div class="x-meta">9 · cyan</div></div>
+  <div class="x-step"><div class="x-tint" style="background:var(--mf-categorical-10-bg);color:var(--mf-categorical-10-fg)">Aa</div><div class="x-solid" style="background:var(--mf-categorical-10-strong)"></div><div class="x-meta">10 · plum</div></div>
+</div>
+
+<div class="x-sec">In use &middot; ten vendors as dense badges</div>
+<div class="x-row">
+  <span class="badge xs" style="background:var(--mf-categorical-1-bg);color:var(--mf-categorical-1-fg)">OpenAI</span>
+  <span class="badge xs" style="background:var(--mf-categorical-2-bg);color:var(--mf-categorical-2-fg)">Anthropic</span>
+  <span class="badge xs" style="background:var(--mf-categorical-3-bg);color:var(--mf-categorical-3-fg)">Google</span>
+  <span class="badge xs" style="background:var(--mf-categorical-4-bg);color:var(--mf-categorical-4-fg)">Perplexity</span>
+  <span class="badge xs" style="background:var(--mf-categorical-5-bg);color:var(--mf-categorical-5-fg)">Mistral</span>
+  <span class="badge xs" style="background:var(--mf-categorical-6-bg);color:var(--mf-categorical-6-fg)">Meta</span>
+  <span class="badge xs" style="background:var(--mf-categorical-7-bg);color:var(--mf-categorical-7-fg)">Cohere</span>
+  <span class="badge xs" style="background:var(--mf-categorical-8-bg);color:var(--mf-categorical-8-fg)">xAI</span>
+  <span class="badge xs" style="background:var(--mf-categorical-9-bg);color:var(--mf-categorical-9-fg)">Microsoft</span>
+  <span class="badge xs" style="background:var(--mf-categorical-10-bg);color:var(--mf-categorical-10-fg)">DeepSeek</span>
+</div>
+
+<div class="x-sec">Same set on dark &middot; the tint darkens, the text takes the light tint's value, the solid does not move</div>
+<div class="x-dark mf-dark">
+  <div class="x-row" style="margin-bottom:14px">
+    <span class="badge xs" style="background:var(--mf-categorical-1-bg);color:var(--mf-categorical-1-fg)">OpenAI</span>
+    <span class="badge xs" style="background:var(--mf-categorical-2-bg);color:var(--mf-categorical-2-fg)">Anthropic</span>
+    <span class="badge xs" style="background:var(--mf-categorical-3-bg);color:var(--mf-categorical-3-fg)">Google</span>
+    <span class="badge xs" style="background:var(--mf-categorical-4-bg);color:var(--mf-categorical-4-fg)">Perplexity</span>
+    <span class="badge xs" style="background:var(--mf-categorical-5-bg);color:var(--mf-categorical-5-fg)">Mistral</span>
+    <span class="badge xs" style="background:var(--mf-categorical-6-bg);color:var(--mf-categorical-6-fg)">Meta</span>
+    <span class="badge xs" style="background:var(--mf-categorical-7-bg);color:var(--mf-categorical-7-fg)">Cohere</span>
+    <span class="badge xs" style="background:var(--mf-categorical-8-bg);color:var(--mf-categorical-8-fg)">xAI</span>
+    <span class="badge xs" style="background:var(--mf-categorical-9-bg);color:var(--mf-categorical-9-fg)">Microsoft</span>
+    <span class="badge xs" style="background:var(--mf-categorical-10-bg);color:var(--mf-categorical-10-fg)">DeepSeek</span>
+  </div>
+  <div class="x-legend">
+    <span class="x-li" style="color:var(--mf-cream)"><span class="x-dot" style="background:var(--mf-categorical-1-strong)"></span>OpenAI</span>
+    <span class="x-li" style="color:var(--mf-cream)"><span class="x-dot" style="background:var(--mf-categorical-4-strong)"></span>Perplexity</span>
+    <span class="x-li" style="color:var(--mf-cream)"><span class="x-dot" style="background:var(--mf-categorical-6-strong)"></span>Meta</span>
+    <span class="x-li" style="color:var(--mf-cream)"><span class="x-dot" style="background:var(--mf-categorical-9-strong)"></span>Microsoft</span>
+  </div>
+</div>
+
+<div class="x-note"><b>Why ten, and what to do at eleven.</b>
+<ul>
+<li><b>Ten is where hue runs out.</b> At one lightness, past about eight steps the remaining gaps get smaller than the difference a chip's own ground already makes, so a ninth and a first start being confused at badge size — scattered through a table, not sitting side by side as they are above.</li>
+<li><b>Past step 10, cycle.</b> Go back to 1 and let the label carry the distinction. An honest repeat is better than four steps nobody can tell apart.</li>
+<li><b>If a surface needs more than ten at once, colour has stopped being the encoding.</b> Group the categories, or drop to labels. That is a real answer, not a workaround.</li>
+</ul>
+<b>Do not borrow the other ramps.</b> <code>--mf-ordinal-*</code> is a lightness arc and reads as ranked — its own comment forbids categorical use. <code>--mf-seq-*</code> is lightness as the value itself. <code>--mf-chart-*</code> is six ordered series on the mint ramp, so three of its steps measured 3.94:1, 2.50:1 and 1.62:1 against a card when they were used for seven categories.</div>
+</body>
+</html>

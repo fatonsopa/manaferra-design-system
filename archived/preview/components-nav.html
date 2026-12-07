@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Top nav bar" subtitle="Mint pill header + Work With Us CTA" viewport="900x120" -->
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:#FFFAF6;font-family:var(--font-sans);}
+
+.bar{
+  display:flex;align-items:center;gap:40px;padding:10px 14px 10px 22px;
+  background:#C1E8E5;color:var(--mf-ink);
+}
+
+.logo{display:flex;align-items:center;color:var(--mf-ink);}
+.logo img{height:20px;width:auto;display:block;}
+
+.nav{display:flex;gap:30px;flex:1;}
+.nav a{
+  font-family:var(--font-sans);font-size:14px;color:var(--mf-ink);
+  text-decoration:none;font-weight:400;letter-spacing:-0.02em;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+}
+.nav a .chev{width:10px;height:10px;opacity:0.75;}
+
+/* Primary button — standard from button component (mint 2, radius 7, 55h, inset icon tile) */
+.cta{
+  display:inline-flex;align-items:center;justify-content:space-between;
+  background:var(--mf-mint);color:var(--mf-ink);
+  border-radius:7px;height:48px;padding:0 0 0 18px;
+  font-family:var(--font-sans);font-weight:500;font-size:14px;letter-spacing:-0.02em;
+  text-decoration:none;border:none;cursor:pointer;gap:14px;
+}
+.cta .icon{
+  width:40px;height:38px;background:var(--mf-ink);border-radius:5px;margin:5px;
+  display:grid;place-items:center;
+}
+.cta .icon svg{width:16px;height:16px;stroke:var(--mf-mint);}
+
+.label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-muted);margin-top:14px;}
+</style></head>
+<body>
+  <div class="bar">
+    <div class="logo">
+      <img src="../assets/logo-wordmark-dark-mint.svg" alt="Manaferra">
+    </div>
+    <div class="nav">
+      <a>Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a>Intelligence</a>
+      <a>About</a>
+      <a>Careers</a>
+    </div>
+    <a class="cta">Work With Us<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+  </div>
+  <div class="label">Top Nav — bg C1E8E5 · wordmark left · primary button (standard)</div>
+</body></html>

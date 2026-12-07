@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- @dsCard group="Spacing" name="Corner radii" subtitle="5 / 7 / 9 / 12 / 16 / 30 / 44 — the whole scale" viewport="700x170" -->
+<html>
+<head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;background:#fff;font-family:var(--font-sans);}
+.card{padding:26px 28px;}
+.lbl{font-family:var(--font-sans);font-size:12px;color:var(--fg-muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px;}
+.row{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;}
+.item{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.box{background:var(--mf-mint);}
+.val{font-size:11px;color:var(--fg);font-weight:500;letter-spacing:-0.01em;}
+.name{font-size:10.5px;color:var(--fg-muted);letter-spacing:-0.01em;text-align:center;}
+.note{font-size:12px;color:var(--fg-muted);margin-top:18px;max-width:640px;line-height:1.6;letter-spacing:-0.01em;}
+</style></head>
+<body class="card">
+  <div class="lbl">Corner radii</div>
+  <div class="row">
+    <div class="item"><div class="box" style="width:60px;height:60px;border-radius:5px"></div><div class="val">5</div><div class="name">inset icon tile<br/>in a button</div></div>
+    <div class="item"><div class="box" style="width:60px;height:60px;border-radius:7px"></div><div class="val">7</div><div class="name">button · chip<br/>badge · symbol</div></div>
+    <div class="item"><div class="box" style="width:60px;height:60px;border-radius:9px"></div><div class="val">9</div><div class="name">menu row · compact<br/>field · pagination</div></div>
+    <div class="item"><div class="box" style="width:60px;height:60px;border-radius:12px"></div><div class="val">12</div><div class="name">input · table<br/>small card</div></div>
+    <div class="item"><div class="box" style="width:60px;height:60px;border-radius:16px"></div><div class="val">16</div><div class="name">card · modal<br/>small panel</div></div>
+    <div class="item"><div class="box" style="width:60px;height:60px;border-radius:30px"></div><div class="val">30</div><div class="name">website card<br/>nav pill</div></div>
+    <div class="item"><div class="box" style="width:60px;height:60px;border-radius:44px"></div><div class="val">44</div><div class="name">full-width<br/>section panel</div></div>
+  </div>
+  <div class="note">Seven steps, no others. Buttons, chips, badges and the M symbol share 7px — precise and quietly rounded. An element inset inside another drops one step (a 7px button holds a 5px icon tile) so corners stay concentric. Pills use 999px.</div>
+</body></html>

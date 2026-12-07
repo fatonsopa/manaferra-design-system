@@ -1,0 +1,25 @@
+<!-- @dsCard group="Type" height=280 width=700 subtitle="H1/H2/H3 serif display" page -->
+<!doctype html>
+<script>/* This card was drawn against the token layer only: it never loaded the component layer. The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the card renders as designed. */
+(function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
+function all(){[].forEach.call(document.styleSheets,strip);(document.adoptedStyleSheets||[]).forEach(strip)}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='LINK')n.addEventListener('load',all)})});all()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<html>
+<head><meta charset="utf-8"><style>body{margin:0;background:#fff;}
+.card{padding:24px 28px;}
+.label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-muted);margin-top:6px;font-family:var(--font-sans);}
+.row + .row{margin-top:18px;}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}</style>
+</head>
+<body class="card mf-type">
+  <div class="row"><div class="mf-h1">Students are finding colleges</div></div>
+  <div class="label">H1 · Season Mix · 56 / 1.1 / -0.02em</div>
+
+  <div class="row" style="margin-top:22px;"><div class="mf-h2">Every channel where students decide.</div></div>
+  <div class="label">H2 · Season Mix · 38 / 1.13</div>
+
+  <div class="row" style="margin-top:22px;"><div class="mf-h3">Measure monthly, adjust quarterly</div></div>
+  <div class="label">H3 · Season Mix · 30 / 1.1</div>
+</body></html>

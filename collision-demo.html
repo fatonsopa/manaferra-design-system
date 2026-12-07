@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primary Button on Mint Panel — Collision Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/bundle.css">
+  <style>
+    body { padding: 40px; font-family: system-ui; }
+    .demo { margin: 40px 0; }
+    .demo h3 { margin: 0 0 12px 0; font-size: 14px; font-weight: 600; color: #041F1D; }
+    .demo > div { padding: 24px; border-radius: 8px; width: fit-content; }
+    .chip { display: inline-block; }
+  </style>
+</head>
+<body>
+
+<h1>Primary Button on Mint Panel — Collision</h1>
+<p>The button background and panel background are now both Mint 200 #96D7D1 in light mode. Here's the problem:</p>
+
+<div class="demo">
+  <h3>CURRENT STATE (Problem) — Button plate vanishes on mint panel</h3>
+  <div class="mf-surface-mint" style="background: var(--bg-panel-mint);">
+    <button class="btn">Primary Button</button>
+    <p style="color: var(--fg); margin-top: 12px; font-size: 13px;">The button ground is invisible. Only the dark icon tile and white text read.</p>
+  </div>
+</div>
+
+<div class="demo">
+  <h3>OPTION A — Accept it (no changes)</h3>
+  <div class="mf-surface-mint" style="background: var(--bg-panel-mint);">
+    <button class="btn">Primary Button</button>
+    <p style="color: var(--fg); margin-top: 12px; font-size: 13px;">Same as above. Document that primary buttons are not used on mint panels.</p>
+  </div>
+</div>
+
+<div class="demo">
+  <h3>OPTION B — Add a ring (1px Dark Mint hairline)</h3>
+  <div class="mf-surface-mint" style="background: var(--bg-panel-mint);">
+    <button class="btn" style="border: 1px solid #318E84;">Primary Button</button>
+    <p style="color: var(--fg); margin-top: 12px; font-size: 13px;">Button now has a subtle outline. The plate is edged.</p>
+  </div>
+</div>
+
+<div class="demo">
+  <h3>OPTION C — Step the panel up (Mint 100 #C1E8E5)</h3>
+  <div style="background: #C1E8E5;">
+    <button class="btn">Primary Button</button>
+    <p style="color: var(--fg); margin-top: 12px; font-size: 13px;">Panel is now lighter. Button plate is clearly visible. This restyles every mint panel in the kit.</p>
+  </div>
+</div>
+
+<div class="demo">
+  <h3>Also affected: Chips on mint background</h3>
+  <div class="mf-surface-mint" style="background: var(--bg-panel-mint);">
+    <span class="chip" style="background: var(--mf-mint-200); color: var(--ink); padding: 6px 12px; border-radius: 16px; font-size: 13px;">Chip</span>
+    <p style="color: var(--fg); margin-top: 12px; font-size: 13px;">Chips also ground on Mint 200. Same collision, but less critical (the icon tile in buttons is less present here).</p>
+  </div>
+</div>
+
+</body>
+</html>

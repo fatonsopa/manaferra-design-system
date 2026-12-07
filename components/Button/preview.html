@@ -1,0 +1,18 @@
+<!-- @dsCard group="Components" height=200 width=900 subtitle="Signature right-side arrow tile, 7px radius, no shadow" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button — preview</title><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}</style>
+</head>
+<body style="margin:0;background:var(--bg);font-family:var(--font-sans)">
+<div id="root" style="padding:32px 40px;display:grid;gap:20px"></div>
+<script>
+  var M = window.ManaferraDesignSystem_e1a89f, h = React.createElement;
+  var row = function () { return h.apply(null, ['div', { style: { display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' } }].concat([].slice.call(arguments))); };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    row(h(M.Button, null, 'Primary'), h(M.Button, { variant: 'ink' }, 'Ink'), h(M.Button, { variant: 'outline' }, 'Outline'), h(M.Button, { variant: 'ghost', icon: false }, 'Ghost'), h(M.Button, { variant: 'warning' }, 'Warning'), h(M.Button, { variant: 'danger' }, 'Danger')),
+    row(h(M.Button, null, 'Large'), h(M.Button, { size: 'sm' }, 'Small'), h(M.Button, { size: 'xs' }, 'Extra small'), h(M.Button, { icon: 'only', 'aria-label': 'Open' }), h(M.Button, { disabled: true }, 'Disabled'))
+  ));
+</script>
+</body>
+</html>

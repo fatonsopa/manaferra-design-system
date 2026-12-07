@@ -1,0 +1,88 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manaferra Design System</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--fg); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:0; width:960px; height:112px; }
+  .art svg { display:block; width:960px; height:112px; overflow:hidden; }
+  .deep { fill:var(--mf-mint-800); }
+  .brand { fill:var(--mf-mint); }
+  .tint { fill:var(--mf-mint-100); }
+  .acid { fill:var(--mf-acid); }
+  .blk { rx:var(--radius-lg); }
+  .dot { fill:var(--mf-mint); }
+  .words { position:absolute; left:var(--sp-7); right:var(--sp-7); bottom:var(--sp-7); }
+  .name { margin:0; font-family:var(--font-display); font-weight:400; font-size:64px; line-height:.95; letter-spacing:-0.02em; color:var(--fg); white-space:nowrap; }
+  .tag { margin:var(--sp-3) 0 0 2px; font-size:14px; line-height:20px; color:var(--fg-muted); max-width:440px; }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 960 112" width="960" height="112">
+<!--
+  blocks      mf-mint-800 456 wide (the Dark Mint ramp; holds on both grounds) · mf-mint (Clean Mint, the brand colour) 240 · mf-mint-100 tint 128 · mf-acid (Acid Green, used sparingly) 88, short and bled off the right edge — the top band, ≈ 39% of 960×288
+  arrangement a strip of unequal bands bled off the top, bottoms on one line at y=112, sp-4 gutters; the name sits beneath because "Manaferra Design System" is wider than 440px at 64px
+  pattern     the Square / "Signal" square-dot field (README: Patterns — signal-fade "decays across the field"): Clean Mint squares on the deep block, sp-2 squares shrinking to 2px left → right at an sp-7 pitch, 42 units
+  scales      sides in sp-2 multiples; gutters sp-4; pitch sp-7; block corners radius-lg; dots square (the symbol's tile is radius 0)
+-->
+<rect class="deep blk" x="0" y="-12" width="456" height="124" rx="12"/>
+<rect class="brand blk" x="472" y="-12" width="240" height="124" rx="12"/>
+<rect class="tint blk" x="728" y="-12" width="128" height="124" rx="12"/>
+<rect class="acid blk" x="872" y="-12" width="100" height="76" rx="12"/>
+<rect class="dot" x="24" y="16" width="8" height="8"/>
+<rect class="dot" x="24" y="48" width="8" height="8"/>
+<rect class="dot" x="24" y="80" width="8" height="8"/>
+<rect class="dot" x="56" y="16" width="8" height="8"/>
+<rect class="dot" x="56" y="48" width="8" height="8"/>
+<rect class="dot" x="56" y="80" width="8" height="8"/>
+<rect class="dot" x="88" y="16" width="8" height="8"/>
+<rect class="dot" x="88" y="48" width="8" height="8"/>
+<rect class="dot" x="88" y="80" width="8" height="8"/>
+<rect class="dot" x="120" y="16" width="8" height="8"/>
+<rect class="dot" x="120" y="48" width="8" height="8"/>
+<rect class="dot" x="120" y="80" width="8" height="8"/>
+<rect class="dot" x="153" y="17" width="6" height="6"/>
+<rect class="dot" x="153" y="49" width="6" height="6"/>
+<rect class="dot" x="153" y="81" width="6" height="6"/>
+<rect class="dot" x="185" y="17" width="6" height="6"/>
+<rect class="dot" x="185" y="49" width="6" height="6"/>
+<rect class="dot" x="185" y="81" width="6" height="6"/>
+<rect class="dot" x="217" y="17" width="6" height="6"/>
+<rect class="dot" x="217" y="49" width="6" height="6"/>
+<rect class="dot" x="217" y="81" width="6" height="6"/>
+<rect class="dot" x="249" y="17" width="6" height="6"/>
+<rect class="dot" x="249" y="49" width="6" height="6"/>
+<rect class="dot" x="249" y="81" width="6" height="6"/>
+<rect class="dot" x="282" y="18" width="4" height="4"/>
+<rect class="dot" x="282" y="50" width="4" height="4"/>
+<rect class="dot" x="282" y="82" width="4" height="4"/>
+<rect class="dot" x="314" y="18" width="4" height="4"/>
+<rect class="dot" x="314" y="50" width="4" height="4"/>
+<rect class="dot" x="314" y="82" width="4" height="4"/>
+<rect class="dot" x="346" y="18" width="4" height="4"/>
+<rect class="dot" x="346" y="50" width="4" height="4"/>
+<rect class="dot" x="346" y="82" width="4" height="4"/>
+<rect class="dot" x="379" y="19" width="2" height="2"/>
+<rect class="dot" x="379" y="51" width="2" height="2"/>
+<rect class="dot" x="379" y="83" width="2" height="2"/>
+<rect class="dot" x="411" y="19" width="2" height="2"/>
+<rect class="dot" x="411" y="51" width="2" height="2"/>
+<rect class="dot" x="411" y="83" width="2" height="2"/>
+<rect class="dot" x="443" y="19" width="2" height="2"/>
+<rect class="dot" x="443" y="51" width="2" height="2"/>
+<rect class="dot" x="443" y="83" width="2" height="2"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Manaferra Design System</h1>
+<p class="tag">Ecosystem → Signals → Clarity.</p>
+</div>
+</div>
+</body>
+</html>

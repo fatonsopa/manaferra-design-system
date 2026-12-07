@@ -1,0 +1,27 @@
+<!-- @dsCard group="Type" height=170 width=700 subtitle="Wide-tracked caps on dark" page -->
+<!doctype html>
+<script>/* This card was drawn against the token layer only: it never loaded the component layer. The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the card renders as designed. */
+(function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
+function all(){[].forEach.call(document.styleSheets,strip);(document.adoptedStyleSheets||[]).forEach(strip)}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.tagName==='LINK')n.addEventListener('load',all)})});all()}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<html>
+<head><meta charset="utf-8"><style>body{margin:0;background:var(--mf-ink);}
+.card{padding:32px 28px;}
+.label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(var(--mf-white-rgb) / 0.5);margin-top:8px;font-family:var(--font-sans);}
+.row{display:flex;gap:40px;align-items:center;}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--mf-ink)}</style>
+</head>
+<body class="card mf-type mf-surface-dark">
+  <div class="row">
+    <div>
+      <span class="mf-eyebrow" style="color:var(--mf-butter);">THE SHIFT</span>
+      <div class="label">Eyebrow · Basier 16 · tracking 0.35em · butter on dark</div>
+    </div>
+    <div>
+      <span class="mf-eyebrow-step">01</span>
+      <div class="label">Step · Basier 13 · tracking 0.2em · butter</div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,115 @@
+<!-- @dsCard group="Components" height=1560 width=1180 subtitle="prose · code · tree · uploads · avatars · placement · route bar" page -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Content, shell &amp; states</title><style>
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-sans);padding:30px 0 44px}
+h1{font-family:var(--font-display);font-size:30px;line-height:1.1;letter-spacing:-0.02em;margin:0 0 8px}
+.lede{font-size:13px;color:var(--fg-muted);margin:0 0 26px;line-height:1.6;max-width:820px}
+.sec{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--fg-accent);padding-bottom:8px;border-bottom:1px solid var(--border);margin:32px 0 18px}
+.lbl{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:12px}
+.note2{font-size:12px;color:var(--fg-muted);line-height:1.6;margin-top:12px}
+.shelldemo{border:1px dashed var(--border);border-radius:var(--radius-lg);padding:14px 0;background:var(--mf-mint-50)}
+.shelldemo .inner{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;font-size:12px;color:var(--fg-muted)}
+.tiprow{display:flex;gap:34px;align-items:center;flex-wrap:wrap;padding:14px 0 22px}
+.rbardemo{position:relative;height:52px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-raised)}
+.rbardemo .rbar{position:absolute}
+a{color:var(--link)}a:hover{color:var(--link-hover)}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}</style>
+</head>
+<body>
+<div class="shell">
+<h1>Content, shell &amp; states</h1>
+<p class="lede">The vocabulary a page needs once it stops being a grid of components: the container it sits in, the typography for content the product did not author, the states an upload passes through, and the placement contract for anything that floats.</p>
+
+<div class="sec">Page shell</div>
+<div class="shelldemo"><div class="shell"><div class="inner"><code>.shell</code> — max-width <code>1440px</code>, gutter <code>32px</code> (<code>20px</code> under 900). <code>.shell.wide</code> 1720 · <code>.shell.text</code> 760.<br>A <code>.grid</code> is a <b>card grid inside a shell</b>; it never sets page width itself. Vertical rhythm comes from <code>.shell-sec</code>.</div></div></div>
+
+<div class="sec">Rendered prose</div>
+<div class="grid c2">
+  <div class="card">
+    <div class="prose">
+      <h2>What counts as a first answer</h2>
+      <p>The first named institution in the engine's response, before any list or citation block. Answers that open with a disclaimer are measured from the first substantive sentence.</p>
+      <ul><li>Position is recorded per engine, per run.</li><li>A tie resolves to the earlier mention.</li><li>Cited-but-unnamed does not count.</li></ul>
+      <blockquote>Prompts re-run weekly; the sampling window closes Sunday 23:59 UTC.</blockquote>
+      <p>Set the window with <code>--window=7d</code> when running locally.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="lbl">Code block</div>
+    <div class="codeblock">
+      <div class="cbbar"><span>response.json</span><span>copy</span></div>
+      <pre><code>{
+  "institution": "Northfield University",
+  "position": 1,
+  "engines": ["chatgpt", "gemini"],
+  "cited": true
+}</code></pre>
+    </div>
+    <div class="lbl" style="margin:24px 0 10px">Collapsible tree</div>
+    <div class="tree">
+      <div class="node open"><div class="nd"><svg class="tw" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="k">result</span><span class="cnt">4 keys</span></div>
+        <div class="kids">
+          <div class="leaf"><span class="k">institution</span>: <span class="v str">"Northfield University"</span></div>
+          <div class="leaf"><span class="k">position</span>: <span class="v num">1</span></div>
+          <div class="node"><div class="nd"><svg class="tw" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span class="k">engines</span><span class="cnt">2 items</span></div>
+            <div class="kids"><div class="leaf"><span class="v str">"chatgpt"</span></div><div class="leaf"><span class="v str">"gemini"</span></div></div>
+          </div>
+          <div class="leaf"><span class="k">competitor</span>: <span class="v nul">null</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">Upload states</div>
+<div class="grid c2">
+  <div class="card">
+    <div class="frow queued"><div class="ic">CSV</div><div class="nm">prompts-q3.csv<div class="fmeta">Queued · 240 KB</div></div><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="frow uploading"><div class="ic">CSV</div><div class="nm">competitors.csv<div class="fmeta"><span class="spin fspin"></span>Uploading · 62%</div><div class="fbar" style="--f-progress:62%"><i></i></div></div><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="frow done"><div class="ic">XLS</div><div class="nm">institutions.xlsx<div class="fmeta">Complete · 1.2 MB</div></div><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="frow err"><div class="ic">PDF</div><div class="nm">brand-guide.pdf<div class="fmeta">Failed · file exceeds 10 MB</div></div><button type="button" class="retry">Retry</button><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <p class="note2">Queued, uploading, complete and failed — the two states an unstyled component looks broken in are the two the kit previously did not cover.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Avatars — image first, initials as fallback</div>
+    <div class="row" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div class="avatars"><div class="av">AS</div><div class="av">MK</div><div class="av">RB</div><div class="av dark">+4</div></div>
+      <div class="av sq" title="Institution logo"><span>NU</span></div>
+      <div class="av lg">AS</div>
+      <div class="av smx">MK</div>
+    </div>
+    <p class="note2">An <code>&lt;img&gt;</code> inside <code>.av</code> now fills and crops with no per-consumer CSS. <b>People keep the circle; institutions take <code>.av.sq</code></b> — a circular crop eats a wordmark, and <code>object-fit:contain</code> on a white ground is what a logo needs.</p>
+    <div class="lbl" style="margin:24px 0 12px">Route progress</div>
+    <div class="rbardemo"><div class="rbar"><i></i></div><div style="padding:18px 16px;font-size:12px;color:var(--fg-muted)">2px, fixed to the viewport top, indeterminate until the route resolves, then <code>.done</code> fades it out.</div></div>
+  </div>
+</div>
+
+<div class="sec">Popover placement</div>
+<p class="lede" style="margin:-6px 0 0">The kit specifies the contract — default side and align, a 6px offset, a 6px arrow that tracks the box. Collision detection stays with the consumer's positioner; it must write the resolved side back as <code>data-side</code> so these rules apply. Two identical triggers then place identically wherever they sit.</p>
+<div class="tiprow">
+  <span class="tip" data-side="top">Top · default</span>
+  <span class="tip" data-side="bottom">Bottom</span>
+  <span class="tip" data-side="left">Left</span>
+  <span class="tip" data-side="right">Right</span>
+  <span class="tip" data-side="top" data-align="start">Top · start</span>
+</div>
+<div class="grid c3">
+  <div class="card" style="min-height:300px">
+    <div class="lbl">Menu · bottom-start (default)</div>
+    <div class="sel open" style="max-width:230px"><button type="button" class="selv"><span>All engines</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it on">All engines</div><div class="it">ChatGPT</div><div class="it">Gemini</div></div></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:300px">
+    <div class="lbl">Menu · flipped up</div>
+    <div class="sel up open" style="max-width:230px"><button type="button" class="selv"><span>Rows per page</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu"><div class="it">20</div><div class="it on">50</div><div class="it">100</div></div></div>
+    <p class="note2">A select on the last row of a table has to open upward — <code>.sel.up</code>, or <code>data-side="top"</code> from the positioner.</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Overflow · aligned end</div>
+    <div style="display:flex;justify-content:flex-end"><span class="pop open"><button type="button" class="more" aria-label="More actions" aria-expanded="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button><div class="menu" data-align="end"><div class="it">Rename</div><div class="it">Move to project</div><div class="sep"></div><div class="it danger">Delete</div></div></span></div>
+    <p class="note2" style="margin-top:200px">The three-dots trigger carries its state in <b>colour and a ghost wash</b>, never a border or focus ring.</p>
+  </div>
+</div>
+</div>
+</body></html>

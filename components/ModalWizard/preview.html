@@ -1,0 +1,126 @@
+<!-- @dsCard group="Components" height=620 width=1000 subtitle="Titled dialog, step rail, back / continue / finish" page -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Manaferra — Two-step modal</title>
+<style>
+body{margin:0;min-height:100dvh;background:var(--m1);font-family:var(--font-sans);color:var(--ink);letter-spacing:-0.01em}
+.modal{padding:0;--modal-max:720px;display:flex;flex-direction:column;overflow:visible;max-height:none}
+[hidden]{display:none!important}
+.mhead{padding:18px 20px 14px;flex:none}
+.mhead .eyebrow{font-size:10.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.modal h4{font-size:20px;margin:0 0 6px}
+.modal p{font-size:12.5px}
+.mbody{padding:4px 20px 18px;overflow:visible;min-height:0}
+.mbody .stack{gap:11px}
+.mbody input[type=text],.mbody input[type=email],.mbody input[type=date]{height:42px}
+.mbody textarea{min-height:66px}
+.mbody .sel>.selv{height:42px}
+.mbody legend{margin-bottom:9px}
+.mbody .note{padding:11px 13px;font-size:12.5px}
+.mfoot{display:flex;align-items:center;gap:10px;padding:13px 20px;border-top:1px solid var(--line);background:var(--m1);border-radius:0 0 16px 16px;flex:none}
+.mfoot .pos{font-size:12px;color:var(--grey);margin-right:auto}
+.modal .steps{margin-top:14px}
+.modal .step{font-size:14px}
+.modal .step .n{width:29px;height:29px;font-size:13px}
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{display:none}.pane.on{display:block}
+fieldset{border:0;padding:0;margin:0}
+</style><style>/* The page clears every card's own page background (html, body { background: transparent }). Paint it one layer up instead, so the card shows on the ground it was drawn for in both themes. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--m1)}</style>
+</head>
+<body>
+<div class="scrim"></div>
+<div class="modal lg" role="dialog" aria-modal="true" aria-labelledby="wz-title">
+  <button type="button" class="mx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="mhead">
+    <div class="eyebrow">New audit</div>
+    <h4 id="wz-title">Set up an AI visibility audit</h4>
+    <p>Two steps: tell us who the audit is for, then choose what it should cover.</p>
+    <div class="steps">
+      <div class="step now" data-step="1"><span class="n">1</span>Institution</div>
+      <div class="rail"></div>
+      <div class="step" data-step="2"><span class="n">2</span>Audit scope</div>
+    </div>
+  </div>
+
+  <div class="mbody">
+    <div class="pane on" data-pane="1">
+      <div class="stack">
+        <div class="fieldrow">
+          <div><label for="f-inst">Institution name</label><input id="f-inst" type="text" placeholder="e.g. Northfield University"></div>
+          <div><label for="f-dom">Primary domain</label><input id="f-dom" type="text" placeholder="northfield.edu"><div class="hint">Used to match answers back to you.</div></div>
+        </div>
+        <div class="fieldrow">
+          <div><label for="f-mail">Work email</label><input id="f-mail" type="email" value="admissions@northfield.edu"></div>
+          <div><label>Segment</label>
+            <div class="sel" id="seg"><button type="button" class="selv"><span>Online programs</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="menu"><div class="its"><div class="it on">Online programs<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div class="it">MBA &amp; graduate</div><div class="it">Undergraduate</div><div class="it">International</div></div></div>
+            </div>
+          </div>
+        </div>
+        <fieldset><legend>Reporting cadence</legend>
+          <div class="row">
+            <label class="choice"><span class="radio on"></span>Monthly</label>
+            <label class="choice"><span class="radio"></span>Quarterly</label>
+            <label class="choice"><span class="radio"></span>One-off</label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="2">
+      <div class="stack">
+        <fieldset><legend>Engines to sample</legend>
+          <div class="fieldrow">
+            <label class="choice"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>ChatGPT</label>
+            <label class="choice"><span class="check on"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Perplexity</label>
+            <label class="choice"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Gemini</label>
+            <label class="choice"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>AI Overviews</label>
+          </div>
+        </fieldset>
+        <div class="fieldrow">
+          <div><label for="f-progs">Programs to track</label><input id="f-progs" type="text" value="MBA, MSN, MPA"><div class="hint">Comma separated, up to ten.</div></div>
+          <div><label for="f-start">Start date</label><input id="f-start" type="date" value="2026-10-01"></div>
+        </div>
+        <div><label for="f-notes">What should the audit answer?</label><textarea id="f-notes" placeholder="e.g. Which competitors get named ahead of us for online MBA questions?"></textarea></div>
+        <label class="choice"><span class="switch on"></span>Email me the weekly digest</label>
+        <div class="note"><span class="pipe"></span><span>Sampling starts within an hour of finishing. The first full report lands after seven days of data.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mfoot">
+    <span class="pos" id="wz-pos">Step 1 of 2</span>
+    <button type="button" class="btn plain out" id="wz-back" disabled>Back</button>
+    <button type="button" class="btn plain" id="wz-next">Continue</button>
+    <button type="button" class="btn plain" id="wz-done" hidden>Finish setup</button>
+  </div>
+</div>
+<script>
+(function(){
+  var step=1,d=document;
+  function paint(){
+    d.querySelectorAll('[data-pane]').forEach(function(p){p.classList.toggle('on',+p.dataset.pane===step)});
+    d.querySelectorAll('.step').forEach(function(s){var n=+s.dataset.step;s.classList.toggle('now',n===step);s.classList.toggle('done',n<step)});
+    d.getElementById('wz-pos').textContent='Step '+step+' of 2';
+    d.getElementById('wz-back').disabled=step===1;
+    d.getElementById('wz-next').hidden=step===2;
+    d.getElementById('wz-done').hidden=step!==2;
+  }
+  d.getElementById('wz-next').onclick=function(){step=2;paint()};
+  d.getElementById('wz-back').onclick=function(){step=1;paint()};
+  var sel=d.getElementById('seg');
+  sel.querySelector('.selv').onclick=function(e){e.stopPropagation();sel.classList.toggle('open')};
+  sel.querySelectorAll('.it').forEach(function(it){it.onclick=function(){
+    sel.querySelectorAll('.it').forEach(function(o){o.classList.remove('on');var c=o.querySelector('.ck');if(c)c.remove()});
+    it.classList.add('on');it.insertAdjacentHTML('beforeend','<svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>');
+    sel.querySelector('.selv span').textContent=it.textContent.trim();sel.classList.remove('open')}});
+  d.addEventListener('click',function(){sel.classList.remove('open')});
+  d.querySelectorAll('.choice').forEach(function(l){l.onclick=function(){
+    var k=l.querySelector('.check,.switch'),r=l.querySelector('.radio');
+    if(k)k.classList.toggle('on');
+    if(r){l.closest('.row').querySelectorAll('.radio').forEach(function(o){o.classList.remove('on')});r.classList.add('on')}}});
+  paint();
+})();
+</script>
+</body></html>

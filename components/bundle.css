@@ -94,6 +94,40 @@
   --mf-ordinal-neutral-rgb: var(--mf-grey-500-rgb);
   --mf-ordinal-neutral-bg-rgb: var(--mf-grey-100-rgb);
   --mf-ordinal-neutral-strong-rgb: 86 86 86;   /* @kind other */
+  --mf-ordinal-1-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-1-bg-rgb: 207 247 241;   /* @kind other */
+  --mf-ordinal-1-fg-rgb: 0 115 106;   /* @kind other */
+  --mf-ordinal-1-strong-rgb: 0 107 98;   /* @kind other */
+  --mf-ordinal-2-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-2-bg-rgb: 212 246 230;   /* @kind other */
+  --mf-ordinal-2-fg-rgb: 27 116 86;   /* @kind other */
+  --mf-ordinal-2-strong-rgb: 24 107 80;   /* @kind other */
+  --mf-ordinal-3-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-3-bg-rgb: 220 245 220;   /* @kind other */
+  --mf-ordinal-3-fg-rgb: 61 113 64;   /* @kind other */
+  --mf-ordinal-3-strong-rgb: 57 105 60;   /* @kind other */
+  --mf-ordinal-4-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-4-bg-rgb: 230 242 212;   /* @kind other */
+  --mf-ordinal-4-fg-rgb: 86 109 43;   /* @kind other */
+  --mf-ordinal-4-strong-rgb: 81 102 41;   /* @kind other */
+  --mf-ordinal-5-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-5-bg-rgb: 240 239 207;   /* @kind other */
+  --mf-ordinal-5-fg-rgb: 107 102 25;   /* @kind other */
+  --mf-ordinal-5-strong-rgb: 101 96 24;   /* @kind other */
+  --mf-ordinal-6-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-6-bg-rgb: 250 235 206;   /* @kind other */
+  --mf-ordinal-6-fg-rgb: 124 94 19;   /* @kind other */
+  --mf-ordinal-6-strong-rgb: 116 89 18;   /* @kind other */
+  --mf-ordinal-7-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-7-bg-rgb: 255 232 211;   /* @kind other */
+  --mf-ordinal-7-fg-rgb: 136 87 31;   /* @kind other */
+  --mf-ordinal-7-strong-rgb: 127 81 30;   /* @kind other */
+  --mf-ordinal-8-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-8-bg-rgb: 255 231 221;   /* @kind other */
+  --mf-ordinal-8-fg-rgb: 143 80 50;   /* @kind other */
+  --mf-ordinal-8-strong-rgb: 134 76 48;   /* @kind other */
+  --mf-ordinal-neutral-on-rgb: var(--mf-cream-rgb);
+  --mf-ordinal-neutral-fg-rgb: 74 74 74;   /* @kind other */
   --mf-categorical-1-bg-rgb: 207 233 230;   /* @kind other */
   --mf-categorical-2-bg-rgb: 205 226 236;   /* @kind other */
   --mf-categorical-3-bg-rgb: 214 219 238;   /* @kind other */
@@ -104,6 +138,26 @@
   --mf-categorical-8-bg-rgb: 205 231 216;   /* @kind other */
   --mf-categorical-9-bg-rgb: 204 228 233;   /* @kind other */
   --mf-categorical-10-bg-rgb: 237 217 224;   /* @kind other */
+  --mf-categorical-1-fg-rgb: 31 95 89;   /* @kind other */
+  --mf-categorical-1-strong-rgb: 62 143 134;   /* @kind other */
+  --mf-categorical-2-fg-rgb: 29 85 112;   /* @kind other */
+  --mf-categorical-2-strong-rgb: 59 127 158;   /* @kind other */
+  --mf-categorical-3-fg-rgb: 58 68 120;   /* @kind other */
+  --mf-categorical-3-strong-rgb: 90 100 160;   /* @kind other */
+  --mf-categorical-4-fg-rgb: 90 58 107;   /* @kind other */
+  --mf-categorical-4-strong-rgb: 130 86 143;   /* @kind other */
+  --mf-categorical-5-fg-rgb: 122 66 48;   /* @kind other */
+  --mf-categorical-5-strong-rgb: 166 97 72;   /* @kind other */
+  --mf-categorical-6-fg-rgb: 110 83 18;   /* @kind other */
+  --mf-categorical-6-strong-rgb: 154 118 34;   /* @kind other */
+  --mf-categorical-7-fg-rgb: 78 92 30;   /* @kind other */
+  --mf-categorical-7-strong-rgb: 113 130 47;   /* @kind other */
+  --mf-categorical-8-fg-rgb: 36 88 64;   /* @kind other */
+  --mf-categorical-8-strong-rgb: 61 128 96;   /* @kind other */
+  --mf-categorical-9-fg-rgb: 35 90 98;   /* @kind other */
+  --mf-categorical-9-strong-rgb: 61 131 144;   /* @kind other */
+  --mf-categorical-10-fg-rgb: 110 58 76;   /* @kind other */
+  --mf-categorical-10-strong-rgb: 150 86 107;   /* @kind other */
   --mf-seq-1-rgb: var(--mf-mint-50-rgb);
   --mf-seq-2-rgb: var(--mf-mint-100-rgb);
   --mf-seq-3-rgb: var(--mf-mint-200-rgb);
@@ -175,6 +229,16 @@
   --mf-categorical-8-bg-rgb: 18 48 31;   /* @kind other */
   --mf-categorical-9-bg-rgb: 18 48 52;   /* @kind other */
   --mf-categorical-10-bg-rgb: 52 30 39;   /* @kind other */
+  --mf-categorical-1-fg-rgb: 207 233 230;   /* @kind other */
+  --mf-categorical-2-fg-rgb: 205 226 236;   /* @kind other */
+  --mf-categorical-3-fg-rgb: 214 219 238;   /* @kind other */
+  --mf-categorical-4-fg-rgb: 228 216 234;   /* @kind other */
+  --mf-categorical-5-fg-rgb: 240 216 207;   /* @kind other */
+  --mf-categorical-6-fg-rgb: 242 227 198;   /* @kind other */
+  --mf-categorical-7-fg-rgb: 223 232 200;   /* @kind other */
+  --mf-categorical-8-fg-rgb: 205 231 216;   /* @kind other */
+  --mf-categorical-9-fg-rgb: 204 228 233;   /* @kind other */
+  --mf-categorical-10-fg-rgb: 237 217 224;   /* @kind other */
   --bg-rgb: var(--mf-ink-rgb);
   --bg-raised-rgb: var(--mf-dark-surface-rgb);
   --bg-soft-rgb: var(--mf-mint-800-rgb);
@@ -185,6 +249,7 @@
   --link-rgb: var(--mf-mint-100-rgb);
   --link-hover-rgb: var(--mf-cream-rgb);
   --mf-warning-rgb: var(--mf-acid-rgb);
+  --mf-warning-bg-rgb: initial;   /* --mf-warning-bg is rgba(232, 230, 128, 0.16) in dark — an alpha is already baked in, so no triple exists */
   --mf-info-rgb: var(--mf-mint-200-rgb);
   --mf-info-bg-rgb: var(--mf-mint-800-rgb);
   --mf-success-rgb: var(--mf-mint-200-rgb);
@@ -209,6 +274,40 @@
   --mf-ordinal-neutral-rgb: var(--mf-grey-300-rgb);
   --mf-ordinal-neutral-bg-rgb: 27 38 36;   /* @kind other */
   --mf-ordinal-neutral-strong-rgb: 211 218 216;   /* @kind other */
+  --mf-ordinal-1-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-1-bg-rgb: 3 54 49;   /* @kind other */
+  --mf-ordinal-1-fg-rgb: 133 231 219;   /* @kind other */
+  --mf-ordinal-1-strong-rgb: 177 246 237;   /* @kind other */
+  --mf-ordinal-2-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-2-bg-rgb: 2 55 38;   /* @kind other */
+  --mf-ordinal-2-fg-rgb: 149 231 196;   /* @kind other */
+  --mf-ordinal-2-strong-rgb: 187 246 219;   /* @kind other */
+  --mf-ordinal-3-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-3-bg-rgb: 16 55 20;   /* @kind other */
+  --mf-ordinal-3-fg-rgb: 171 228 173;   /* @kind other */
+  --mf-ordinal-3-strong-rgb: 202 243 202;   /* @kind other */
+  --mf-ordinal-4-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-4-bg-rgb: 37 52 1;   /* @kind other */
+  --mf-ordinal-4-fg-rgb: 196 222 153;   /* @kind other */
+  --mf-ordinal-4-strong-rgb: 219 239 188;   /* @kind other */
+  --mf-ordinal-5-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-5-bg-rgb: 50 47 1;   /* @kind other */
+  --mf-ordinal-5-fg-rgb: 219 215 141;   /* @kind other */
+  --mf-ordinal-5-strong-rgb: 236 234 180;   /* @kind other */
+  --mf-ordinal-6-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-6-bg-rgb: 59 43 0;   /* @kind other */
+  --mf-ordinal-6-fg-rgb: 239 207 137;   /* @kind other */
+  --mf-ordinal-6-strong-rgb: 251 228 177;   /* @kind other */
+  --mf-ordinal-7-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-7-bg-rgb: 68 37 0;   /* @kind other */
+  --mf-ordinal-7-fg-rgb: 254 198 144;   /* @kind other */
+  --mf-ordinal-7-strong-rgb: 254 224 196;   /* @kind other */
+  --mf-ordinal-8-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-8-bg-rgb: 75 31 8;   /* @kind other */
+  --mf-ordinal-8-fg-rgb: 254 195 169;   /* @kind other */
+  --mf-ordinal-8-strong-rgb: 254 223 209;   /* @kind other */
+  --mf-ordinal-neutral-on-rgb: var(--mf-ink-rgb);
+  --mf-ordinal-neutral-fg-rgb: var(--mf-grey-300-rgb);
   --mf-seq-1-rgb: 11 47 44;   /* @kind other */
   --mf-seq-2-rgb: var(--mf-mint-800-rgb);
   --mf-seq-3-rgb: var(--mf-mint-700-rgb);

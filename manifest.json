@@ -178,7 +178,7 @@
     {
       "name": "ColorsPrimary",
       "group": "Colors",
-      "summary": "Primary palette — Dark Mint · Clean Mint · Calm Cream · Acid Green · neutrals.",
+      "summary": "Primary palette — Dark Mint · Clean Mint · Calm Cream · Acid Green · neutrals · hue ramps.",
       "page": true
     },
     {

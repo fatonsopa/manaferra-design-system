@@ -13,6 +13,17 @@
   --mf-mint-700: #23655e; /* Dark Mint ramp (primary → darkest). Accent TEXT on cream (6.29:1) — use instead of Clean Mint for text. */
   --mf-mint-800: #153c38; /* Dark Mint ramp (primary → darkest). Second stop of the brand gradient; dark soft panels. */
   --mf-mint-900: #041f1d; /* = Dark Mint */
+  --mf-acid-50: #fbfadf; /* Acid Green ramp (50 lightest → 950 darkest). */
+  --mf-acid-100: #f5f3bd; /* Acid Green ramp (50 lightest → 950 darkest). */
+  --mf-acid-200: #eeec9f; /* Acid Green ramp (50 lightest → 950 darkest). */
+  --mf-acid-300: #e8e680; /* Acid Green ramp (50 lightest → 950 darkest). = Acid Green (--mf-acid). */
+  --mf-acid-400: #dcd86a; /* Acid Green ramp (50 lightest → 950 darkest). */
+  --mf-acid-500: #b5a93a; /* Acid Green ramp (50 lightest → 950 darkest). */
+  --mf-acid-600: #957f1a; /* Acid Green ramp (50 lightest → 950 darkest). */
+  --mf-acid-700: #78600f; /* Acid Green ramp (50 lightest → 950 darkest). Holds text on cream (5.82:1). = --mf-warning. */
+  --mf-acid-800: #5f4c0c; /* Acid Green ramp (50 lightest → 950 darkest). Holds text on cream (8.02:1). */
+  --mf-acid-900: #4a3b0a; /* Acid Green ramp (50 lightest → 950 darkest). Holds text on cream (10.54:1). */
+  --mf-acid-950: #2b2306; /* Acid Green ramp (50 lightest → 950 darkest). Holds text on cream (15.05:1). */
   --mf-grey-100: #e7eae9; /* Disabled fills, hairline blocks */
   --mf-grey-300: #b9c2bf; /* Placeholders, muted dates */
   --mf-grey-500: #6e6e6e; /* TEXT: muted text, captions — 4.92:1 on cream */
@@ -22,18 +33,41 @@
   --mf-dark-grey-2: #7e9a95; /* Secondary muted on dark */
   --mf-dark-grey-3: #6e827d; /* Placeholders on dark */
   --mf-dark-grey-4: #4e6b66; /* Disabled / out-of-range on dark */
-  --mf-clay: #8a5a44; /* Negative / failed */
-  --mf-clay-200: #d9a88e; /* The same hue on dark surfaces */
-  --mf-warning: #78600f; /* TEXT: needs attention — the Acid Green hue, darkened to hold text. 5.83:1 on cream, 4.64:1 on --mf-warning-bg (Acid Green). */
+  --mf-clay-50: #f8efea; /* Clay ramp (50 lightest → 950 darkest). */
+  --mf-clay-100: #f1ded4; /* Clay ramp (50 lightest → 950 darkest). */
+  --mf-clay-200: #e6c3b1; /* Clay ramp (50 lightest → 950 darkest). */
+  --mf-clay-300: #d9a88e; /* Clay ramp (50 lightest → 950 darkest). The clay --mf-clay takes on dark surfaces; this step was --mf-clay-200 before the ramp gave the hue eleven numbered steps. */
+  --mf-clay-400: #c98b6e; /* Clay ramp (50 lightest → 950 darkest). */
+  --mf-clay-500: #a66148; /* Clay ramp (50 lightest → 950 darkest). Holds text on cream (4.58:1). = --mf-categorical-5-strong. */
+  --mf-clay-600: #8a5a44; /* Clay ramp (50 lightest → 950 darkest). Holds text on cream (5.59:1). = --mf-clay (negative / failed). */
+  --mf-clay-700: #744a38; /* Clay ramp (50 lightest → 950 darkest). Holds text on cream (7.29:1). */
+  --mf-clay-800: #5e3c2d; /* Clay ramp (50 lightest → 950 darkest). Holds text on cream (9.38:1). */
+  --mf-clay-900: #4a2f24; /* Clay ramp (50 lightest → 950 darkest). Holds text on cream (11.76:1). */
+  --mf-clay-950: #2e1d16; /* Clay ramp (50 lightest → 950 darkest). Holds text on cream (15.54:1). */
+  --mf-clay: var(--mf-clay-600); /* Negative / failed */
+  --mf-blue-50: #eef5f9; /* Blue ramp (50 lightest → 950 darkest). */
+  --mf-blue-100: #cde2ec; /* Blue ramp (50 lightest → 950 darkest). = --mf-categorical-2-bg. */
+  --mf-blue-200: #a9ccdd; /* Blue ramp (50 lightest → 950 darkest). */
+  --mf-blue-300: #7fb1c9; /* Blue ramp (50 lightest → 950 darkest). */
+  --mf-blue-400: #5a98b6; /* Blue ramp (50 lightest → 950 darkest). */
+  --mf-blue-500: #3b7f9e; /* Blue ramp (50 lightest → 950 darkest). = --mf-categorical-2-strong. */
+  --mf-blue-600: #2d6a86; /* Blue ramp (50 lightest → 950 darkest). Holds text on cream (5.76:1). */
+  --mf-blue-700: #1d5570; /* Blue ramp (50 lightest → 950 darkest). Holds text on cream (7.83:1). = --mf-categorical-2-fg. */
+  --mf-blue-800: #17455b; /* Blue ramp (50 lightest → 950 darkest). Holds text on cream (9.94:1). */
+  --mf-blue-900: #123647; /* Blue ramp (50 lightest → 950 darkest). Holds text on cream (12.32:1). */
+  --mf-blue-950: #0b222d; /* Blue ramp (50 lightest → 950 darkest). Holds text on cream (15.81:1). */
+  --mf-warning: var(--mf-acid-700); /* TEXT: needs attention — the Acid Green hue, darkened to hold text. 5.83:1 on cream, 4.64:1 on --mf-warning-bg (Acid Green). */
   --mf-warning-bg: var(--mf-acid); /* Ground for a warning banner or badge; mf-warning text sits on it. */
   --mf-danger-bg: rgba(138, 90, 68, 0.10); /* Ground for an error banner or badge; mf-clay text sits on it. */
   --mf-row-zebra: rgba(64, 181, 169, 0.045); /* Table row states — translucent so they layer over any surface. Zebra stripe. */
   --mf-row-hover: rgba(64, 181, 169, 0.09); /* Table row states — translucent so they layer over any surface. Hovered row. */
   --mf-row-selected: rgba(64, 181, 169, 0.10); /* Table row states — translucent so they layer over any surface. Selected row. */
+  --mf-scrim: rgba(4, 31, 29, 0.45); /* Dialog, sheet and drawer backdrop — Dark Mint at 45% on light and 60% on dark, so the page behind an overlay reads as inert. `.scrim` is the only thing that should dim a page. */
   --mf-info: var(--mf-mint-700); /* Status TEXT: information. On bg and mf-info-bg. */
   --mf-info-bg: var(--mf-mint-100); /* Status ground: information. */
   --mf-success: #2a7a70; /* TEXT: 4.91:1 on cream, 4.61:1 on --mf-success-bg. Its own value, not a mint-ramp alias — the ramp step (#318E84) is 3.79:1. */
   --mf-success-bg: var(--mf-mint-50); /* Status ground: success; mf-success text sits on it. */
+  --mf-success-strong: #1b4d48; /* Deeper success fill for hover / active, and the deep success ground on a light surface — the success hue carried past --mf-success (9.20:1 on cream). Its own value, not a mint-ramp step, for the reason --mf-success is. */
   --mf-white: #ffffff; /* Pure white — raised cards (bg-raised) on the cream page. */
   --mf-black: #000000; /* Pure black — only for the symbol on black. */
   --mf-butter: var(--mf-acid); /* Deprecated alias — existing files still resolve; do not use in new work. */
@@ -189,17 +223,19 @@
   --icon: var(--mf-icon); /* Component layer: icon colour; tiles re-bind it locally. */
 }
 [data-theme="dark"] {
-  --mf-clay: var(--mf-clay-200);
+  --mf-clay: var(--mf-clay-300);
   --mf-warning: var(--mf-acid);
   --mf-warning-bg: rgba(232, 230, 128, 0.16);
   --mf-danger-bg: rgba(217, 168, 142, 0.14);
   --mf-row-zebra: rgba(193, 232, 229, 0.05);
   --mf-row-hover: rgba(193, 232, 229, 0.10);
   --mf-row-selected: rgba(64, 181, 169, 0.18);
+  --mf-scrim: rgba(4, 31, 29, 0.6);
   --mf-info: var(--mf-mint-200);
   --mf-info-bg: var(--mf-mint-800);
   --mf-success: var(--mf-mint-200);
   --mf-success-bg: var(--mf-mint-800);
+  --mf-success-strong: var(--mf-mint-100);
   --mf-butter: var(--mf-acid);
   --mf-teal: var(--mf-mint);
   --mf-mint-2: var(--mf-mint);

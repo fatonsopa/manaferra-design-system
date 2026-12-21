@@ -1,4 +1,4 @@
-<!-- @dsCard group="Colors" height=340 width=700 subtitle="Dark Mint · Clean Mint · Calm Cream · Acid Green · neutrals" page -->
+<!-- @dsCard group="Colors" height=910 width=700 subtitle="Dark Mint · Clean Mint · Calm Cream · Acid Green · neutrals · hue ramps" page -->
 <!doctype html>
 <script>/* This card was drawn against the token layer only: it never loaded the component layer. The page preloads components/bundle.css into every card, so switch off its component rules (everything after .mf-component-layer) and the card renders as designed. */
 (function(){function strip(sh){try{var r=sh.cssRules,m=-1,i;for(i=0;i<r.length;i++){if(r[i].selectorText==='.mf-component-layer'){m=i;break}}if(m<0)return;for(i=r.length-1;i>=m;i--)sh.deleteRule(i)}catch(e){}}
@@ -20,6 +20,19 @@ body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}
 .hex{font-size:11px;color:var(--fg-muted);font-variant-numeric:tabular-nums;}
 
 .mono{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;}
+.ramp{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;}
+.rc{display:flex;flex-direction:column;gap:3px;}
+.rchip{height:44px;border-radius:0;border:1px solid rgba(0,0,0,0.05);}
+.rstep{font-size:9px;letter-spacing:0.08em;color:var(--fg-muted);font-variant-numeric:tabular-nums;}
+.rhex{font-size:8.5px;color:var(--fg-muted);font-variant-numeric:tabular-nums;}
+.rlbl{font-size:11px;color:var(--mf-ink);font-weight:500;margin:16px 0 8px;}
+.rlbl span{font-weight:400;color:var(--fg-muted);}
+.rlbl code{font-family:var(--font-mono);font-size:10px;}
+.pair{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+.scrims{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.sc{position:relative;height:64px;border-radius:9px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);}
+.sc i{position:absolute;inset:0;}
+.sc b{position:absolute;left:10px;bottom:8px;font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#FFFAF6;}
 .mc{display:flex;flex-direction:column;gap:4px;}
 .mchip{height:54px;border-radius:0;border:1px solid rgba(0,0,0,0.05);}
 .mhex{font-size:9.5px;color:var(--fg-muted);font-variant-numeric:tabular-nums;}
@@ -48,5 +61,59 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div class="mc"><div class="mchip" style="background:#96D7D1"></div><div class="mhex">#96D7D1</div></div>
   <div class="mc"><div class="mchip" style="background:#C1E8E5"></div><div class="mhex">#C1E8E5</div></div>
   <div class="mc"><div class="mchip" style="background:#ECF8F7"></div><div class="mhex">#ECF8F7</div></div>
+</div>
+
+<div class="sub">Hue ramps — eleven steps each, one value in both themes</div>
+<div class="rlbl">Acid Green ramp <span><code>--mf-acid-50</code> → <code>--mf-acid-950</code> · 300 is Acid Green, 700 is <code>--mf-warning</code></span></div>
+<div class="ramp">
+  <div class="rc"><div class="rchip" style="background:#FBFADF"></div><div class="rstep">50</div><div class="rhex">#FBFADF</div></div>
+  <div class="rc"><div class="rchip" style="background:#F5F3BD"></div><div class="rstep">100</div><div class="rhex">#F5F3BD</div></div>
+  <div class="rc"><div class="rchip" style="background:#EEEC9F"></div><div class="rstep">200</div><div class="rhex">#EEEC9F</div></div>
+  <div class="rc"><div class="rchip" style="background:#E8E680"></div><div class="rstep">300</div><div class="rhex">#E8E680</div></div>
+  <div class="rc"><div class="rchip" style="background:#DCD86A"></div><div class="rstep">400</div><div class="rhex">#DCD86A</div></div>
+  <div class="rc"><div class="rchip" style="background:#B5A93A"></div><div class="rstep">500</div><div class="rhex">#B5A93A</div></div>
+  <div class="rc"><div class="rchip" style="background:#957F1A"></div><div class="rstep">600</div><div class="rhex">#957F1A</div></div>
+  <div class="rc"><div class="rchip" style="background:#78600F"></div><div class="rstep">700</div><div class="rhex">#78600F</div></div>
+  <div class="rc"><div class="rchip" style="background:#5F4C0C"></div><div class="rstep">800</div><div class="rhex">#5F4C0C</div></div>
+  <div class="rc"><div class="rchip" style="background:#4A3B0A"></div><div class="rstep">900</div><div class="rhex">#4A3B0A</div></div>
+  <div class="rc"><div class="rchip" style="background:#2B2306"></div><div class="rstep">950</div><div class="rhex">#2B2306</div></div>
+</div>
+<div class="rlbl">Clay ramp <span><code>--mf-clay-50</code> → <code>--mf-clay-950</code> · 300 is clay on dark, 600 is <code>--mf-clay</code></span></div>
+<div class="ramp">
+  <div class="rc"><div class="rchip" style="background:#F8EFEA"></div><div class="rstep">50</div><div class="rhex">#F8EFEA</div></div>
+  <div class="rc"><div class="rchip" style="background:#F1DED4"></div><div class="rstep">100</div><div class="rhex">#F1DED4</div></div>
+  <div class="rc"><div class="rchip" style="background:#E6C3B1"></div><div class="rstep">200</div><div class="rhex">#E6C3B1</div></div>
+  <div class="rc"><div class="rchip" style="background:#D9A88E"></div><div class="rstep">300</div><div class="rhex">#D9A88E</div></div>
+  <div class="rc"><div class="rchip" style="background:#C98B6E"></div><div class="rstep">400</div><div class="rhex">#C98B6E</div></div>
+  <div class="rc"><div class="rchip" style="background:#A66148"></div><div class="rstep">500</div><div class="rhex">#A66148</div></div>
+  <div class="rc"><div class="rchip" style="background:#8A5A44"></div><div class="rstep">600</div><div class="rhex">#8A5A44</div></div>
+  <div class="rc"><div class="rchip" style="background:#744A38"></div><div class="rstep">700</div><div class="rhex">#744A38</div></div>
+  <div class="rc"><div class="rchip" style="background:#5E3C2D"></div><div class="rstep">800</div><div class="rhex">#5E3C2D</div></div>
+  <div class="rc"><div class="rchip" style="background:#4A2F24"></div><div class="rstep">900</div><div class="rhex">#4A2F24</div></div>
+  <div class="rc"><div class="rchip" style="background:#2E1D16"></div><div class="rstep">950</div><div class="rhex">#2E1D16</div></div>
+</div>
+<div class="rlbl">Blue ramp <span><code>--mf-blue-50</code> → <code>--mf-blue-950</code> · 100 / 500 / 700 are the categorical blue triple</span></div>
+<div class="ramp">
+  <div class="rc"><div class="rchip" style="background:#EEF5F9"></div><div class="rstep">50</div><div class="rhex">#EEF5F9</div></div>
+  <div class="rc"><div class="rchip" style="background:#CDE2EC"></div><div class="rstep">100</div><div class="rhex">#CDE2EC</div></div>
+  <div class="rc"><div class="rchip" style="background:#A9CCDD"></div><div class="rstep">200</div><div class="rhex">#A9CCDD</div></div>
+  <div class="rc"><div class="rchip" style="background:#7FB1C9"></div><div class="rstep">300</div><div class="rhex">#7FB1C9</div></div>
+  <div class="rc"><div class="rchip" style="background:#5A98B6"></div><div class="rstep">400</div><div class="rhex">#5A98B6</div></div>
+  <div class="rc"><div class="rchip" style="background:#3B7F9E"></div><div class="rstep">500</div><div class="rhex">#3B7F9E</div></div>
+  <div class="rc"><div class="rchip" style="background:#2D6A86"></div><div class="rstep">600</div><div class="rhex">#2D6A86</div></div>
+  <div class="rc"><div class="rchip" style="background:#1D5570"></div><div class="rstep">700</div><div class="rhex">#1D5570</div></div>
+  <div class="rc"><div class="rchip" style="background:#17455B"></div><div class="rstep">800</div><div class="rhex">#17455B</div></div>
+  <div class="rc"><div class="rchip" style="background:#123647"></div><div class="rstep">900</div><div class="rhex">#123647</div></div>
+  <div class="rc"><div class="rchip" style="background:#0B222D"></div><div class="rstep">950</div><div class="rhex">#0B222D</div></div>
+</div>
+<div class="rlbl">Overlay scrim <span><code>--mf-scrim</code> · Dark Mint at 45% on light, 60% on dark</span></div>
+<div class="scrims">
+  <div class="sc" style="background:#FFFAF6"><i style="background:rgba(4, 31, 29, 0.45)"></i><b style="color:#041F1D">light · 45%</b></div>
+  <div class="sc" style="background:#041F1D"><i style="background:rgba(4, 31, 29, 0.6)"></i><b>dark · 60%</b></div>
+</div>
+<div class="rlbl">Deep success <span><code>--mf-success-strong</code> · hover and active success fill</span></div>
+<div class="pair">
+  <div class="rc"><div class="rchip" style="background:#2A7A70"></div><div class="rstep">success</div><div class="rhex">#2A7A70</div></div>
+  <div class="rc"><div class="rchip" style="background:#1B4D48"></div><div class="rstep">success-strong</div><div class="rhex">#1B4D48</div></div>
 </div>
 </body></html>

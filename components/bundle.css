@@ -41,6 +41,17 @@
   --mf-mint-700-rgb: 35 101 94;   /* @kind other */
   --mf-mint-800-rgb: 21 60 56;   /* @kind other */
   --mf-mint-900-rgb: 4 31 29;   /* @kind other */
+  --mf-acid-50-rgb: 251 250 223;   /* @kind other */
+  --mf-acid-100-rgb: 245 243 189;   /* @kind other */
+  --mf-acid-200-rgb: 238 236 159;   /* @kind other */
+  --mf-acid-300-rgb: 232 230 128;   /* @kind other */
+  --mf-acid-400-rgb: 220 216 106;   /* @kind other */
+  --mf-acid-500-rgb: 181 169 58;   /* @kind other */
+  --mf-acid-600-rgb: 149 127 26;   /* @kind other */
+  --mf-acid-700-rgb: 120 96 15;   /* @kind other */
+  --mf-acid-800-rgb: 95 76 12;   /* @kind other */
+  --mf-acid-900-rgb: 74 59 10;   /* @kind other */
+  --mf-acid-950-rgb: 43 35 6;   /* @kind other */
   --mf-grey-100-rgb: 231 234 233;   /* @kind other */
   --mf-grey-300-rgb: 185 194 191;   /* @kind other */
   --mf-grey-500-rgb: 110 110 110;   /* @kind other */
@@ -50,14 +61,36 @@
   --mf-dark-grey-2-rgb: 126 154 149;   /* @kind other */
   --mf-dark-grey-3-rgb: 110 130 125;   /* @kind other */
   --mf-dark-grey-4-rgb: 78 107 102;   /* @kind other */
-  --mf-clay-rgb: 138 90 68;   /* @kind other */
-  --mf-clay-200-rgb: 217 168 142;   /* @kind other */
-  --mf-warning-rgb: 120 96 15;   /* @kind other */
+  --mf-clay-50-rgb: 248 239 234;   /* @kind other */
+  --mf-clay-100-rgb: 241 222 212;   /* @kind other */
+  --mf-clay-200-rgb: 230 195 177;   /* @kind other */
+  --mf-clay-300-rgb: 217 168 142;   /* @kind other */
+  --mf-clay-400-rgb: 201 139 110;   /* @kind other */
+  --mf-clay-500-rgb: 166 97 72;   /* @kind other */
+  --mf-clay-600-rgb: 138 90 68;   /* @kind other */
+  --mf-clay-700-rgb: 116 74 56;   /* @kind other */
+  --mf-clay-800-rgb: 94 60 45;   /* @kind other */
+  --mf-clay-900-rgb: 74 47 36;   /* @kind other */
+  --mf-clay-950-rgb: 46 29 22;   /* @kind other */
+  --mf-clay-rgb: var(--mf-clay-600-rgb);
+  --mf-blue-50-rgb: 238 245 249;   /* @kind other */
+  --mf-blue-100-rgb: 205 226 236;   /* @kind other */
+  --mf-blue-200-rgb: 169 204 221;   /* @kind other */
+  --mf-blue-300-rgb: 127 177 201;   /* @kind other */
+  --mf-blue-400-rgb: 90 152 182;   /* @kind other */
+  --mf-blue-500-rgb: 59 127 158;   /* @kind other */
+  --mf-blue-600-rgb: 45 106 134;   /* @kind other */
+  --mf-blue-700-rgb: 29 85 112;   /* @kind other */
+  --mf-blue-800-rgb: 23 69 91;   /* @kind other */
+  --mf-blue-900-rgb: 18 54 71;   /* @kind other */
+  --mf-blue-950-rgb: 11 34 45;   /* @kind other */
+  --mf-warning-rgb: var(--mf-acid-700-rgb);
   --mf-warning-bg-rgb: var(--mf-acid-rgb);
   --mf-info-rgb: var(--mf-mint-700-rgb);
   --mf-info-bg-rgb: var(--mf-mint-100-rgb);
   --mf-success-rgb: 42 122 112;   /* @kind other */
   --mf-success-bg-rgb: var(--mf-mint-50-rgb);
+  --mf-success-strong-rgb: 27 77 72;   /* @kind other */
   --mf-white-rgb: 255 255 255;   /* @kind other */
   --mf-black-rgb: 0 0 0;   /* @kind other */
   --mf-butter-rgb: var(--mf-acid-rgb);
@@ -189,7 +222,8 @@
   --mf-info-bg-rgb: var(--mf-mint-800-rgb);
   --mf-success-rgb: var(--mf-mint-200-rgb);
   --mf-success-bg-rgb: var(--mf-mint-800-rgb);
-  --mf-clay-rgb: var(--mf-clay-200-rgb);
+  --mf-success-strong-rgb: var(--mf-mint-100-rgb);
+  --mf-clay-rgb: var(--mf-clay-300-rgb);
   --mf-chart-1-rgb: var(--mf-mint-100-rgb);
   --mf-chart-2-rgb: var(--mf-mint-200-rgb);
   --mf-chart-3-rgb: var(--mf-mint-300-rgb);
@@ -241,11 +275,13 @@
   --mf-row-zebra:    rgba(193, 232, 229, 0.05);
   --mf-row-hover:    rgba(193, 232, 229, 0.10);
   --mf-row-selected: rgba(64, 181, 169, 0.18);
+  --mf-scrim:       rgba(4, 31, 29, 0.6);
   --mf-info:        var(--mf-mint-200);
   --mf-info-bg:     var(--mf-mint-800);
   --mf-success:     var(--mf-mint-200);
   --mf-success-bg:  var(--mf-mint-800);
-  --mf-clay:        var(--mf-clay-200);
+  --mf-success-strong: var(--mf-mint-100);
+  --mf-clay:        var(--mf-clay-300);
   /* Chart series — ramp reversed so the dark steps don't vanish on the dark field */
   --mf-chart-1:     var(--mf-mint-100);
   --mf-chart-2:     var(--mf-mint-200);
@@ -917,7 +953,7 @@ legend{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(-
    positioned. Widths are clamped: a bare percentage tracks the screen, so at
    1920 a 76% dialog is ~1460px, wider than the table behind it. The demo box
    below re-scopes them to absolute; nothing else should. */
-.scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:rgb(var(--mf-ink-rgb) / 0.45)}
+.scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:var(--mf-scrim)}
 .modal{position:fixed;z-index:var(--z-modal);left:50%;top:50%;transform:translate(-50%,-50%);width:min(76%,var(--modal-max,560px));max-height:calc(100dvh - 64px);overflow:auto;background:var(--surf);border-radius:16px;padding:24px}
 .modal.lg{--modal-max:760px}
 .modal.sm{--modal-max:420px}
@@ -1138,11 +1174,11 @@ a,button,input,select,textarea,label,summary,
    inverts to a fill because a 10% clay wash is too weak a ground for an action. In dark
    the wash is the DEFAULT, and on a mid-tone ground (--m2 inside .tc .tcsel is mint-700)
    it all but vanishes — the irreversible action becomes the faintest control on the bar.
-   .surf gives it the fill for the same reason light already has one. Ink on clay-200 is
+   .surf gives it the fill for the same reason light already has one. Ink on clay-300 is
    9.1:1; on Acid Green 12.6:1. Light needs no rule. */
-:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf{background:var(--mf-clay-200);color:var(--mf-ink);border-color:transparent}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf{background:var(--mf-clay-300);color:var(--mf-ink);border-color:transparent}
 :is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf .tile{background:var(--mf-ink)}
-:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf .tile svg{stroke:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger.surf .tile svg{stroke:var(--mf-clay-300)}
 :is(.mf-dark,html:where([data-theme="dark"])) .btn.warning.surf{background:var(--mf-acid);color:var(--mf-ink);border-color:transparent}
 :is(.mf-dark,html:where([data-theme="dark"])) .btn.warning.surf .tile{background:var(--mf-ink)}
 :is(.mf-dark,html:where([data-theme="dark"])) .btn.warning.surf .tile svg{stroke:var(--mf-acid)}
@@ -1161,8 +1197,8 @@ a,button,input,select,textarea,label,summary,
 :is(.mf-dark,html:where([data-theme="dark"])) .cal .d.off,:is(.mf-dark,html:where([data-theme="dark"])) .cal .d[aria-disabled="true"]{color:var(--mf-dark-grey-4)}
 :is(.mf-dark,html:where([data-theme="dark"])) .cal .d.no{color:var(--mf-dark-grey-3)}
 :is(.mf-dark,html:where([data-theme="dark"])) .crumbs svg{stroke:var(--mf-dark-grey-4)}
-:is(.mf-dark,html:where([data-theme="dark"])) .tc .status.fail .pip{background:var(--mf-clay-200)}
-:is(.mf-dark,html:where([data-theme="dark"])) .tc .dn{color:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tc .status.fail .pip{background:var(--mf-clay-300)}
+:is(.mf-dark,html:where([data-theme="dark"])) .tc .dn{color:var(--mf-clay-300)}
 :is(.mf-dark,html:where([data-theme="dark"])) .skel{background:linear-gradient(90deg,var(--m1) 0%,var(--mf-dark-shimmer) 50%,var(--m1) 100%)}
 :is(.mf-dark,html:where([data-theme="dark"])) .ch-m{color:var(--mf-ink)}
 :is(.mf-dark,html:where([data-theme="dark"])) .tc .tcbar input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393A29E' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E")}
@@ -1232,9 +1268,9 @@ a,button,input,select,textarea,label,summary,
    so the fill carries the state and the type goes cream (5.8:1). */
 .btn.danger{background:var(--mf-clay);color:var(--mf-cream)}
 .btn.danger .tile{background:var(--mf-ink)}
-.btn.danger .tile svg{stroke:var(--mf-clay-200)}
-:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger{background:var(--mf-danger-bg);color:var(--mf-clay-200)}
-:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger .tile{background:var(--mf-clay-200)}
+.btn.danger .tile svg{stroke:var(--mf-clay-300)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger{background:var(--mf-danger-bg);color:var(--mf-clay-300)}
+:is(.mf-dark,html:where([data-theme="dark"])) .btn.danger .tile{background:var(--mf-clay-300)}
 :is(.mf-dark,html:where([data-theme="dark"])) .btn.danger .tile svg{stroke:var(--mf-ink)}
 /* both are tints, so the light wash the solid buttons use disappears */
 .btn.warning:not(:disabled):hover,.btn.warning.is-hover,
@@ -1614,8 +1650,8 @@ pre code,pre .code{background:none;color:inherit;padding:0;border-radius:0;font-
 :is(.mf-dark,html:where([data-theme="dark"])) .tip[data-side="left"]::after{border-left-color:var(--mf-cream)}
 :is(.mf-dark,html:where([data-theme="dark"])) .tip[data-side="right"]::after{border-right-color:var(--mf-cream)}
 :is(.mf-dark,html:where([data-theme="dark"])) .frow .fbar{background:rgb(var(--mf-cream-rgb) / 0.10)}
-:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .nm,:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .fmeta,:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .ic{color:var(--mf-clay-200)}
-:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .fbar>i{background:var(--mf-clay-200)}
+:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .nm,:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .fmeta,:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .ic{color:var(--mf-clay-300)}
+:is(.mf-dark,html:where([data-theme="dark"])) .frow.err .fbar>i{background:var(--mf-clay-300)}
 :is(.mf-dark,html:where([data-theme="dark"])) .prose blockquote{color:var(--fg-muted-on-dark)}
 :is(.mf-dark,html:where([data-theme="dark"])) .av.sq img{background:var(--mf-white)}
 
@@ -1936,7 +1972,7 @@ pre code,pre .code{background:none;color:inherit;padding:0;border-radius:0;font-
 .dlist .snips q{flex:1;quotes:"\201C" "\201D"}
 
 /* ---- .badge.ok / .badge.no — a yes/no answer in the semantic tones ----
-   No .mf-dark counterpart is needed: the dark theme remaps --mf-clay to --mf-clay-200
+   No .mf-dark counterpart is needed: the dark theme remaps --mf-clay to --mf-clay-300
    and --mf-danger-bg at the token layer. */
 .badge.ok{background:var(--mf-success-bg);color:var(--mf-success)}
 .badge.no{background:var(--mf-danger-bg);color:var(--mf-clay)}

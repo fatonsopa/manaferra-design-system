@@ -31,7 +31,7 @@ Root:
 - `DECK-STANDARDS.md` — **binding** standards for Manaferra decks: the build procedure and layout catalogue up front, then grid, type scale, leading, header stack, colour ramp, charts, editing mechanics — and, equally binding, § 15 (copy) and § 16 (layout invention). **Read it in full before writing any slide, and build from `templates/manaferra-slides/` rather than from an empty file** — a deck built without both comes out on-palette and structurally wrong.
 - `KEYNOTE-PLAYBOOK.md` — the topic-agnostic method for writing a Manaferra keynote's copy: narrative order, voice rules, the editing pass. Referenced by `DECK-STANDARDS.md` § 15, which is the slide-side enforcement of it.
 - `assets/notes/SKILL.from-standalone.md` — skill manifest so this folder can be used as a Claude Code skill.
-- `tokens.json` (compiled to `tokens.css`) with `components/bundle.css` — the token layer: palette, Clean Mint ramp, neutrals, status, semantic tokens, radii, type, spacing, breakpoints, plus the semantic utility classes (`.mf-display`, `.mf-h1/2/3/4`, `.mf-eyebrow`, `.mf-body`, `.mf-surface-dark`, `.mf-dark`, …).
+- `tokens.json` (compiled to `tokens.css`) with `components/bundle.css` — the token layer: palette, Clean Mint ramp, the acid / clay / blue hue ramps, neutrals, status, semantic tokens, radii, type, spacing, breakpoints, plus the semantic utility classes (`.mf-display`, `.mf-h1/2/3/4`, `.mf-eyebrow`, `.mf-body`, `.mf-surface-dark`, `.mf-dark`, …).
 - `components/bundle.css` — the component layer: buttons, fields, selects, tables, calendars, charts, overlays, shells, states, plus focus, spinner, banner, validation summary and command palette. Reads only tokens, so it themes with `.mf-dark`.
 - `styles.css` — the canonical entry point; imports both. Import this, not the parts.
 - `fonts/` — the full brand families: **Basier Square** in Regular 400, Medium 500, SemiBold 600 and Bold 700 with matching italics (8 cuts), and **Season Mix** in Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700 and Heavy 800 with matching italics (12 cuts). All declared in `tokens.json` with truthful `font-weight` / `font-style`, so `font-weight: 500` gets Medium and `600` gets SemiBold — no synthetic bolding. See the "Font families & weights" card in `components/FontFamilies/preview.html`, and the weight badges on the deck template's **Typefaces** slide, for a rendered specimen of every cut.
@@ -133,6 +133,17 @@ Headlines **mix scripts within a single section**: a serif display line sits ove
 
 **Don't:** apply unapproved colors, use unapproved gradients, use the logo on colors outside the palette, use low-contrast combos, modify logo color applications (p.16, p.28).
 
+### Hue ramps
+Three hues carry a full eleven-step ramp — `--mf-acid-50…950` (the Acid Green hue), `--mf-clay-50…950` and `--mf-blue-50…950` — so a surface picks the step its contrast needs instead of mixing a one-off. 50 is the lightest tint, 950 the darkest shade, and the numbering is the one a product theme maps onto, which is the whole reason the steps exist. Green is the Clean Mint scale above: the Brand Identity PDF fixes it at nine steps, and `--mf-success-strong` `#1B4D48` carries the one deeper step a product surface needed.
+
+**A ramp step is one value in both themes.** None of the three takes a dark-theme override — the theme picks a different step rather than moving the step under a name. That is what separates a ramp from the status pairs, which do flip.
+
+Each ramp runs through the values the system already had, and the semantic tokens now point at their step: `--mf-acid` is step 300 and `--mf-warning` is `--mf-acid-700` (5.82:1 on cream); `--mf-clay` is `--mf-clay-600`. `--mf-categorical-2-bg` / `-strong` / `-fg` sit at blue 100 / 500 / 700 and `--mf-categorical-5-strong` at clay 500, but those four keep their own literals: the categorical ramp is tuned as a set at one lightness, and it must not move when a lightness ramp is retuned.
+
+**`--mf-clay-200` was renumbered.** It held `#D9A88E`, the clay the dark theme gives `--mf-clay`; on the eleven-step scale that value is step **300**. So `--mf-clay-300` is `#D9A88E` and `--mf-clay-200` is now `#E6C3B1`. Every reference in this repo moved with it, so nothing here changed colour — but a consumer that read `--mf-clay-200` for "clay on dark" wants `--mf-clay-300`.
+
+Measured on cream, the first step of each ramp that holds text at 4.5:1 is acid 700 (5.82:1), clay 500 (4.58:1) and blue 600 (5.76:1). Everything lighter is a ground, not text.
+
 ### Backgrounds
 - **Solid ink-green panels** with 30–44px radii, full-bleed photography inside, or solid mint-3 tinted panels.
 - **Photography** sits _inside_ rounded panels, clipped by the panel's radius. Never full-bleed edge to edge.
@@ -170,6 +181,8 @@ Add `.mf-dark` to any container — it is the only switch. It remaps the semanti
 
 ### Status
 Four states, all expressed in brand colour rather than a borrowed traffic-light set: `--mf-success` `#2A7A70`, `--mf-info` (deep mint), `--mf-warning` `#78600F` (the Acid Green hue darkened until it holds text on the Acid Green badge), `--mf-clay` (negative / failed). Each has a `-bg` companion, and all eight remap under `.mf-dark`. Every one of these is a **text** token and clears 4.5:1 on cream and on its own `-bg`; `--mf-success` carries its own value rather than aliasing `--mf-mint-600`, because the ramp step is chosen for the ramp and measures only 3.79:1.
+
+`--mf-success-strong` `#1B4D48` is the deep companion of `--mf-success`: a hover or active success fill, and the one success ground dark enough to carry cream text (9.20:1 on cream). It holds its own value for the same reason `--mf-success` does. On dark it takes Mint 100, one step lighter than `--mf-success` there, which is the direction every `-strong` moves on a dark field.
 
 ### Banners — always name the severity
 Every banner and validation message opens with `.bk`, the severity as a word: **Info**, **Success**, **Warning**, **Error**. Not optional, and not a copy decision — it is a required part of the component. That includes `.vsum`, the form-level validation summary: it shares the clay ground with `.banner.danger` and its whole purpose is validation, so it is the last component that should make a reader infer severity from colour.
@@ -252,7 +265,7 @@ On dark the tint darkens and the text takes the light theme's tint value, so hue
 Every colour token ships a `--<name>-rgb: R G B` twin, so a consumer can reference a kit colour at an alpha without hardcoding it: `rgb(var(--mf-ink-rgb) / 0.08)`. This exists because the CSS-native forms do not preserve the computed value — both `color-mix(in srgb, var(--mf-ink) 8%, transparent)` and `rgb(from var(--mf-ink) r g b / 0.08)` compute to `color(srgb …)` rather than `rgba(4, 31, 29, 0.08)`, which breaks any `getComputedStyle` comparison written against them. Aliases point at the alias's triple, so the indirection survives, and `.mf-dark` remaps its own. Keep them in step when you add a colour.
 
 ### Semantic buttons on a tinted ground
-`.btn.danger.surf` / `.btn.warning.surf` are the semantic twins of `.btn.out.surf`, and only dark needs them. On light, danger already inverts to a fill because a 10% clay wash is too weak a ground for an action. In dark the wash **is** the default, and on a mid-tone ground — `--m2` inside `.tc .tcsel` is mint-700 — it all but vanishes, so the irreversible action becomes the faintest control on the bar beside three solid siblings. `.surf` gives it the fill for the same reason light already has one: ink on clay-200 is 9.1:1, on Acid Green 12.6:1.
+`.btn.danger.surf` / `.btn.warning.surf` are the semantic twins of `.btn.out.surf`, and only dark needs them. On light, danger already inverts to a fill because a 10% clay wash is too weak a ground for an action. In dark the wash **is** the default, and on a mid-tone ground — `--m2` inside `.tc .tcsel` is mint-700 — it all but vanishes, so the irreversible action becomes the faintest control on the bar beside three solid siblings. `.surf` gives it the fill for the same reason light already has one: ink on clay-300 is 9.1:1, on Acid Green 12.6:1.
 
 ### Toolbar overflow
 `.tc .tcbar` is **one row, always** (`flex-wrap: nowrap`). A toolbar that wraps changes height, and because `.tcsel` replaces it in the same slot, ticking one checkbox then moves `thead` by the difference — 38px on a 12-control bar. The bar scrolls horizontally instead (`overflow-x: auto`), so nothing renders outside its own box and the height is fixed whatever the control count. Put surplus controls behind a `.tcmore` trigger carrying a `.badge.xs` count — it sticks to the right edge while the bar scrolls under it — but **the collapse itself is yours to wire**: the kit ships the slot and the styling, not the JS that moves controls into it, so an un-wired bar scrolls rather than collapsing. A filter that disappears silently into a menu is worse than a second row, which is why the count is part of the pattern. Consumers who want the old behaviour opt in with `.tcbar.wrap`.
@@ -308,6 +321,8 @@ Two steps, because the product has two densities: `.sel` 48px for forms and `.se
 
 ### Overlays
 `.scrim`, `.modal` and `.drawer` are authored for a **portal**: `position:fixed`, so a dialog appended to `<body>` centres on the viewport rather than on whatever ancestor happens to be positioned. Widths are clamped — `min(76%, --modal-max)` at 560px default, `.modal.sm` 420, `.modal.lg` 760; the drawer is `min(64%, 480px)` with `.drawer.lg` 640. A bare percentage tracks the screen, which puts a 76% dialog at ~1460px on a 1920 monitor. `.modal .macts` is the footer action row (`.end` to right-align, `.sp` to push one button away) so consumers do not inline it. The kit's demo box re-scopes all three to `absolute`; nothing else should.
+
+`.scrim` paints `--mf-scrim` — Dark Mint at 45% on light, 60% on dark. It is the only thing in the kit that dims a page, and the token is the only place the wash is set; a dialog that wants a different backdrop is a dialog in the wrong system.
 
 ### Popover placement
 The kit specifies the **contract**, not the collision maths: default side and align (tooltip top/center, menu bottom-start), 6px offset, 6px arrow that tracks the box. `.tip[data-side]` / `[data-align]` draw the arrow; `.sel.up` / `.pop.up` and `data-side="top"` flip a menu upward; `.end` / `data-align="end"` right-aligns it. The consumer's positioner (Radix, Floating UI) must write the resolved side back as `data-side` for these to apply. `.pop` + `.more` is the overflow ("three dots") menu — its state is colour plus a ghost wash, never a border or focus ring.
